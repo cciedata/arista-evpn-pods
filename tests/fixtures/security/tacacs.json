@@ -1,0 +1,6 @@
+{"image": "example.invalid/tac_plus-ng@sha256:0000000000000000000000000000000000000000000000000000000000000002",
+ "listen_port": 49, "authn_log": "/var/log/tacacs/authn.log", "authz_log": "/var/log/tacacs/authz.log",
+ "acct_log": "/var/log/tacacs/acct.log", "roles": {"admin": "netadmin", "readonly": "netoperator"},
+ "clients": [{"name": "lab-switches", "address": "192.0.2.0/24", "key_ref": "lab_switch_key"}],
+ "users": [{"name": "alice", "role": "admin", "password_ref": "alice_pw"},
+           {"name": "bob", "role": "readonly", "password_ref": "bob_pw"}]}

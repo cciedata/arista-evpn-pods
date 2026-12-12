@@ -1,0 +1,19 @@
+# drift_devices: one page of devices with the monitoring_devices fields plus the groups (the artifact target group
+# names the transform the nightly drift report renders the device with, lab/day2/drift.py).
+query drift_devices($limit: Int!, $offset: Int!) {
+  DcimDevice(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        name { value }
+        role { value }
+        site { node { name { value } } }
+        hall { node { name { value } } }
+        pod { node { name { value } } }
+        platform { node { name { value } } }
+        primary_address { node { address { value } } }
+        member_of_groups { edges { node { name { value } } } }
+      }
+    }
+  }
+}

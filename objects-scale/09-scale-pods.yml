@@ -1,0 +1,36 @@
+---
+# Scale overlay: the full fabric, 13 pods per DC in 4 halls of 3-4 pods:
+# POD01 of each DC stays a lab pod, the other 12 are server pods (DC1-POD02 is retyped from lab).
+# Only what differs from objects/: DC1-POD02's pod type and the new pods; POD01 rows live in objects/ only
+#. Loaded with infrahubctl after objects/, and again after every objects/ load on a scale instance,
+# before any generator run.
+# Pod p sits in hall ((p - 1) mod 4) + 1, so hall 1 holds 4 pods.
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: FabricPod
+  data:
+    - {"name": "DC1-POD02", "pod_index": 2, "site": "DC1", "hall": "DC1-H2", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD03", "pod_index": 3, "site": "DC1", "hall": "DC1-H3", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD04", "pod_index": 4, "site": "DC1", "hall": "DC1-H4", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD05", "pod_index": 5, "site": "DC1", "hall": "DC1-H1", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD06", "pod_index": 6, "site": "DC1", "hall": "DC1-H2", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD07", "pod_index": 7, "site": "DC1", "hall": "DC1-H3", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD08", "pod_index": 8, "site": "DC1", "hall": "DC1-H4", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD09", "pod_index": 9, "site": "DC1", "hall": "DC1-H1", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD10", "pod_index": 10, "site": "DC1", "hall": "DC1-H2", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD11", "pod_index": 11, "site": "DC1", "hall": "DC1-H3", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD12", "pod_index": 12, "site": "DC1", "hall": "DC1-H4", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD13", "pod_index": 13, "site": "DC1", "hall": "DC1-H1", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD02", "pod_index": 2, "site": "DC2", "hall": "DC2-H2", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD03", "pod_index": 3, "site": "DC2", "hall": "DC2-H3", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD04", "pod_index": 4, "site": "DC2", "hall": "DC2-H4", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD05", "pod_index": 5, "site": "DC2", "hall": "DC2-H1", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD06", "pod_index": 6, "site": "DC2", "hall": "DC2-H2", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD07", "pod_index": 7, "site": "DC2", "hall": "DC2-H3", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD08", "pod_index": 8, "site": "DC2", "hall": "DC2-H4", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD09", "pod_index": 9, "site": "DC2", "hall": "DC2-H1", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD10", "pod_index": 10, "site": "DC2", "hall": "DC2-H2", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD11", "pod_index": 11, "site": "DC2", "hall": "DC2-H3", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD12", "pod_index": 12, "site": "DC2", "hall": "DC2-H4", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-POD13", "pod_index": 13, "site": "DC2", "hall": "DC2-H1", "pod_type": "server", "member_of_groups": ["pod-generator-targets"]}

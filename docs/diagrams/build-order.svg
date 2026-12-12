@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="776" viewBox="0 0 720 776" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Build order</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">From a clean machine to rendered startup-configs</text>
+<line x1="32" y1="80" x2="688" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<g class="block" data-name="1-4. Python, .env, Infrahub stack"><rect x="40.0" y="104.0" width="440.0" height="50.0" rx="4" fill="#546170" filter="url(#lift)"/>
+<text x="260.0" y="133.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1-4. Python, .env, Infrahub stack</text>
+</g>
+<g class="block" data-name="5. Schema"><rect x="40.0" y="188.0" width="440.0" height="50.0" rx="4" fill="#546170" filter="url(#lift)"/>
+<text x="260.0" y="217.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5. Schema</text>
+</g>
+<line x1="260.0" y1="154.0" x2="260.0" y2="180.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="260.0,188.0 256.7,179.6 263.3,179.6" fill="#5e5e5e"/>
+<g class="block" data-name="6. Objects: objects/ then objects-scale/ (optional)"><rect x="40.0" y="272.0" width="440.0" height="50.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="260.0" y="301.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">6. Objects: objects/ then objects-scale/ (optional)</text>
+</g>
+<line x1="260.0" y1="238.0" x2="260.0" y2="264.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="260.0,272.0 256.7,263.6 263.3,263.6" fill="#5e5e5e"/>
+<g class="block" data-name="8. Checks on a proposed change"><rect x="530.0" y="267.0" width="160.0" height="60.0" rx="4" fill="#b4561a" filter="url(#lift)"/>
+<text x="610.0" y="294.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8. Checks on a</text>
+<text x="610.0" y="309.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">proposed change</text>
+</g>
+<line x1="480.0" y1="297.0" x2="522.8" y2="297.0" stroke="#5e5e5e" stroke-width="2.0" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polygon points="530.0,297.0 521.6,300.3 521.6,293.7" fill="#5e5e5e"/>
+<g class="block" data-name="7. Generator pod_central (border pods, super-spines)"><rect x="40.0" y="356.0" width="440.0" height="50.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="260.0" y="385.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7. Generator pod_central (border pods, super-spines)</text>
+</g>
+<line x1="260.0" y1="322.0" x2="260.0" y2="348.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="260.0,356.0 256.7,347.6 263.3,347.6" fill="#5e5e5e"/>
+<g class="block" data-name="Generator pod_site (server and lab pods)"><rect x="40.0" y="440.0" width="440.0" height="50.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="260.0" y="469.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Generator pod_site (server and lab pods)</text>
+</g>
+<line x1="260.0" y1="406.0" x2="260.0" y2="432.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="260.0,440.0 256.7,431.6 263.3,431.6" fill="#5e5e5e"/>
+<g class="block" data-name="Generator config_targets (config groups)"><rect x="40.0" y="524.0" width="440.0" height="50.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="260.0" y="553.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Generator config_targets (config groups)</text>
+</g>
+<line x1="260.0" y1="490.0" x2="260.0" y2="516.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="260.0,524.0 256.7,515.6 263.3,515.6" fill="#5e5e5e"/>
+<g class="block" data-name="9. Render startup-configs"><rect x="40.0" y="608.0" width="440.0" height="50.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="260.0" y="637.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">9. Render startup-configs</text>
+</g>
+<line x1="260.0" y1="574.0" x2="260.0" y2="600.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="260.0,608.0 256.7,599.6 263.3,599.6" fill="#5e5e5e"/>
+<line x1="40.0" y1="684.0" x2="680.0" y2="684.0" stroke="#c9ced6"/>
+<rect x="40.0" y="700.0" width="26" height="14" rx="2" fill="#546170"/>
+<text x="80.0" y="711.0" font-size="9.5" fill="#1f2933">setup</text>
+<rect x="141.6" y="700.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="181.6" y="711.0" font-size="9.5" fill="#1f2933">data</text>
+<rect x="237.6" y="700.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="277.6" y="711.0" font-size="9.5" fill="#1f2933">generator</text>
+<rect x="361.2" y="700.0" width="26" height="14" rx="2" fill="#5b3fa0"/>
+<text x="401.2" y="711.0" font-size="9.5" fill="#1f2933">render</text>
+<rect x="468.2" y="700.0" width="26" height="14" rx="2" fill="#b4561a"/>
+<text x="508.2" y="711.0" font-size="9.5" fill="#1f2933">check</text>
+<line x1="32" y1="740" x2="688" y2="740" stroke="#c9ced6"/>
+<text x="32" y="760" font-size="9.5" fill="#5f6b7a">Dashed arrow: the checks run on a proposed change and are not a build step.</text>
+</svg>

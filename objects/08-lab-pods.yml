@@ -1,0 +1,13 @@
+---
+# Lab pod set: 2 lab pods in DC1, 1 in DC2, border pod in both
+# The 13 server pods per DC come later from the scale step.
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: FabricPod
+  data:
+    - {"name": "DC1-BORDER", "pod_index": 0, "site": "DC1", "hall": "DC1-CENTRAL", "pod_type": "border", "member_of_groups": ["pod-central-targets"]}
+    - {"name": "DC1-POD01", "pod_index": 1, "site": "DC1", "hall": "DC1-H1", "pod_type": "lab", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC1-POD02", "pod_index": 2, "site": "DC1", "hall": "DC1-H2", "pod_type": "lab", "member_of_groups": ["pod-generator-targets"]}
+    - {"name": "DC2-BORDER", "pod_index": 0, "site": "DC2", "hall": "DC2-CENTRAL", "pod_type": "border", "member_of_groups": ["pod-central-targets"]}
+    - {"name": "DC2-POD01", "pod_index": 1, "site": "DC2", "hall": "DC2-H1", "pod_type": "lab", "member_of_groups": ["pod-generator-targets"]}

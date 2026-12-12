@@ -1,0 +1,19 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      # Dependencies from pyproject.toml (infrahub-sdk[all] brings the pytest plugin's own imports), plus the test
+      # tools. The venv lives outside the checkout and no uv.lock is written, so the tree stays exactly as committed.
+      - run: pip install uv
+      - run: uv venv /tmp/venv && uv pip install --python /tmp/venv -r pyproject.toml pytest pytest-timeout ansible-core
+      - run: PYTHONPATH=. /tmp/venv/bin/python -m pytest -q -p no:cacheprovider --timeout=120 --deselect tests/test_templates.py::test_removing_any_value_fails

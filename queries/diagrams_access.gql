@@ -1,0 +1,16 @@
+# diagrams_access: one page of server-facing ports (role access) with the device, the description and the per-port
+# storm-control override; the host-connectivity view draws them. Servers are not cabled in Infrahub.
+query diagrams_access($limit: Int!, $offset: Int!) {
+  InterfacePhysical(role__value: "access", limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        description { value }
+        storm_control_multicast_pps { value }
+        device { node { __typename name { value } } }
+      }
+    }
+  }
+}

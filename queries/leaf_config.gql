@@ -1,0 +1,150 @@
+# leaf_config: every value templates/leaf_config.j2 prints for one device.
+# Loopback0 / Loopback1 are selected by the interface names of the naming scheme.
+# The pod's segments plus the stretched segments spanning the pod.
+query leaf_config($device: String!) {
+  DcimDevice(name__value: $device) {
+    edges {
+      node {
+        name { value }
+        role { value }
+        asn { node { asn { value } } }
+        site { node { dc_index { value } } }
+        pod {
+          node {
+            pod_index { value }
+              segments {
+                edges {
+                  node {
+                    name { value }
+                    vlan_id { value }
+                    l2_vni { value }
+                    vrf { node { name { value } l3_vni { value } } }
+                    prefix { node { prefix { value } } }
+                  }
+                }
+              }
+              # approved stretched segments that span this pod
+              stretched_segments {
+                edges {
+                  node {
+                    name { value }
+                    vlan_id { value }
+                    l2_vni { value }
+                    stretched { value }
+                    site { node { dc_index { value } } }
+                    vrf { node { name { value } l3_vni { value } } }
+                    prefix { node { prefix { value } } }
+                  }
+                }
+              }
+          }
+        }
+        loopback0: interfaces(name__value: "Loopback0") { edges { node { name { value } ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } } }
+        vtep: interfaces(name__value: "Loopback1") { edges { node { name { value } ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } } }
+        interfaces {
+          edges {
+            node {
+              __typename
+              name { value }
+              description { value }
+              status { value }
+              role { value }
+              ... on InterfacePhysical {
+                storm_control_multicast_pps { value }
+                ip_addresses { edges { node { address { value } } } }
+                connector {
+                  node {
+                    ... on DcimCable {
+                      connected_endpoints {
+                        edges {
+                          node {
+                            ... on InterfacePhysical {
+                              name { value }
+                              device {
+                                node {
+                                  name { value }
+                                  ... on DcimDevice { asn { node { asn { value } } } }
+                                  loopback0: interfaces(name__value: "Loopback0") {
+                                    edges { node { ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+              ... on InterfaceVirtual {
+                ip_addresses { edges { node { address { value } } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  FabricDesign {
+    edges {
+      node {
+        mgmt_vrf { value }
+        oob_gateway_host_offset { value }
+        underlay_peer_group { value }
+        overlay_peer_group { value }
+        underlay_max_routes { value }
+        overlay_max_routes { value }
+        bgp_convergence_time { value }
+        bgp_convergence_slow_peer_time { value }
+        drain_profile_name { value }
+        drain_as_path_prepend_count { value }
+        onboot_maintenance_profile_name { value }
+        onboot_maintenance_duration_s { value }
+        evpn_ebgp_multihop { value }
+        bfd_multihop_interval { value }
+        bfd_multihop_min_rx { value }
+        bfd_multihop_multiplier { value }
+        fabric_link_mtu { value }
+        tacacs_server_group { value }
+        tacacs_servers { value }
+        ntp_servers { value }
+        name_servers { value }
+        syslog_servers { value }
+        eapi_protocol { value }
+        eapi_ssl_profile { value }
+        eapi_certificate { value }
+        eapi_certificate_key { value }
+        gnmi_transport_name { value }
+        underlay_addressing { value }
+        storm_control_broadcast_pps { value }
+        storm_control_multicast_pps { value }
+        storm_control_unknown_unicast_pps { value }
+        svi_mtu { value }
+        vxlan_encap_overhead { value }
+        vxlan_udp_port { value }
+        anycast_gateway_mac { value }
+        anycast_gateway_host_offset { value }
+        leaf_spanning_tree_mode { value }
+        leaf_spanning_tree_priority { value }
+        server_port_stp_edge { value }
+        server_port_bpduguard { value }
+        server_lacp_mode { value }
+        access_lacp_rate { value }
+        esi_short_prefix { value }
+        evpn_hostflap_window { value }
+        evpn_hostflap_threshold { value }
+        leaf_server_ports { value }
+        asn_range_first { value }
+        asn_dc_stride { value }
+        asn_pod_stride { value }
+        bum_replication { value }
+        server_homing { value }
+        stretch_vlan_first { value }
+        stretch_vlan_last { value }
+        stretch_vni_offset { value }
+        l2_vni_dc_stride { value }
+      }
+    }
+  }
+}

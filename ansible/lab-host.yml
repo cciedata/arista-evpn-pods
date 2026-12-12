@@ -1,0 +1,15 @@
+---
+# Prepare an Ubuntu 24.04 host to run the cEOS pod lab (Docker, containerlab, kernel settings, lab images).
+#
+# Usage (from the repo root):
+#   cp ansible/inventory.example.yml ansible/inventory.yml     # then set the host address and user
+#   ansible-playbook -i ansible/inventory.yml ansible/lab-host.yml \
+#     -e lab_host_ceos_sha256=<sha256 of the cEOS image file> -e lab_host_clab_sha256=<sha256 of the containerlab .deb>
+# Tool versions, file names and image tags are variables in ansible/roles/lab_host/defaults/main.yml.
+# The cEOS image file (lab_host_ceos_file) must already be on the host; it is imported only when its sha256
+# matches lab_host_ceos_sha256 and the image tag does not exist yet. A second run reports no changes.
+- name: Prepare the lab host
+  hosts: lab_hosts
+  become: true
+  roles:
+    - lab_host

@@ -1,0 +1,10 @@
+---
+# Generator target groups; pods join them through member_of_groups in 08-lab-pods.yml.
+# pod_central (border pods) runs before pod_site (server and lab pods): see generator_definitions in .infrahub.yml.
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: CoreStandardGroup
+  data:
+    - {"name": "pod-central-targets", "description": "Border pods: generator pod_central builds them with their DC's super-spines"}
+    - {"name": "pod-generator-targets", "description": "Server and lab pods: generator pod_site builds them"}

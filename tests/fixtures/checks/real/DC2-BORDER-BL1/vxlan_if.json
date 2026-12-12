@@ -1,0 +1,87 @@
+{
+ "interfaces": {
+  "Vxlan1": {
+   "arpLocalAddress": false,
+   "arpReplyRelayMode": false,
+   "bandwidth": 0,
+   "bfdPrefixList": "",
+   "controllerClientMode": false,
+   "controllerControlPlane": false,
+   "dataPathLearningMode": false,
+   "decapFilterIntf": [],
+   "decapFilterMode": "filterEnabled",
+   "decapRouteAll": false,
+   "decapVniToVrfMap": {},
+   "description": "",
+   "floodLearnedAll": false,
+   "forwardingModel": "bridged",
+   "hardware": "vxlan",
+   "interfaceAddress": [],
+   "interfaceStatus": "connected",
+   "l2Mru": 0,
+   "l3MtuConfigured": false,
+   "lineProtocolStatus": "up",
+   "mcastGrpDecap": "",
+   "mcastRouting": false,
+   "mlagSharedRouterMacAddr": "00:00:00:00:00:00",
+   "mtu": 0,
+   "name": "Vxlan1",
+   "portDot1qVniMapping": false,
+   "remoteVxlanDomain": false,
+   "replicationMode": "headendNonVcs",
+   "secUdpPort": 5500,
+   "srcIpAddr": "10.96.63.9",
+   "srcIpIntf": "Loopback1",
+   "staticFloodlists": false,
+   "tcpMssV4": 0,
+   "tcpMssV6": 0,
+   "udpPort": 4789,
+   "use32BitVni": false,
+   "vArpVtepSrcIpIntf": "",
+   "vccArpProxy": false,
+   "vccImportVlan": "",
+   "vccNdProxy": false,
+   "vlanToLearnRestrict": {},
+   "vlanToVniMap": {
+    "4097": {
+     "source": "evpn",
+     "vni": 50001
+    },
+    "4098": {
+     "source": "evpn",
+     "vni": 50002
+    },
+    "4099": {
+     "source": "evpn",
+     "vni": 50022
+    },
+    "4100": {
+     "source": "evpn",
+     "vni": 50041
+    },
+    "4101": {
+     "source": "evpn",
+     "vni": 50100
+    }
+   },
+   "vlanToVtepList": {},
+   "vniInDottedNotation": false,
+   "vrfToVniMap": {
+    "CITRIX": 50022,
+    "DEV": 50002,
+    "PROD": 50001,
+    "REPLICATION": 50041,
+    "TRANSIT": 50100
+   },
+   "vtepAddrMask": "255.255.255.255",
+   "vtepSetForSourcePruning": [],
+   "vtepSourcePruningAll": false,
+   "vtepToSecProfileTotal": 0,
+   "vtepToVtepBridging": false,
+   "vxlanArpProxy": false,
+   "vxlanEncapsulation": "ipv4",
+   "vxlanMacDrop": false,
+   "vxlanNdProxy": false
+  }
+ }
+}

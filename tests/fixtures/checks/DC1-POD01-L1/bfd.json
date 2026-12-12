@@ -1,0 +1,70 @@
+{
+ "vrfs": {
+  "default": {
+   "ipv4Neighbors": {
+    "10.64.126.1": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.2": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.3": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.4": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    }
+   },
+   "ipv6Neighbors": {
+    "fe80::1%Et49/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::2%Et50/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::3%Et51/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::4%Et52/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    }
+   }
+  }
+ }
+}

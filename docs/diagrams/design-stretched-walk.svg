@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="718" viewBox="0 0 800 718" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Stretched VLAN across two pods</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">One frame from HS1 to HS2, in VLAN 3000</text>
+<line x1="32" y1="80" x2="768" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<g class="block" data-name="HS1"><rect x="35.0" y="104.0" width="130.0" height="76.0" rx="4" fill="#2e7d32" filter="url(#lift)"/>
+<text x="100.0" y="146.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">HS1</text>
+</g>
+<g class="block" data-name="POD01-L1"><rect x="185.0" y="104.0" width="130.0" height="76.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="250.0" y="146.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">POD01-L1</text>
+</g>
+<g class="block" data-name="POD01 spine, super-spine, POD02 spine"><rect x="335.0" y="104.0" width="130.0" height="76.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="400.0" y="131.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">POD01 spine,</text>
+<text x="400.0" y="146.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">super-spine,</text>
+<text x="400.0" y="161.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">POD02 spine</text>
+</g>
+<g class="block" data-name="POD02-L1"><rect x="485.0" y="104.0" width="130.0" height="76.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="550.0" y="146.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">POD02-L1</text>
+</g>
+<g class="block" data-name="HS2"><rect x="635.0" y="104.0" width="130.0" height="76.0" rx="4" fill="#2e7d32" filter="url(#lift)"/>
+<text x="700.0" y="146.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">HS2</text>
+</g>
+<line x1="100.0" y1="180.0" x2="100.0" y2="600.0" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="250.0" y1="180.0" x2="250.0" y2="300.0" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="250.0" y1="360.0" x2="250.0" y2="600.0" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="400.0" y1="180.0" x2="400.0" y2="300.0" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="400.0" y1="360.0" x2="400.0" y2="600.0" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="550.0" y1="180.0" x2="550.0" y2="600.0" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="700.0" y1="180.0" x2="700.0" y2="600.0" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="100.0" y1="250.0" x2="242.8" y2="250.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="250.0,250.0 241.6,253.3 241.6,246.7" fill="#5e5e5e"/>
+<text x="175.0" y="232.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">1. to HS2&#x27;s MAC</text>
+<text x="175.0" y="246.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">VLAN 3000</text>
+<rect x="185.0" y="300.0" width="280.0" height="60.0" rx="8" fill="#dfe3e8"/>
+<text x="325.0" y="327.0" font-size="11.5" font-weight="400" fill="#1f2933" text-anchor="middle">type-2 from POD02,</text>
+<text x="325.0" y="341.0" font-size="11.5" font-weight="400" fill="#1f2933" text-anchor="middle">RT 3000:1903000</text>
+<line x1="250.0" y1="426.0" x2="392.8" y2="426.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="400.0,426.0 391.6,429.3 391.6,422.7" fill="#5e5e5e"/>
+<text x="325.0" y="394.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">2. VXLAN VNI 1903000</text>
+<text x="325.0" y="408.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">10.64.127.5 to</text>
+<text x="325.0" y="422.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">10.64.191.5</text>
+<line x1="400.0" y1="490.0" x2="542.8" y2="490.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="550.0,490.0 541.6,493.3 541.6,486.7" fill="#5e5e5e"/>
+<text x="475.0" y="486.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">3. underlay only</text>
+<line x1="550.0" y1="546.0" x2="692.8" y2="546.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="700.0,546.0 691.6,549.3 691.6,542.7" fill="#5e5e5e"/>
+<text x="625.0" y="542.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">4. decap, bridge</text>
+<line x1="40.0" y1="626.0" x2="760.0" y2="626.0" stroke="#c9ced6"/>
+<rect x="40.0" y="642.0" width="26" height="14" rx="2" fill="#2e7d32"/>
+<text x="80.0" y="653.0" font-size="9.5" fill="#1f2933">server</text>
+<rect x="147.1" y="642.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="187.1" y="653.0" font-size="9.5" fill="#1f2933">leaf</text>
+<rect x="243.1" y="642.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="283.1" y="653.0" font-size="9.5" fill="#1f2933">spines</text>
+<line x1="32" y1="682" x2="768" y2="682" stroke="#c9ced6"/>
+<text x="32" y="702" font-size="9.5" fill="#5f6b7a">Numbers give the order. The note shows what the fabric learned before the frame left the first leaf.</text>
+</svg>

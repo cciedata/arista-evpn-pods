@@ -1,0 +1,61 @@
+{
+ "vrfs": {
+  "default": {
+   "ipv4Neighbors": {
+    "10.64.62.3": {
+     "peers": {
+      "": {
+       "types": {
+        "multihop": {
+         "peerStats": {
+          "10.64.62.9": {
+           "sessType": "sessionTypeMultihop",
+           "status": "up",
+           "l3intf": ""
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "ipv6Neighbors": {
+    "fe80::a8c1:abff:fe39:979c": {
+     "peers": {
+      "Ethernet29/1": {
+       "types": {
+        "normal": {
+         "peerStats": {
+          "fe80::a8c1:abff:fe88:221": {
+           "sessType": "sessionTypeNormal",
+           "status": "up",
+           "l3intf": "Ethernet29/1"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "fe80::a8c1:abff:fe71:5018": {
+     "peers": {
+      "Ethernet25/1": {
+       "types": {
+        "normal": {
+         "peerStats": {
+          "fe80::a8c1:abff:fe71:1": {
+           "sessType": "sessionTypeNormal",
+           "status": "down",
+           "l3intf": "Ethernet25/1"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

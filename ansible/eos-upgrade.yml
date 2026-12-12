@@ -1,0 +1,44 @@
+---
+# EOS upgrade, pod by pod: image check, drain, upgrade, verify, undrain, stop on failure.
+# Play 1 (controller) puts the switches of eos_upgrade_pods into the group eos_upgrade_ordered in run order: pod by
+# pod as given, inside a pod by FabricDesign.upgrade_role_order, then by name. Play 2 upgrades one switch at a time
+# in that order (serial 1: never both switches of a pair, never more spines of a pod than
+# FabricDesign.upgrade_max_drained_spines, which the drain guard also checks live) and stops the whole run at the
+# first failing switch. Dry run (default) stops each switch after the image check and the pre-upgrade snapshot.
+#   python3 -m lab.upgrade.inventory --address URL --token-env VAR --branch main --design global --out inventory.upgrade.yml
+#   ansible-playbook -i inventory.upgrade.yml ansible/eos-upgrade.yml -e '{"eos_upgrade_pods": ["dc1-pod01"]}' -e eos_upgrade_dry_run=false
+- name: Order the switches pod by pod
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Compute the run order
+      ansible.builtin.set_fact:
+        eos_upgrade_run: >-
+          {% set d = {} %}{% for h in groups['all'] if hostvars[h].eos_role is defined %}{% set _ = d.update({h: {
+          'pod': hostvars[h].eos_pod | default(''), 'role': hostvars[h].eos_role,
+          'pair': hostvars[h].eos_pair | default('')}}) %}{% endfor %}{{ d | eos_upgrade_order(eos_upgrade_pods, hostvars[d | list | first].eos_upgrade_role_order if d else []) }}
+
+    - name: Show the run order
+      ansible.builtin.debug:
+        msg: "{{ eos_upgrade_run }}"
+
+    - name: Put the switches into the ordered group
+      ansible.builtin.add_host:
+        name: "{{ item }}"
+        groups: eos_upgrade_ordered
+      loop: "{{ eos_upgrade_run }}"
+
+- name: Upgrade one switch at a time, stop at the first failure
+  hosts: eos_upgrade_ordered
+  order: inventory
+  gather_facts: false
+  connection: ansible.netcommon.httpapi
+  serial: 1
+  max_fail_percentage: 0
+  any_errors_fatal: true
+  vars:
+    ansible_network_os: arista.eos.eos
+    ansible_httpapi_use_ssl: true
+    ansible_httpapi_validate_certs: true
+  roles:
+    - eos_upgrade

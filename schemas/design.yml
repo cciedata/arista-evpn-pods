@@ -1,0 +1,925 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+# ONE FabricDesign object (name: global) holds every design value a generator, template or check reads.
+# Both DCs share the same values; per-DC values live on the Site (dc_index) and its IpamPrefix blocks.
+# Every attribute is optional with no default_value: a missing value is caught by the code, never filled in here.
+# Every description ends with the decision tag it comes from.
+version: "1.0"
+nodes:
+  - name: Design
+    namespace: Fabric
+    label: Fabric Design
+    description: Global design values (one object, name global).
+    icon: mdi:tune-variant
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    attributes:
+      - name: name
+        description: Object name (global); the code reads the single FabricDesign object.
+        kind: Text
+        unique: true
+        optional: false
+      - name: dc_count
+        description: "Number of data centers"
+        kind: Number
+        optional: true
+      - name: halls_per_dc
+        description: "Server halls per DC (central room not counted)"
+        kind: Number
+        optional: true
+      - name: pods_per_hall_max
+        description: "Most server pods in one hall"
+        kind: Number
+        optional: true
+      - name: server_pods_per_dc
+        description: "Server pods per DC at baseline"
+        kind: Number
+        optional: true
+      - name: super_spine_planes
+        description: "Super-spine planes per DC, one per pod spine; pod spine N connects to plane N"
+        kind: Number
+        optional: true
+      - name: super_spine_boxes_per_plane
+        description: "Super-spine boxes per plane (8 super-spines per DC over the planes)"
+        kind: Number
+        optional: true
+      - name: leaf_uplinks_per_pod_spine
+        description: "100G links from a leaf to each pod spine"
+        kind: Number
+        optional: true
+      - name: leaf_pairs_per_rack
+        description: "Leaf pairs in one server rack"
+        kind: Number
+        optional: true
+      - name: servers_per_rack
+        description: "Dual-homed servers in one server rack"
+        kind: Number
+        optional: true
+      - name: server_homing
+        description: "Server homing mode on leaf pairs"
+        kind: Dropdown
+        choices:
+          - name: esi_all_active
+            label: ESI all-active
+        optional: true
+      - name: bum_replication
+        description: "BUM replication mode"
+        kind: Dropdown
+        choices:
+          - name: ingress
+            label: Ingress replication
+        optional: true
+      - name: underlay_addressing
+        description: "Underlay link addressing (unnumbered)"
+        kind: Dropdown
+        choices:
+          - name: ipv6_link_local
+            label: IPv6 link-local, IPv4 over IPv6 next hops
+        optional: true
+      - name: super_spine_rack_count
+        description: "Central racks for the super-spines; box A of every plane in rack 1, box B in rack 2"
+        kind: Number
+        optional: true
+      - name: dci_route_types
+        description: "EVPN route types re-originated by the DCI gateway by default"
+        kind: List
+        optional: true
+      - name: dc_block_prefix_length
+        description: "Prefix length of a DC fabric block"
+        kind: Number
+        optional: true
+      - name: pod_block_prefix_length
+        description: "Prefix length of a pod allocation block"
+        kind: Number
+        optional: true
+      - name: segment_prefix_length
+        description: "Prefix length of one segment subnet"
+        kind: Number
+        optional: true
+      - name: oob_block_prefix_length
+        description: "Prefix length of a DC OOB block"
+        kind: Number
+        optional: true
+      - name: oob_subnet_prefix_length
+        description: "Prefix length of a pod's OOB subnet in the DC OOB block, at the pod's /18 index"
+        kind: Number
+        optional: true
+      - name: oob_host_offset
+        description: "Management1 host = OOB subnet network + this offset + device slot"
+        kind: Number
+        optional: true
+      - name: central_block_index
+        description: "Index of the /18 in the DC block for super-spines and the border pod"
+        kind: Number
+        optional: true
+      - name: stretch_block_index
+        description: "Index of the /18 in the DC block for stretched segment subnets"
+        kind: Number
+        optional: true
+      - name: loopback0_subnet_index
+        description: "Index of the /24 in a pod /18 for Loopback0 addresses"
+        kind: Number
+        optional: true
+      - name: vtep_subnet_index
+        description: "Index of the /24 in a pod /18 for VTEP (Loopback1) addresses"
+        kind: Number
+        optional: true
+      - name: asn_range_first
+        description: "First ASN of the private 4-byte range"
+        kind: Number
+        optional: true
+      - name: asn_range_last
+        description: "Last ASN of the private 4-byte range"
+        kind: Number
+        optional: true
+      - name: asn_dc_stride
+        description: "ASN = range first + dc_index x this + pod_index x asn_pod_stride + n"
+        kind: Number
+        optional: true
+      - name: asn_pod_stride
+        description: "ASN step per pod; n = 0 for the pod spines (super-spines in pod 0), leaf n = 1.."
+        kind: Number
+        optional: true
+      - name: l2_vni_dc_stride
+        description: "L2 VNI = dc_index x this + pod_index x l2_vni_pod_stride + VLAN ID"
+        kind: Number
+        optional: true
+      - name: l2_vni_pod_stride
+        description: "L2 VNI step per pod"
+        kind: Number
+        optional: true
+      - name: l2_vni_pod_index_max
+        description: "Highest pod index the L2 VNI scheme allows"
+        kind: Number
+        optional: true
+      - name: stretch_vni_offset
+        description: "Stretched L2 VNI = dc_index x l2_vni_dc_stride + this + VLAN ID"
+        kind: Number
+        optional: true
+      - name: stretch_vlan_first
+        description: "First VLAN ID of the reserved DC-wide stretch range"
+        kind: Number
+        optional: true
+      - name: stretch_vlan_last
+        description: "Last VLAN ID of the reserved DC-wide stretch range"
+        kind: Number
+        optional: true
+      - name: leaf_server_ports
+        description: "Leaf server ports, one per server in the rack"
+        kind: List
+        optional: true
+      - name: leaf_uplink_ports
+        description: "Leaf uplinks in pod spine order (port n to pod spine n)"
+        kind: List
+        optional: true
+      - name: pod_spine_downlink_ports
+        description: "Pod spine downlinks in leaf order (port n to leaf n)"
+        kind: List
+        optional: true
+      - name: pod_spine_uplink_ports
+        description: "Pod spine uplinks: first half to plane box A, second half to box B"
+        kind: List
+        optional: true
+      - name: super_spine_border_ports
+        description: "Super-spine ports for the border pod's routed switches, in the border pod type's attached-role order"
+        kind: List
+        optional: true
+      - name: border_uplink_ports
+        description: "Border/service/DCI uplinks in super-spine order (P1A, P1B, P2A, ...)"
+        kind: List
+        optional: true
+      - name: mgmt_vrf
+        description: "Management VRF for Management1, eAPI, gNMI and the OOB default route"
+        kind: Text
+        optional: true
+      - name: oob_gateway_host_offset
+        description: "OOB gateway = OOB subnet network + this offset"
+        kind: Number
+        optional: true
+      - name: underlay_peer_group
+        description: "BGP peer group of the unnumbered underlay sessions"
+        kind: Text
+        optional: true
+      - name: overlay_peer_group
+        description: "BGP peer group of the EVPN overlay sessions (Loopback0 to Loopback0)"
+        kind: Text
+        optional: true
+      - name: underlay_max_routes
+        description: "maximum-routes on the underlay peer group"
+        kind: Number
+        optional: true
+      - name: overlay_max_routes
+        description: "maximum-routes on the EVPN peer group (0 = no limit)"
+        kind: Number
+        optional: true
+      - name: bgp_convergence_time
+        description: "bgp convergence time (s): longest startup wait for BGP convergence before advertising"
+        kind: Number
+        optional: true
+      - name: bgp_convergence_slow_peer_time
+        description: "bgp convergence slow-peer time (s): startup wait for a slow peer before converging without it"
+        kind: Number
+        optional: true
+      - name: evpn_ebgp_multihop
+        description: "ebgp-multihop on the EVPN peer group"
+        kind: Number
+        optional: true
+      - name: bfd_multihop_interval
+        description: "router bfd multihop interval (ms) for EVPN sessions"
+        kind: Number
+        optional: true
+      - name: bfd_multihop_min_rx
+        description: "router bfd multihop min-rx (ms) for EVPN sessions"
+        kind: Number
+        optional: true
+      - name: bfd_multihop_multiplier
+        description: "router bfd multihop multiplier for EVPN sessions"
+        kind: Number
+        optional: true
+      - name: day2_session_prefix
+        description: "EOS configure session name prefix for Day-2 pushes"
+        kind: Text
+        optional: true
+      - name: day2_commit_timer
+        description: "EOS commit timer hh:mm:ss for Day-2 pushes; an unconfirmed session rolls back after it"
+        kind: Text
+        optional: true
+      - name: day2_waves
+        description: "Day-2 push waves in order: list of lists of nornir-infrahub group expressions (a&b = both)"
+        kind: JSON
+        optional: true
+      - name: day2_canary_count
+        description: "Day-2 canary: this many first hosts (name order) of the first wave are pushed alone first, per site"
+        kind: Number
+        optional: true
+      - name: day2_max_workers
+        description: "Day-2 parallel pushes inside one wave"
+        kind: Number
+        optional: true
+      - name: day2_eapi_timeout_s
+        description: "Day-2 timeout (s) of one switch call, a full-config session load included"
+        kind: Number
+        optional: true
+      - name: failover_max_loss_ms
+        description: "max measured traffic loss (ms) on an unplanned failure: member or link shut, switch stop, ISP session loss"
+        kind: Number
+        optional: true
+      - name: drain_max_loss_ms
+        description: "max measured traffic loss (ms) when a switch is drained (BGP maintenance) before it stops"
+        kind: Number
+        optional: true
+      # EOS upgrade and drain playbooks (ansible/eos-upgrade.yml, ansible/drain.yml)
+      - name: drain_profile_name
+        description: "name of the BGP maintenance profile and its route-map used to drain a switch"
+        kind: Text
+        optional: true
+      - name: drain_as_path_prepend_count
+        description: "times the drain route-map prepends the switch's own ASN, inbound and outbound"
+        kind: Number
+        optional: true
+      # On-boot maintenance of every BGP switch (rendered config, not a playbook)
+      - name: onboot_maintenance_profile_name
+        description: "name of the on-boot unit profile, BGP profile and route-map (default profiles, drain prepend)"
+        kind: Text
+        optional: true
+      - name: onboot_maintenance_duration_s
+        description: "seconds unit System stays in maintenance after a boot (EOS on-boot duration)"
+        kind: Number
+        optional: true
+      - name: upgrade_image_name
+        description: "EOS image file name on flash for the upgrade; must contain the platform os_version"
+        kind: Text
+        optional: true
+      - name: upgrade_image_sha512
+        description: "SHA-512 of the upgrade image as published by Arista; the upgrade refuses without it"
+        kind: Text
+        optional: true
+      - name: upgrade_drain_timeout_s
+        description: "max seconds from quiesce until unit System is Under maintenance; else drain removed, run stops"
+        kind: Number
+        optional: true
+      - name: upgrade_traffic_timeout_s
+        description: "max seconds after the drain until every fabric neighbour routes around the switch; else undrain, run stops"
+        kind: Number
+        optional: true
+      - name: upgrade_reload_timeout_s
+        description: "max seconds from reload until eAPI answers show version again"
+        kind: Number
+        optional: true
+      - name: upgrade_verify_timeout_s
+        description: "max seconds for each verify (sessions Established, EVPN route count, no new alerts)"
+        kind: Number
+        optional: true
+      - name: upgrade_poll_s
+        description: "seconds between polls while draining, after reload and while verifying"
+        kind: Number
+        optional: true
+      - name: upgrade_role_order
+        description: "device roles in EOS upgrade order inside one pod; a pod switch whose role is not listed refuses the run"
+        kind: List
+        optional: true
+      - name: upgrade_max_drained_spines
+        description: "max switches of a spine role in one pod in maintenance at once during an upgrade or drain"
+        kind: Number
+        optional: true
+      - name: fabric_link_mtu
+        description: "MTU of fabric (switch-to-switch) ports"
+        kind: Number
+        optional: true
+      - name: storm_control_broadcast_pps
+        description: "Storm-control broadcast level (pps) on every server port"
+        kind: Number
+        optional: true
+      - name: storm_control_multicast_pps
+        description: "Storm-control multicast level (pps) on every server port"
+        kind: Number
+        optional: true
+      - name: storm_control_unknown_unicast_pps
+        description: "Storm-control unknown-unicast level (pps) on every server port"
+        kind: Number
+        optional: true
+      - name: evpn_gateway_peer_group
+        description: "BGP peer group of the DCI EVPN gateway sessions to the other DC's DCI Loopback0"
+        kind: Text
+        optional: true
+      - name: external_link_mtu
+        description: "MTU of numbered edge-to-ISP ports"
+        kind: Number
+        optional: true
+      - name: dci_link_mtu
+        description: "MTU of DCI circuit ports (carry VXLAN between the DCs)"
+        kind: Number
+        optional: true
+      - name: evpn_gateway_max_routes
+        description: "maximum-routes on the DCI EVPN gateway peer group, full build-out plus headroom"
+        kind: Number
+        optional: true
+      - name: evpn_gateway_max_routes_headroom_percent
+        description: "DCI EVPN limit as percent of the modelled full build-out type-5 count, rounded up to 1000"
+        kind: Number
+        optional: true
+      - name: external_multipath_relax
+        description: "ECMP over external eBGP peers with different AS paths (both BLs, both edges)"
+        kind: Boolean
+        optional: true
+      - name: dci_prefix_list_local
+        description: "Prefix-list of the DCI's own Loopback0/1, sent on DCI circuits"
+        kind: Text
+        optional: true
+      - name: dci_prefix_list_remote
+        description: "Prefix-list of the other DC's DCI Loopback0/1, accepted on DCI circuits"
+        kind: Text
+        optional: true
+      - name: dci_route_map_in
+        description: "Route-map applied inbound on DCI circuit neighbors"
+        kind: Text
+        optional: true
+      - name: dci_route_map_out
+        description: "Route-map applied outbound on DCI circuit neighbors"
+        kind: Text
+        optional: true
+      - name: dci_evpn_rcf
+        description: "RCF function on the DCI EVPN gateway peers (type-5 only, in and out)"
+        kind: Text
+        optional: true
+      - name: pod_boundary_evpn_rcf
+        description: "RCF function on pod spine EVPN peers to super-spines, in and out: type-5 + stretched VLAN RTs"
+        kind: Text
+        optional: true
+      - name: border_stretched_evpn_rcf
+        description: "RCF on super-spine EVPN peers to the border pod, in and out: denies stretched VLAN RTs"
+        kind: Text
+        optional: true
+      - name: pod_stretched_rt_list
+        description: "Extcommunity-list of the stretched VLAN route-targets used by the pod boundary RCF"
+        kind: Text
+        optional: true
+      - name: isp_max_routes
+        description: "Received-route limit per ISP neighbor before policy (full IPv4 table plus headroom)"
+        kind: Number
+        optional: true
+      - name: bogon_prefixes
+        description: "Special-purpose prefixes (RFC 6890): an internet aggregate inside one needs the lab flag"
+        kind: List
+        optional: true
+      - name: isp_route_map_in
+        description: "Route-map inbound on ISP neighbors: the default route only"
+        kind: Text
+        optional: true
+      - name: isp_route_map_out
+        description: "Route-map outbound on ISP neighbors (DC internet aggregates only)"
+        kind: Text
+        optional: true
+      - name: edge_to_border_route_map
+        description: "Route-map outbound from the edge to the border leaves (default route only)"
+        kind: Text
+        optional: true
+      - name: prefix_list_aggregates
+        description: "Prefix-list of the DC internet aggregates"
+        kind: Text
+        optional: true
+      - name: prefix_list_default
+        description: "Prefix-list holding only the default route"
+        kind: Text
+        optional: true
+      - name: isp_max_accepted_routes
+        description: "Accepted-route limit per ISP neighbor after inbound policy (default route only)"
+        kind: Number
+        optional: true
+      - name: isp_max_accepted_routes_v6
+        description: "Accepted-route limit per ISP IPv6 neighbor after inbound policy (::/0 only)"
+        kind: Number
+        optional: true
+      - name: isp_route_map_in_v6
+        description: "Route-map inbound on ISP IPv6 neighbors: ::/0 only"
+        kind: Text
+        optional: true
+      - name: isp_route_map_out_v6
+        description: "Route-map outbound on ISP IPv6 neighbors: the DC IPv6 aggregates only"
+        kind: Text
+        optional: true
+      - name: edge_to_border_route_map_v6
+        description: "Route-map outbound from the edge to the border leaves over IPv6: ISP-learned ::/0 only"
+        kind: Text
+        optional: true
+      - name: isp_max_routes_warning_percent
+        description: "maximum-routes warning limit per ISP neighbor, percent of isp_max_routes"
+        kind: Number
+        optional: true
+      - name: isp_as_path_list
+        description: "AS-path list matching routes learned from the DC's ISP routers"
+        kind: Text
+        optional: true
+      - name: isp_local_preference
+        description: "Edge inbound local-preference per ISP router, index = ISP router index; descending, above 100"
+        kind: List
+        optional: true
+      - name: prefix_list_aggregates_v6
+        description: "IPv6 prefix-list of the DC internet aggregates (sent to the ISPs)"
+        kind: Text
+        optional: true
+      - name: svi_mtu
+        description: "MTU of anycast-gateway SVIs; svi_mtu + vxlan_encap_overhead <= fabric_link_mtu"
+        kind: Number
+        optional: true
+      - name: vxlan_encap_overhead
+        description: "VXLAN encapsulation bytes over IPv4 (RFC 7348); svi_mtu + this must fit fabric_link_mtu"
+        kind: Number
+        optional: true
+      - name: vxlan_udp_port
+        description: "VXLAN UDP port"
+        kind: Number
+        optional: true
+      - name: anycast_gateway_mac
+        description: "ip virtual-router mac-address of the anycast gateway (EOS dotted form)"
+        kind: Text
+        optional: true
+      - name: anycast_gateway_host_offset
+        description: "Anycast gateway = segment network + this offset"
+        kind: Number
+        optional: true
+      - name: leaf_spanning_tree_mode
+        description: "Spanning-tree mode on leaves"
+        kind: Text
+        optional: true
+      - name: leaf_spanning_tree_priority
+        description: "MST 0 priority on leaves"
+        kind: Number
+        optional: true
+      - name: spine_spanning_tree_mode
+        description: "Spanning-tree mode on pod spines and super-spines (routed only)"
+        kind: Text
+        optional: true
+      - name: server_port_stp_edge
+        description: "Server port-channels are spanning-tree edge ports (portfast)"
+        kind: Boolean
+        optional: true
+      - name: server_port_bpduguard
+        description: "BPDU guard on server port-channels"
+        kind: Boolean
+        optional: true
+      - name: server_lacp_mode
+        description: "LACP mode of server ports in their ESI port-channel"
+        kind: Text
+        optional: true
+      - name: access_lacp_rate
+        description: "LACP rate (EOS lacp timer: fast or normal) of every host-facing access/ESI port-channel member"
+        kind: Text
+        optional: true
+      - name: esi_short_prefix
+        description: "First octet of the 6-byte short ESI (locally administered unicast)"
+        kind: Number
+        optional: true
+      - name: evpn_hostflap_window
+        description: "EVPN host-flap (MAC move) detection window in seconds"
+        kind: Number
+        optional: true
+      - name: evpn_hostflap_threshold
+        description: "EVPN host-flap (MAC move) detection threshold (moves)"
+        kind: Number
+        optional: true
+      - name: tacacs_server_group
+        description: "TACACS+ server group name used for login and exec authorisation"
+        kind: Text
+        optional: true
+      - name: tacacs_servers
+        description: "TACACS+ server addresses in the management VRF (keys come from the vault)"
+        kind: List
+        optional: true
+      - name: ntp_servers
+        description: "NTP server addresses in the management VRF"
+        kind: List
+        optional: true
+      - name: name_servers
+        description: "DNS server addresses in the management VRF"
+        kind: List
+        optional: true
+      - name: syslog_servers
+        description: "Syslog server addresses in the management VRF"
+        kind: List
+        optional: true
+      - name: eapi_protocol
+        description: "management api http-commands protocol"
+        kind: Text
+        optional: true
+      - name: eapi_ssl_profile
+        description: "management security SSL profile that eAPI serves its certificate from"
+        kind: Text
+        optional: true
+      - name: eapi_certificate
+        description: "eAPI certificate file in certificate: (copied from the vault by the push)"
+        kind: Text
+        optional: true
+      - name: eapi_certificate_key
+        description: "eAPI private key file in sslkey: (copied from the vault by the push)"
+        kind: Text
+        optional: true
+      - name: eapi_certificate_min_valid_days
+        description: "Day-2 push refuses an eAPI certificate that expires within this many days"
+        kind: Number
+        optional: true
+      - name: gnmi_transport_name
+        description: "management api gnmi grpc transport name (in the management VRF)"
+        kind: Text
+        optional: true
+      # Monitoring: gNMIc, Prometheus, Grafana provisioning
+      - name: gnmi_port
+        description: "Port the collector dials; switches listen on the EOS default (not rendered)"
+        kind: Number
+        optional: true
+      - name: monitoring_platform
+        description: "Platform name of the devices that are monitored over gNMI; stand-ins have none"
+        kind: Text
+        optional: true
+      - name: telemetry_user
+        description: "Read-only TACACS+ login of the gNMIc collector"
+        kind: Text
+        optional: true
+      - name: telemetry_secret
+        description: "Vault leaf and field of the telemetry password, under <prefix>/<site>/"
+        kind: JSON
+        optional: true
+      - name: monitoring_subscriptions
+        description: "gNMIc subscriptions: list of {name, paths, mode, interval}"
+        kind: JSON
+        optional: true
+      - name: monitoring_state_codes
+        description: "String-to-number codes per state path: list of {name, value_name, codes}"
+        kind: JSON
+        optional: true
+      - name: monitoring_target_labels
+        description: "Target label name to DcimDevice field path (dotted)"
+        kind: JSON
+        optional: true
+      - name: monitoring_label_renames
+        description: "Metric label renames: list of {match, name}"
+        kind: JSON
+        optional: true
+      - name: gnmic_encoding
+        description: "gNMI encoding gNMIc requests"
+        kind: Text
+        optional: true
+      - name: gnmic_insecure
+        description: "gNMIc dials plain gRPC without TLS (lab-grade)"
+        kind: Boolean
+        optional: true
+      - name: gnmic_targets_loader
+        description: "gNMIc file loader: {path in container, interval}"
+        kind: JSON
+        optional: true
+      - name: gnmic_prometheus_output
+        description: "gNMIc Prometheus output: {listen_port, path, metric_prefix, strings_as_labels, expiration}"
+        kind: JSON
+        optional: true
+      - name: prometheus_scrape
+        description: "Prometheus scrape of gNMIc: {interval, job_name}"
+        kind: JSON
+        optional: true
+      - name: prometheus_listen_port
+        description: "Prometheus web listen port"
+        kind: Number
+        optional: true
+      - name: prometheus_retention_days
+        description: "Prometheus retention per DC in days"
+        kind: Number
+        optional: true
+      - name: gnmic_image
+        description: "gNMIc container image with pinned tag"
+        kind: Text
+        optional: true
+      - name: prometheus_image
+        description: "Prometheus container image with pinned tag"
+        kind: Text
+        optional: true
+      - name: monitoring_oob_subnet_index
+        description: "Index of the /24 in each DC OOB block reserved for the monitoring nodes (never a pod's index)"
+        kind: Number
+        optional: true
+      - name: monitoring_oob_slots
+        description: "Monitoring node slots: host = that /24 + oob_host_offset + slot, per node name"
+        kind: JSON
+        optional: true
+      - name: grafana_datasource
+        description: "Grafana Prometheus datasource: {name, uid, access, editable, is_default}"
+        kind: JSON
+        optional: true
+      - name: grafana_dashboard_provider
+        description: "Grafana dashboard file provider: {folder, path, disable_deletion, allow_ui_updates}"
+        kind: JSON
+        optional: true
+      - name: monitoring_metric_paths
+        description: "Metric leaves of dashboards and alerts: {key: {path, up_state}}, under a subscription"
+        kind: JSON
+        optional: true
+      - name: monitoring_alerts
+        description: "Alert rules: group; per alert {for, severity, window, per_second}"
+        kind: JSON
+        optional: true
+      - name: monitoring_port_groups
+        description: "Role label; port-list attributes per role: fabric links, uplinks"
+        kind: JSON
+        optional: true
+      - name: monitoring_dashboards
+        description: "Grafana dashboards: uid/title prefix, tags, refresh, time, top_n, pod/device variables"
+        kind: JSON
+        optional: true
+      - name: monitoring_blackbox_image
+        description: "Prometheus blackbox_exporter container image with pinned tag"
+        kind: Text
+        optional: true
+      - name: grafana_image
+        description: "Grafana container image with pinned tag"
+        kind: Text
+        optional: true
+      - name: grafana_admin_user
+        description: "Grafana admin user name (its password comes from the environment or a vault)"
+        kind: Text
+        optional: true
+      - name: grafana_listen_port
+        description: "Grafana web listen port"
+        kind: Number
+        optional: true
+      - name: monitoring_probes
+        description: "blackbox probes: exporter port, interval, timeouts, job prefix, modules {prober, port/port_from}"
+        kind: JSON
+        optional: true
+      - name: monitoring_evpn_counts
+        description: "EVPN route counts per type: eAPI exporter port, job, timeouts, targets, metric, {type: show command}"
+        kind: JSON
+        optional: true
+      - name: monitoring_evpn_exporter_image
+        description: "container image with pinned tag that runs monitoring/evpn_exporter.py"
+        kind: Text
+        optional: true
+      # Nightly drift report and alert delivery
+      - name: drift_report
+        description: "Nightly drift report: timer, timeouts, workers, eAPI TLS, unit, Pushgateway port/job/metric/label"
+        kind: JSON
+        optional: true
+      - name: monitoring_pushgateway_image
+        description: "Pushgateway container image with pinned tag (drift report counts)"
+        kind: Text
+        optional: true
+      - name: monitoring_alert_delivery
+        description: "Alertmanager: port, grouping, timing, severities, webhook URLs, email; empty = UI only"
+        kind: JSON
+        optional: true
+      - name: monitoring_alertmanager_image
+        description: "Alertmanager container image with pinned tag"
+        kind: Text
+        optional: true
+      # Border/service pod external links and DCI
+      - name: firewall_clusters
+        description: "Firewall clusters: list of {name, index, units, vrfs}; index fixes ports, ASN, OOB"
+        kind: JSON
+        optional: true
+      - name: firewall_attach_role
+        description: "Pair role the firewall clusters attach to"
+        kind: Text
+        optional: true
+      - name: firewall_switch_ports
+        description: "Ports of each attach switch toward the firewall units, in cluster then unit order"
+        kind: List
+        optional: true
+      - name: firewall_unit_ports
+        description: "Stand-in firewall unit ports toward attach switch a, b"
+        kind: List
+        optional: true
+      - name: firewall_attachment_vlan_base
+        description: "Firewall attachment VLAN = this + slot (cluster, VRF order)"
+        kind: Number
+        optional: true
+      - name: firewall_attachment_prefix_length
+        description: "Prefix length of one firewall attachment subnet"
+        kind: Number
+        optional: true
+      - name: firewall_attachment_switch_hosts
+        description: "Attachment host numbers of attach switch a, b (SVI addresses)"
+        kind: List
+        optional: true
+      - name: firewall_attachment_peer_host
+        description: "Attachment host number of the firewall cluster address"
+        kind: Number
+        optional: true
+      - name: firewall_attachment_subnet_index
+        description: "Index of the /24 in the central /18 for firewall attachment subnets"
+        kind: Number
+        optional: true
+      - name: external_link_subnet_index
+        description: "Index of the /24 in the central /18 for border-edge and edge-ISP link subnets"
+        kind: Number
+        optional: true
+      - name: p2p_link_prefix_length
+        description: "Prefix length of a numbered point-to-point external or DCI link"
+        kind: Number
+        optional: true
+      - name: firewall_asn_offset
+        description: "Firewall cluster ASN n = this + cluster index, in the border pod's ASN stride"
+        kind: Number
+        optional: true
+      - name: isp_asn_offset
+        description: "ISP router ASN n = this + router index (from 0), in the border pod's ASN stride"
+        kind: Number
+        optional: true
+      - name: firewall_cluster_ports
+        description: "Ports per cluster block on each attach switch; cluster index i uses block i"
+        kind: Number
+        optional: true
+      - name: firewall_oob_slot_first
+        description: "OOB slot of a firewall unit = this + cluster index x firewall_cluster_ports + unit"
+        kind: Number
+        optional: true
+      - name: isp_oob_slot_first
+        description: "OOB slot of an ISP router = this + router index (from 0)"
+        kind: Number
+        optional: true
+      - name: dmz_firewall_vrf
+        description: "The DMZ pair hangs L2-only off the cluster that holds this VRF"
+        kind: Text
+        optional: true
+      - name: dmz_switch_ports
+        description: "DMZ switch ports toward the DMZ cluster's units, in unit order"
+        kind: List
+        optional: true
+      - name: dmz_unit_ports
+        description: "Stand-in firewall unit ports toward DMZ switch a, b"
+        kind: List
+        optional: true
+      - name: dmz_vlan_base
+        description: "DMZ VLAN k = this + k (k from 0)"
+        kind: Number
+        optional: true
+      - name: dmz_vlan_count
+        description: "DMZ VLANs on the DMZ pair"
+        kind: Number
+        optional: true
+      - name: dmz_subnet_index_first
+        description: "DMZ VLAN k subnet = /24 number this + k of the central /18"
+        kind: Number
+        optional: true
+      - name: dmz_gateway_host
+        description: "Host number of the firewall cluster gateway in each DMZ subnet"
+        kind: Number
+        optional: true
+      # IPv6 up to the DMZ only: ISP-edge, edge-border leaf, TRANSIT attachment, DMZ VLANs
+      - name: ipv6_vrfs
+        description: "VRFs that carry IPv6 (transit role only; tenant VRFs stay IPv4)"
+        kind: List
+        optional: true
+      - name: prefix_list_default_v6
+        description: "IPv6 prefix-list holding only the default route"
+        kind: Text
+        optional: true
+      - name: isp_max_routes_v6
+        description: "Received-route limit per ISP IPv6 neighbor before policy (full IPv6 table plus headroom)"
+        kind: Number
+        optional: true
+      - name: p2p_link_v6_prefix_length
+        description: "Prefix length of an IPv6 point-to-point link (RFC 6164)"
+        kind: Number
+        optional: true
+      - name: v6_subnet_prefix_length
+        description: "Prefix length of one IPv6 subnet carved from the DC's internet IPv6 aggregate"
+        kind: Number
+        optional: true
+      - name: v6_link_subnet_index
+        description: "Index of the /64 in the DC IPv6 aggregate holding the border-edge /127 links"
+        kind: Number
+        optional: true
+      - name: v6_isp_link_subnet_index
+        description: "Index of the /64 in the DC IPv6 aggregate holding the edge-ISP /127 links"
+        kind: Number
+        optional: true
+      - name: v6_attachment_subnet_index_first
+        description: "IPv6 attachment /64 index = this + the VRF's attachment_index"
+        kind: Number
+        optional: true
+      - name: v6_dmz_subnet_index_first
+        description: "DMZ VLAN k IPv6 /64 index = this + k in the DC IPv6 aggregate"
+        kind: Number
+        optional: true
+      - name: generator_max_removed_devices
+        description: "A pod run stops when it would remove more of its pod's devices than this"
+        kind: Number
+        optional: true
+      - name: generator_removal_allowed_pods
+        description: "Pods whose next run may remove devices beyond generator_max_removed_devices"
+        kind: List
+        optional: true
+      - name: generator_max_concurrent_saves
+        description: "Saves a pod run sends to Infrahub at once, per batch stage"
+        kind: Number
+        optional: true
+      - name: generator_read_page_size
+        description: "Values per filter chunk and records per page of each read a pod run sends to Infrahub"
+        kind: Number
+        optional: true
+      - name: generator_save_errors_listed
+        description: "Failed saves a stopped pod run lists by name before '+N more'"
+        kind: Number
+        optional: true
+      - name: vlan_id_max
+        description: "Highest usable 802.1Q VLAN ID"
+        kind: Number
+        optional: true
+      - name: standin_mgmt_interface
+        description: "Management interface name of firewall and ISP stand-ins (OOB address)"
+        kind: Text
+        optional: true
+      - name: edge_link_vrf
+        description: "VRF of the border leaf ports toward the edge pair"
+        kind: Text
+        optional: true
+      - name: border_edge_links
+        description: "Links from each border leaf to each edge switch"
+        kind: Number
+        optional: true
+      - name: border_edge_ports
+        description: "Border leaf ports toward the edge switches, in edge switch then link order"
+        kind: List
+        optional: true
+      - name: edge_border_ports
+        description: "Edge switch ports toward the border leaves, in border leaf then link order"
+        kind: List
+        optional: true
+      - name: isp_routers_per_edge
+        description: "ISP routers per internet edge"
+        kind: Number
+        optional: true
+      - name: isp_links_per_edge_switch
+        description: "Links from each ISP router to each edge switch"
+        kind: Number
+        optional: true
+      - name: edge_isp_ports
+        description: "Edge switch ports toward the ISP routers, in ISP router then link order"
+        kind: List
+        optional: true
+      - name: isp_router_ports
+        description: "Stand-in ISP router ports toward the edge switches, in edge switch then link order"
+        kind: List
+        optional: true
+      - name: dci_circuit_ports
+        description: "DCI switch ports toward the same member of the other DC's DCI pair"
+        kind: List
+        optional: true
+      - name: dci_link_subnet_index
+        description: "Index of the /24 in the owning DC's central /18 for inter-DC DCI link subnets"
+        kind: Number
+        optional: true
+    relationships:
+      - name: super_spine_model
+        description: "Super-spine device type"
+        peer: DcimDeviceType
+        identifier: design__super_spine_model
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: platform
+        description: "Platform (and EOS release) of every fabric switch"
+        peer: DcimPlatform
+        identifier: design__platform
+        kind: Attribute
+        cardinality: one
+        optional: true

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="614" viewBox="0 0 800 614" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Full lab layout</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">The pods of the full lab and the two ISP routers&#x27; links</text>
+<line x1="32" y1="80" x2="768" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<rect x="40.0" y="104.0" width="340.0" height="270.0" rx="8" fill="#dfe3e8"/>
+<text x="52.0" y="122.0" font-size="11" font-weight="700" fill="#5f6b7a" text-anchor="start">DC1</text>
+<rect x="460.0" y="104.0" width="300.0" height="270.0" rx="8" fill="#dfe3e8"/>
+<text x="472.0" y="122.0" font-size="11" font-weight="700" fill="#5f6b7a" text-anchor="start">DC2</text>
+<g class="block" data-name="DC1 super-spines"><rect x="50.0" y="138.0" width="320.0" height="44.0" rx="4" fill="#1f3a68" filter="url(#lift)"/>
+<text x="210.0" y="164.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8 super-spines</text>
+</g>
+<g class="block" data-name="DC2 super-spines"><rect x="470.0" y="138.0" width="280.0" height="44.0" rx="4" fill="#1f3a68" filter="url(#lift)"/>
+<text x="610.0" y="164.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8 super-spines</text>
+</g>
+<g class="block" data-name="DC1-POD01 / 4 spines, 8 leaves"><rect x="50.0" y="252.0" width="100.0" height="120.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="100.0" y="301.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01</text>
+<text x="100.0" y="316.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">4 spines, 8</text>
+<text x="100.0" y="331.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaves</text>
+</g>
+<g class="block" data-name="DC1-POD02 / 4 spines, 8 leaves"><rect x="160.0" y="252.0" width="100.0" height="120.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="210.0" y="301.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD02</text>
+<text x="210.0" y="316.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">4 spines, 8</text>
+<text x="210.0" y="331.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaves</text>
+</g>
+<g class="block" data-name="DC1-BORDER / border, service, DCI, edge, DMZ pairs"><rect x="270.0" y="252.0" width="100.0" height="120.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="320.0" y="286.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-BORDER</text>
+<text x="320.0" y="301.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">border,</text>
+<text x="320.0" y="316.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">service,</text>
+<text x="320.0" y="331.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">DCI, edge,</text>
+<text x="320.0" y="346.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">DMZ pairs</text>
+</g>
+<g class="block" data-name="DC2-BORDER / border, service, DCI, edge, DMZ pairs"><rect x="470.0" y="252.0" width="130.0" height="120.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="535.0" y="294.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">DC2-BORDER</text>
+<text x="535.0" y="309.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">border, service,</text>
+<text x="535.0" y="324.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">DCI, edge, DMZ</text>
+<text x="535.0" y="339.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">pairs</text>
+</g>
+<g class="block" data-name="DC2-POD01 / 4 spines, 8 leaves"><rect x="620.0" y="252.0" width="130.0" height="120.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="685.0" y="301.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">DC2-POD01</text>
+<text x="685.0" y="316.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">4 spines, 8</text>
+<text x="685.0" y="331.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaves</text>
+</g>
+<line x1="100.0" y1="252.0" x2="100.0" y2="182.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="210.0" y1="252.0" x2="210.0" y2="182.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="320.0" y1="252.0" x2="320.0" y2="182.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="535.0" y1="252.0" x2="535.0" y2="182.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="685.0" y1="252.0" x2="685.0" y2="182.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="377.2" y1="312.0" x2="462.8" y2="312.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="470.0,312.0 461.6,315.3 461.6,308.7" fill="#5e5e5e"/>
+<polygon points="370.0,312.0 378.4,308.7 378.4,315.3" fill="#5e5e5e"/>
+<text x="420.0" y="308.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">DCI links</text>
+<g class="block" data-name="DC1 ISP"><rect x="260.0" y="452.0" width="120.0" height="44.0" rx="4" fill="#546170" filter="url(#lift)"/>
+<text x="320.0" y="471.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">FRR ISP</text>
+<text x="320.0" y="486.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">routers</text>
+</g>
+<g class="block" data-name="DC2 ISP"><rect x="470.0" y="452.0" width="130.0" height="44.0" rx="4" fill="#546170" filter="url(#lift)"/>
+<text x="535.0" y="471.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">FRR ISP</text>
+<text x="535.0" y="486.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">routers</text>
+</g>
+<line x1="320.0" y1="372.0" x2="320.0" y2="452.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="535.0" y1="372.0" x2="535.0" y2="452.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="40.0" y1="522.0" x2="760.0" y2="522.0" stroke="#c9ced6"/>
+<rect x="40.0" y="538.0" width="26" height="14" rx="2" fill="#1f3a68"/>
+<text x="80.0" y="549.0" font-size="9.5" fill="#1f2933">super-spines</text>
+<rect x="180.1" y="538.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="220.1" y="549.0" font-size="9.5" fill="#1f2933">pod</text>
+<rect x="270.6" y="538.0" width="26" height="14" rx="2" fill="#5b3fa0"/>
+<text x="310.6" y="549.0" font-size="9.5" fill="#1f2933">border pod</text>
+<rect x="399.8" y="538.0" width="26" height="14" rx="2" fill="#546170"/>
+<text x="439.8" y="549.0" font-size="9.5" fill="#1f2933">ISP routers</text>
+<line x1="32" y1="578" x2="768" y2="578" stroke="#c9ced6"/>
+<text x="32" y="598" font-size="9.5" fill="#5f6b7a">Lines are cables. Each pod&#x27;s leaves and spines are cEOS; the ISP routers are FRR containers.</text>
+</svg>

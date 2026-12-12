@@ -1,0 +1,259 @@
+# cEOS 4.36.2F captures: show maintenance / units System / summary in the active and
+# drained (unit System quiesce) states, show boot-config, verify /sha512 and dir flash:. Copied verbatim below.
+### [active] show maintenance | json
+{
+    "units": {},
+    "interfaces": {},
+    "vrfs": {},
+    "warnings": [
+        "Maintenance Mode is disabled."
+    ]
+}
+### [active] show maintenance
+
+> show maintenance
+! Maintenance Mode is disabled. at line 1
+### [active] show maintenance units System | json
+{
+    "maintenanceUnits": {},
+    "warnings": [
+        "Maintenance Mode is disabled."
+    ]
+}
+### [active] show maintenance units System
+
+> show maintenance units System
+! Maintenance Mode is disabled. at line 1
+### [active] show maintenance summary | json
+{
+    "numUnitsConfigured": 0,
+    "unitStatistics": {
+        "active": 0,
+        "underMaintenance": 0,
+        "maintenanceModeEnter": 0,
+        "maintenanceModeExit": 0
+    },
+    "rateMonSummary": {
+        "numIntfsEnterMaint": 0,
+        "numIntfsUnderMaint": 0,
+        "numIntfsThresholdViolation": 0,
+        "numIntfsMaintDown": 0
+    },
+    "intfDirectlyInMaintenance": {
+        "underMaintenance": 0,
+        "maintenanceModeEnter": 0
+    },
+    "peerDirectlyInMaintenance": {
+        "underMaintenance": 0,
+        "maintenanceModeEnter": 0
+    },
+    "warnings": [
+        "Maintenance Mode is disabled."
+    ]
+}
+### [active] show maintenance bgp | json
+
+> show maintenance bgp | json
+% Invalid input at line 1
+### [drained] show maintenance | json
+{
+    "units": {
+        "System": {
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "stateChangeTime": 1793562039.9656012,
+            "onBootMaintenance": false,
+            "intfsViolatingTrafficThreshold": false,
+            "aggInBpsRate": 0,
+            "aggOutBpsRate": 0
+        }
+    },
+    "interfaces": {},
+    "vrfs": {}
+}
+### [drained] show maintenance
+Flags:
+o - On-boot maintenance
+v - Violating traffic threshold
+
+                                      Time since    Aggregate Rate (Mbps)      
+Unit Name        Status               last change           In        Out Flags
+---------------- ------------------ --------------- ---------- ---------- -----
+System           Under Maintenance    0:00:14 ago         0.00       0.00      
+
+### [drained] show maintenance units System | json
+{
+    "maintenanceUnits": {
+        "System": {
+            "origin": "builtin",
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "bgpGroups": [],
+            "interfaceGroups": [
+                "AllEthernetInterface"
+            ],
+            "timeOfStateChange": 1793562039.9656012,
+            "unitProfile": "Default",
+            "onBootMaintenance": false,
+            "history": [
+                {
+                    "eventInfo": "old state: 'maintenanceModeEnter' to new state: 'underMaintenance'",
+                    "timeStamp": 1793562039.9656022
+                },
+                {
+                    "eventInfo": "old state: 'active' to new state: 'maintenanceModeEnter'",
+                    "timeStamp": 1793562039.9482813
+                }
+            ],
+            "intfsViolatingTrafficThreshold": [],
+            "totalIntfTrafficViolations": 0
+        }
+    }
+}
+### [drained] show maintenance units System
+Unit Name: System
+   Origin: Built-in
+   Status: Under Maintenance
+   Unit Profile: Default
+   Time Since Last State Change: 0:00:15 ago
+   Interface Groups: 
+     AllEthernetInterface
+   History: 
+    2026-11-01 19:40:39  old state: 'maintenanceModeEnter' to new state: 'underMaintenance' 0:00:15 ago
+    2026-11-01 19:40:39  old state: 'active' to new state: 'maintenanceModeEnter' 0:00:15 ago
+
+### [drained] show maintenance summary | json
+{
+    "numUnitsConfigured": 1,
+    "unitStatistics": {
+        "active": 0,
+        "underMaintenance": 1,
+        "maintenanceModeEnter": 0,
+        "maintenanceModeExit": 0
+    },
+    "rateMonSummary": {
+        "numIntfsEnterMaint": 0,
+        "numIntfsUnderMaint": 0,
+        "numIntfsThresholdViolation": 0,
+        "numIntfsMaintDown": 0
+    },
+    "intfDirectlyInMaintenance": {
+        "underMaintenance": 0,
+        "maintenanceModeEnter": 0
+    },
+    "peerDirectlyInMaintenance": {
+        "underMaintenance": 0,
+        "maintenanceModeEnter": 0
+    }
+}
+### [drained] show maintenance bgp | json
+
+> show maintenance bgp | json
+% Invalid input at line 1
+### [boot] show boot-config | json
+{
+    "softwareImage": "(not set)",
+    "abootPassword": "(not set)",
+    "memTestIterations": 0,
+    "firstInstructionSecurity": "unsupported",
+    "firstInstructionVerifiedbootSupported": false,
+    "firstInstructionVerifiedbootEnabled": false,
+    "firstInstructionMeasuredbootSupported": false,
+    "firstInstructionMeasuredbootEnabled": false,
+    "securebootSupported": false,
+    "securebootEnabled": false,
+    "spiFlashWriteProtected": false,
+    "tpmPassword": false,
+    "aristaCertEnabled": false,
+    "spiUpdateEnabled": false,
+    "measuredbootSupported": false,
+    "measuredbootEnabled": false,
+    "pcrBanksEnabled": [],
+    "pcrBanksConfigured": [],
+    "certsLoaded": false,
+    "aristaCert": "",
+    "aristaCert2": "",
+    "aristaCert3": "",
+    "userCert": "",
+    "upgradeCert": "",
+    "fileChecksum": "",
+    "fileChecksumAlg": "sha1"
+}
+### [boot] show boot-config
+Software image: (not set)
+Console speed: (not set)
+Aboot password (encrypted): (not set)
+Memory test iterations: (not set)
+Checksum: (not set)
+Checksum algorithm: sha1
+### [boot] verify /sha512 flash:startup-config
+verify /sha512 (flash:startup-config) = 2d9b0bf9c2af7bcdc43b386f103a44148d5e3eaff93484f3d64a06d0dbb46716f8a40ff3d74bc37a910a18b1c7cc7c9a88b71f55dfd0e1bf70ed172f09aff5dd
+### [boot] dir flash: | json
+{
+    "urls": {
+        "flash:/": {
+            "entries": {
+                "AsuFastPktTransmit.log": {
+                    "permissions": "-rw-",
+                    "size": 231,
+                    "mtime": 1793562005.510702
+                },
+                "Fossil": {
+                    "permissions": "drwx",
+                    "size": 40,
+                    "mtime": 1793562005.887567
+                },
+                "SsuRestore.log": {
+                    "permissions": "-rw-",
+                    "size": 142,
+                    "mtime": 1793562005.119561
+                },
+                "SsuRestoreLegacy.log": {
+                    "permissions": "-rw-",
+                    "size": 142,
+                    "mtime": 1793562005.119561
+                },
+                "aboot": {
+                    "permissions": "drwx",
+                    "size": 60,
+                    "mtime": 1793562003.331547
+                },
+                "debug": {
+                    "permissions": "drwx",
+                    "size": 60,
+                    "mtime": 1793562005.839567
+                },
+                "fastpkttx.backup": {
+                    "permissions": "drwx",
+                    "size": 40,
+                    "mtime": 1793562005.510702
+                },
+                "kickstart-config": {
+                    "permissions": "-rw-",
+                    "size": 161,
+                    "mtime": 1793562005.35388
+                },
+                "persist": {
+                    "permissions": "drwx",
+                    "size": 180,
+                    "mtime": 1793562034.927789
+                },
+                "startup-config": {
+                    "permissions": "-rw-",
+                    "size": 164,
+                    "mtime": 1793562001.983537
+                },
+                "tpm-data": {
+                    "permissions": "drwx",
+                    "size": 40,
+                    "mtime": 1793562003.339548
+                }
+            },
+            "filesystem": {
+                "name": "flash:",
+                "totalBytes": 4685885440,
+                "freeBytes": 3485347840
+            }
+        }
+    }
+}

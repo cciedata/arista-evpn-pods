@@ -1,0 +1,8 @@
+{
+ "interfaces": {
+  "Vxlan1": {
+   "lineProtocolStatus": "up",
+   "interfaceStatus": "connected"
+  }
+ }
+}

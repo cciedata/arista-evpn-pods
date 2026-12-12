@@ -1,0 +1,26 @@
+digraph "DC1-services-dci" {
+  label="DC1: services, dci (border pods DC1-BORDER)\n8 DCI circuits, 2 EVPN gateway sessions to the other DC; link labels: A end then B end of the cable, port and addresses"; labelloc=t; fontname=Helvetica; fontsize=14;
+  rankdir=TB; newrank=true; nodesep=0.25; ranksep=1.5; splines=true; remincross=false;
+  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=9];
+  edge [fontname=Helvetica, fontsize=8, labelfontsize=8, arrowhead=none, color="#666666"];
+  { rank=same;
+    "DC1-BORDER-DCI1" [label="DC1-BORDER-DCI1\ndci\nAS 4201000005\nLo0 10.64.62.13/32", fillcolor="#d9ead3"];
+    "DC1-BORDER-DCI2" [label="DC1-BORDER-DCI2\ndci\nAS 4201000006\nLo0 10.64.62.14/32", fillcolor="#d9ead3"];
+  }
+    { rank=same; "DC1-BORDER-DCI1" -> "DC1-BORDER-DCI2" [style=invis]; }
+  subgraph cluster_0 {
+    label="other DC"; fontsize=10; style="dashed"; color="#999999";
+    "DC2-BORDER-DCI1" [label="DC2-BORDER-DCI1\ndci\nAS 4202000005\nLo0 10.96.62.13/32", fillcolor="#d9ead3"];
+    "DC2-BORDER-DCI2" [label="DC2-BORDER-DCI2\ndci\nAS 4202000006\nLo0 10.96.62.14/32", fillcolor="#d9ead3"];
+  }
+  "DC1-BORDER-DCI1" -> "DC2-BORDER-DCI1" [label="dci_circuit\nA Ethernet33/1 10.96.59.0/31\nB Ethernet33/1 10.96.59.1/31"];
+  "DC1-BORDER-DCI1" -> "DC2-BORDER-DCI1" [label="dci_circuit\nA Ethernet34/1 10.96.59.2/31\nB Ethernet34/1 10.96.59.3/31"];
+  "DC1-BORDER-DCI1" -> "DC2-BORDER-DCI1" [label="dci_circuit\nA Ethernet35/1 10.96.59.4/31\nB Ethernet35/1 10.96.59.5/31"];
+  "DC1-BORDER-DCI1" -> "DC2-BORDER-DCI1" [label="dci_circuit\nA Ethernet36/1 10.96.59.6/31\nB Ethernet36/1 10.96.59.7/31"];
+  "DC1-BORDER-DCI2" -> "DC2-BORDER-DCI2" [label="dci_circuit\nA Ethernet33/1 10.96.59.8/31\nB Ethernet33/1 10.96.59.9/31"];
+  "DC1-BORDER-DCI2" -> "DC2-BORDER-DCI2" [label="dci_circuit\nA Ethernet34/1 10.96.59.10/31\nB Ethernet34/1 10.96.59.11/31"];
+  "DC1-BORDER-DCI2" -> "DC2-BORDER-DCI2" [label="dci_circuit\nA Ethernet35/1 10.96.59.12/31\nB Ethernet35/1 10.96.59.13/31"];
+  "DC1-BORDER-DCI2" -> "DC2-BORDER-DCI2" [label="dci_circuit\nA Ethernet36/1 10.96.59.14/31\nB Ethernet36/1 10.96.59.15/31"];
+  "DC1-BORDER-DCI1" -> "DC2-BORDER-DCI1" [label="EVPN gateway (type-5)\nLo0 10.64.62.13/32 - 10.96.62.13/32", style="dashed", color="#b45f06", penwidth="2"];
+  "DC1-BORDER-DCI2" -> "DC2-BORDER-DCI2" [label="EVPN gateway (type-5)\nLo0 10.64.62.14/32 - 10.96.62.14/32", style="dashed", color="#b45f06", penwidth="2"];
+}

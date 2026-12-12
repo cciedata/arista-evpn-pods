@@ -1,0 +1,128 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+# Location tree: Site (one per DC) -> Hall -> Rack. Pods are not locations (schemas/fabric.yml, FabricPod):
+# a pod lives in one hall and owns racks there. The central room (super-spines, border/service pod) is a Hall with
+# hall_index 0; the server halls are 1-4.
+# Racks are generator-owned objects (one per leaf pair plus the pod's network rack); none are in object files.
+version: "1.0"
+nodes:
+  - name: Site
+    namespace: Location
+    label: Data Center
+    description: One data center of the fabric.
+    icon: mdi:office-building
+    inherit_from:
+      - LocationGeneric
+      - CoreArtifactTarget
+    include_in_menu: true
+    menu_placement: LocationGeneric
+    parent: ""
+    children: LocationHall
+    attributes:
+      - name: shortname
+        kind: Text
+        unique: true
+        optional: true
+      - name: dc_index
+        label: DC index
+        description: Index of the DC in the ASN and VNI schemes (DC1 = 1, DC2 = 2).
+        kind: Number
+        unique: true
+        optional: true
+      - name: allow_documentation_aggregates
+        label: Allow documentation aggregates
+        description: "Lab only: internet aggregates may lie in FabricDesign.bogon_prefixes (stand-ins)"
+        kind: Boolean
+        optional: true
+      - name: internet_aggregates
+        label: Internet aggregates
+        description: "Prefixes the DC's edge announces to its ISPs; the only routes sent outbound"
+        kind: List
+        optional: true
+    relationships:
+      - name: fabric_block
+        label: Fabric block
+        description: The DC's fabric /11; pod allocation blocks are /18s inside it.
+        peer: IpamPrefix
+        identifier: site__fabric_block
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: oob_block
+        label: OOB block
+        description: The DC's out-of-band block, outside the fabric /11.
+        peer: IpamPrefix
+        identifier: site__oob_block
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: pods
+        peer: FabricPod
+        identifier: pod__site
+        kind: Generic
+        cardinality: many
+        optional: true
+
+  - name: Hall
+    namespace: Location
+    label: Hall
+    description: A data hall with its own power, cooling and OOB; holds 3-4 pods.
+    icon: mdi:warehouse
+    inherit_from:
+      - LocationGeneric
+    include_in_menu: true
+    menu_placement: LocationGeneric
+    parent: LocationSite
+    children: LocationRack
+    attributes:
+      - name: hall_index
+        label: Hall index
+        description: "Index of the hall inside its DC: 0 = central room, 1-4 = server halls."
+        kind: Number
+        optional: true
+    relationships:
+      - name: pods
+        peer: FabricPod
+        identifier: pod__hall
+        kind: Generic
+        cardinality: many
+        optional: true
+
+  - name: Rack
+    namespace: Location
+    label: Rack
+    description: A rack in a hall; server racks hold one leaf pair, the network rack holds the pod spines.
+    icon: mdi:server
+    inherit_from:
+      - LocationGeneric
+      - LocationHosting
+    include_in_menu: true
+    menu_placement: LocationGeneric
+    parent: LocationHall
+    children: ""
+    attributes:
+      - name: rack_role
+        label: Rack role
+        kind: Dropdown
+        optional: true
+        choices:
+          - name: server
+            label: Server rack
+            description: One leaf pair and its servers.
+          - name: network
+            label: Pod network rack
+            description: The pod spines and patching toward the super-spines.
+          - name: central
+            label: Central rack
+            description: Super-spines, border/service pod, hall patch or core services.
+      - name: height
+        label: Height (U)
+        kind: Number
+        optional: true
+    relationships:
+      - name: pod
+        peer: FabricPod
+        identifier: pod__rack
+        kind: Attribute
+        cardinality: one
+        optional: true

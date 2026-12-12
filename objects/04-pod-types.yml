@@ -1,0 +1,11 @@
+---
+# Pod types: server, lab, border/service
+# racks role order
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: FabricPodType
+  data:
+    - {"name": "server", "pod_class": "server", "uplink_pattern": "spine_to_plane", "description": "Server pod: 4 pod spines + 16 leaf pairs (36 switches), 16 server racks + 1 network rack", "pod_spine_count": 4, "leaf_pair_count": 16, "server_rack_count": 16, "network_rack_count": 1, "links_per_super_spine": 4, "pair_role_order": ["leaf"], "pod_spine_model": "DCS-7050CX4M-48D8", "leaf_model": "DCS-7050SX3-48YC8"}
+    - {"name": "lab", "pod_class": "lab", "uplink_pattern": "spine_to_plane", "description": "Lab pod: 4 pod spines + 4 leaf pairs (12 switches)", "pod_spine_count": 4, "leaf_pair_count": 4, "server_rack_count": 4, "network_rack_count": 1, "links_per_super_spine": 4, "pair_role_order": ["leaf"], "pod_spine_model": "DCS-7050CX4M-48D8", "leaf_model": "DCS-7050SX3-48YC8"}
+    - {"name": "border", "pod_class": "border", "uplink_pattern": "direct_to_all_super_spines", "description": "Border/service pod: border, service, DCI, edge and DMZ pairs (10 switches); border, service and DCI pairs connect to all 8 super-spines", "pod_spine_count": 0, "leaf_pair_count": 0, "border_pair_count": 1, "service_pair_count": 1, "dci_pair_count": 1, "edge_pair_count": 1, "dmz_pair_count": 1, "super_spine_attached_roles": ["border_leaf", "service_leaf", "dci"], "links_per_super_spine": 1, "pair_role_order": ["border_leaf", "service_leaf", "dci", "edge", "dmz"], "server_rack_count": 0, "network_rack_count": 5, "border_model": "DCS-7280CR3A-24D12"}

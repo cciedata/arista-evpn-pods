@@ -1,0 +1,20 @@
+---
+# Drain or undrain switches by BGP maintenance (EOS maintenance mode, unit System).
+# Same lines as the lab FAIL-2 row (lab/fullab/failover.py) (lab/fullab/failover_lab.yml, EOS 4.36.2F syntax). One switch at a time: the guard
+# reads the pair partner / same-pod spines live and refuses to drain a second leaf of a pair or more spines of one pod
+# than FabricDesign.upgrade_max_drained_spines. The run stops at the first failing switch.
+#   python3 -m lab.upgrade.inventory --address URL --token-env VAR --branch main --design global --out inventory.upgrade.yml
+#   ansible-playbook -i inventory.upgrade.yml ansible/drain.yml -e eos_drain_hosts_pattern=dc1-pod01-s1 [-e eos_drain_action=undrain]
+- name: Drain or undrain (BGP maintenance, unit System)
+  hosts: "{{ eos_drain_hosts_pattern }}"
+  gather_facts: false
+  connection: ansible.netcommon.httpapi
+  serial: 1
+  max_fail_percentage: 0
+  any_errors_fatal: true
+  vars:
+    ansible_network_os: arista.eos.eos
+    ansible_httpapi_use_ssl: true
+    ansible_httpapi_validate_certs: true
+  roles:
+    - eos_drain

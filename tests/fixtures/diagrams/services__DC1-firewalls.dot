@@ -1,0 +1,93 @@
+digraph "DC1-services-firewalls" {
+  label="DC1: services, firewalls (border pods DC1-BORDER)\n24 firewall links, 5 firewall VRF attachments, 8 L2-only VLANs; link labels: A end then B end of the cable, port and addresses"; labelloc=t; fontname=Helvetica; fontsize=14;
+  rankdir=TB; newrank=true; nodesep=0.25; ranksep=1.5; splines=true; remincross=false;
+  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=9];
+  edge [fontname=Helvetica, fontsize=8, labelfontsize=8, arrowhead=none, color="#666666"];
+  subgraph cluster_0 {
+    label="VRFs (vrf_role; no zone object in Infrahub)"; fontsize=10; style="solid"; color="#999999";
+    "vrfs:DC1" [label="VRF CITRIX: tenant, L3 VNI 50022\nVRF DEV: tenant, L3 VNI 50002\nVRF PROD: tenant, L3 VNI 50001\nVRF REPLICATION: tenant, L3 VNI 50041\nVRF TRANSIT: transit, L3 VNI 50100", fillcolor="#cfe2f3", shape="note"];
+  }
+  { rank=same;
+    "DC1-BORDER-DMZ1" [label="DC1-BORDER-DMZ1\ndmz\nLo0 10.64.62.17/32", fillcolor="#fff2cc"];
+    "DC1-BORDER-DMZ2" [label="DC1-BORDER-DMZ2\ndmz\nLo0 10.64.62.18/32", fillcolor="#fff2cc"];
+  }
+    { rank=same; "DC1-BORDER-DMZ1" -> "DC1-BORDER-DMZ2" [style=invis]; }
+  { rank=same;
+    "DC1-BORDER-FW1A" [label="DC1-BORDER-FW1A\nfirewall\nAS 4201000500", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW1B" [label="DC1-BORDER-FW1B\nfirewall\nAS 4201000500", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW2A" [label="DC1-BORDER-FW2A\nfirewall\nAS 4201000501", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW2B" [label="DC1-BORDER-FW2B\nfirewall\nAS 4201000501", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW3A" [label="DC1-BORDER-FW3A\nfirewall\nAS 4201000502", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW3B" [label="DC1-BORDER-FW3B\nfirewall\nAS 4201000502", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW4A" [label="DC1-BORDER-FW4A\nfirewall\nAS 4201000503", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW4B" [label="DC1-BORDER-FW4B\nfirewall\nAS 4201000503", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW5A" [label="DC1-BORDER-FW5A\nfirewall\nAS 4201000504", fillcolor="#d9d2e9", width="1.8"];
+    "DC1-BORDER-FW5B" [label="DC1-BORDER-FW5B\nfirewall\nAS 4201000504", fillcolor="#d9d2e9", width="1.8"];
+  }
+    { rank=same; "DC1-BORDER-FW1A" -> "DC1-BORDER-FW1B" -> "DC1-BORDER-FW2A" -> "DC1-BORDER-FW2B" -> "DC1-BORDER-FW3A" -> "DC1-BORDER-FW3B" -> "DC1-BORDER-FW4A" -> "DC1-BORDER-FW4B" -> "DC1-BORDER-FW5A" -> "DC1-BORDER-FW5B" [style=invis]; }
+  { rank=same;
+    "DC1-BORDER-SL1" [label="DC1-BORDER-SL1\nservice_leaf\nAS 4201000003\nLo0 10.64.62.11/32", fillcolor="#e6e6e6", width="4.5"];
+    "DC1-BORDER-SL2" [label="DC1-BORDER-SL2\nservice_leaf\nAS 4201000004\nLo0 10.64.62.12/32", fillcolor="#e6e6e6", width="4.5"];
+  }
+    { rank=same; "DC1-BORDER-SL1" -> "DC1-BORDER-SL2" [style=invis]; }
+  subgraph cluster_1 {
+    label="firewall VRF attachments"; fontsize=10; style="solid"; color="#999999";
+    "att:DC1-BORDER-ESI-SL1-SL2 CITRIX" [label="DC1-BORDER-ESI-SL1-SL2 CITRIX\nVRF CITRIX (tenant)\nVLAN 3802\n10.64.61.16/29\nfirewall 10.64.61.19/29\nfirewall AS 4201000502", fillcolor="#f4cccc"];
+    "att:DC1-BORDER-ESI-SL1-SL2 DEV" [label="DC1-BORDER-ESI-SL1-SL2 DEV\nVRF DEV (tenant)\nVLAN 3801\n10.64.61.8/29\nfirewall 10.64.61.11/29\nfirewall AS 4201000501", fillcolor="#f4cccc"];
+    "att:DC1-BORDER-ESI-SL1-SL2 PROD" [label="DC1-BORDER-ESI-SL1-SL2 PROD\nVRF PROD (tenant)\nVLAN 3800\n10.64.61.0/29\nfirewall 10.64.61.3/29\nfirewall AS 4201000500", fillcolor="#f4cccc"];
+    "att:DC1-BORDER-ESI-SL1-SL2 REPLICATION" [label="DC1-BORDER-ESI-SL1-SL2 REPLICATION\nVRF REPLICATION (tenant)\nVLAN 3803\n10.64.61.24/29\nfirewall 10.64.61.27/29\nfirewall AS 4201000503", fillcolor="#f4cccc"];
+    "att:DC1-BORDER-ESI-SL1-SL2 TRANSIT" [label="DC1-BORDER-ESI-SL1-SL2 TRANSIT\nVRF TRANSIT (transit)\nVLAN 3804\n10.64.61.32/29\n2001:db8:1:104::/64\nfirewall 10.64.61.35/29, 2001:db8:1:104::3/64\nfirewall AS 4201000504", fillcolor="#f4cccc"];
+  }
+  subgraph cluster_2 {
+    label="L2-only VLANs (gateway on the firewall)"; fontsize=10; style="solid"; color="#999999";
+    "l2:DC1-BORDER-ESI-DMZ1-DMZ2:DC1-BORDER-FW5A+DC1-BORDER-FW5B" [label="DC1-BORDER-ESI-DMZ1-DMZ2 -> DC1-BORDER-FW5A, DC1-BORDER-FW5B\nVLAN 3900  10.64.48.0/24  2001:db8:1:200::/64  gateway 10.64.48.1/24, 2001:db8:1:200::1/64\nVLAN 3901  10.64.49.0/24  2001:db8:1:201::/64  gateway 10.64.49.1/24, 2001:db8:1:201::1/64\nVLAN 3902  10.64.50.0/24  2001:db8:1:202::/64  gateway 10.64.50.1/24, 2001:db8:1:202::1/64\nVLAN 3903  10.64.51.0/24  2001:db8:1:203::/64  gateway 10.64.51.1/24, 2001:db8:1:203::1/64\nVLAN 3904  10.64.52.0/24  2001:db8:1:204::/64  gateway 10.64.52.1/24, 2001:db8:1:204::1/64\nVLAN 3905  10.64.53.0/24  2001:db8:1:205::/64  gateway 10.64.53.1/24, 2001:db8:1:205::1/64\nVLAN 3906  10.64.54.0/24  2001:db8:1:206::/64  gateway 10.64.54.1/24, 2001:db8:1:206::1/64\nVLAN 3907  10.64.55.0/24  2001:db8:1:207::/64  gateway 10.64.55.1/24, 2001:db8:1:207::1/64", fillcolor="#ead1dc"];
+  }
+  "DC1-BORDER-FW1A" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet1/1"];
+  "DC1-BORDER-FW1A" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet1/1"];
+  "DC1-BORDER-FW1B" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet2/1"];
+  "DC1-BORDER-FW1B" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet2/1"];
+  "DC1-BORDER-FW2A" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet3/1"];
+  "DC1-BORDER-FW2A" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet3/1"];
+  "DC1-BORDER-FW2B" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet4/1"];
+  "DC1-BORDER-FW2B" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet4/1"];
+  "DC1-BORDER-FW3A" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet5/1"];
+  "DC1-BORDER-FW3A" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet5/1"];
+  "DC1-BORDER-FW3B" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet6/1"];
+  "DC1-BORDER-FW3B" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet6/1"];
+  "DC1-BORDER-FW4A" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet7/1"];
+  "DC1-BORDER-FW4A" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet7/1"];
+  "DC1-BORDER-FW4B" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet8/1"];
+  "DC1-BORDER-FW4B" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet8/1"];
+  "DC1-BORDER-FW5A" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet9/1"];
+  "DC1-BORDER-FW5A" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet9/1"];
+  "DC1-BORDER-FW5A" -> "DC1-BORDER-DMZ1" [label="peering\nA eth3\nB Ethernet1/1"];
+  "DC1-BORDER-FW5A" -> "DC1-BORDER-DMZ2" [label="peering\nA eth4\nB Ethernet1/1"];
+  "DC1-BORDER-FW5B" -> "DC1-BORDER-SL1" [label="peering\nA eth1\nB Ethernet10/1"];
+  "DC1-BORDER-FW5B" -> "DC1-BORDER-SL2" [label="peering\nA eth2\nB Ethernet10/1"];
+  "DC1-BORDER-FW5B" -> "DC1-BORDER-DMZ1" [label="peering\nA eth3\nB Ethernet2/1"];
+  "DC1-BORDER-FW5B" -> "DC1-BORDER-DMZ2" [label="peering\nA eth4\nB Ethernet2/1"];
+  "DC1-BORDER-SL1" -> "att:DC1-BORDER-ESI-SL1-SL2 CITRIX" [label="VLAN 3802"];
+  "DC1-BORDER-SL2" -> "att:DC1-BORDER-ESI-SL1-SL2 CITRIX" [label="VLAN 3802"];
+  "att:DC1-BORDER-ESI-SL1-SL2 CITRIX" -> "DC1-BORDER-FW3A" [label="CITRIX"];
+  "att:DC1-BORDER-ESI-SL1-SL2 CITRIX" -> "DC1-BORDER-FW3B" [label="CITRIX"];
+  "DC1-BORDER-SL1" -> "att:DC1-BORDER-ESI-SL1-SL2 DEV" [label="VLAN 3801"];
+  "DC1-BORDER-SL2" -> "att:DC1-BORDER-ESI-SL1-SL2 DEV" [label="VLAN 3801"];
+  "att:DC1-BORDER-ESI-SL1-SL2 DEV" -> "DC1-BORDER-FW2A" [label="DEV"];
+  "att:DC1-BORDER-ESI-SL1-SL2 DEV" -> "DC1-BORDER-FW2B" [label="DEV"];
+  "DC1-BORDER-SL1" -> "att:DC1-BORDER-ESI-SL1-SL2 PROD" [label="VLAN 3800"];
+  "DC1-BORDER-SL2" -> "att:DC1-BORDER-ESI-SL1-SL2 PROD" [label="VLAN 3800"];
+  "att:DC1-BORDER-ESI-SL1-SL2 PROD" -> "DC1-BORDER-FW1A" [label="PROD"];
+  "att:DC1-BORDER-ESI-SL1-SL2 PROD" -> "DC1-BORDER-FW1B" [label="PROD"];
+  "DC1-BORDER-SL1" -> "att:DC1-BORDER-ESI-SL1-SL2 REPLICATION" [label="VLAN 3803"];
+  "DC1-BORDER-SL2" -> "att:DC1-BORDER-ESI-SL1-SL2 REPLICATION" [label="VLAN 3803"];
+  "att:DC1-BORDER-ESI-SL1-SL2 REPLICATION" -> "DC1-BORDER-FW4A" [label="REPLICATION"];
+  "att:DC1-BORDER-ESI-SL1-SL2 REPLICATION" -> "DC1-BORDER-FW4B" [label="REPLICATION"];
+  "DC1-BORDER-SL1" -> "att:DC1-BORDER-ESI-SL1-SL2 TRANSIT" [label="VLAN 3804"];
+  "DC1-BORDER-SL2" -> "att:DC1-BORDER-ESI-SL1-SL2 TRANSIT" [label="VLAN 3804"];
+  "att:DC1-BORDER-ESI-SL1-SL2 TRANSIT" -> "DC1-BORDER-FW5A" [label="TRANSIT"];
+  "att:DC1-BORDER-ESI-SL1-SL2 TRANSIT" -> "DC1-BORDER-FW5B" [label="TRANSIT"];
+  "DC1-BORDER-DMZ1" -> "l2:DC1-BORDER-ESI-DMZ1-DMZ2:DC1-BORDER-FW5A+DC1-BORDER-FW5B" [label="trunk"];
+  "DC1-BORDER-DMZ2" -> "l2:DC1-BORDER-ESI-DMZ1-DMZ2:DC1-BORDER-FW5A+DC1-BORDER-FW5B" [label="trunk"];
+  "l2:DC1-BORDER-ESI-DMZ1-DMZ2:DC1-BORDER-FW5A+DC1-BORDER-FW5B" -> "DC1-BORDER-FW5A" [label="gateway"];
+  "l2:DC1-BORDER-ESI-DMZ1-DMZ2:DC1-BORDER-FW5A+DC1-BORDER-FW5B" -> "DC1-BORDER-FW5B" [label="gateway"];
+}

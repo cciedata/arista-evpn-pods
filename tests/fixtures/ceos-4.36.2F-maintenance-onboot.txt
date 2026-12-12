@@ -1,0 +1,341 @@
+# cEOS 4.36.2F, unit System in on-boot maintenance (rendered default unit profile FABRIC-BOOT, on-boot duration 2400)
+#. Raw replies, copied unchanged except for the section prefix:
+#   undrain-*  first run (onboot-undrain-4.36.2F.txt): boot1, boot2 = after a boot; after = after
+#             `maintenance / unit System / no quiesce` alone (still underMaintenance, onBootMaintenance true)
+#   exit-*    second run (onboot-exit-4.36.2F.txt, sections boot1/boot2 as that run labelled them)
+#   exit-after-c  second run, onboot-exit-after.json: after try C (`maintenance / no profile unit FABRIC-BOOT default`, run
+#             after try B on the same container): state active, onBootMaintenance false, unitProfile Default (the
+#             default unit profile removed), no onBootExitTime. Per-try results printed by the second run as SUMMARY lines (no
+#             raw reply): A lone no quiesce -> underMaintenance, onBoot true; B quiesce + no quiesce -> active, onBoot
+#             false (the line pair the playbook uses); C -> active, onBoot false. The off/active shape is the same.
+### [undrain-boot1] show maintenance | json
+{
+    "units": {
+        "System": {
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "stateChangeTime": 1793583149.7679858,
+            "onBootMaintenance": true,
+            "intfsViolatingTrafficThreshold": false,
+            "aggInBpsRate": 0,
+            "aggOutBpsRate": 0
+        }
+    },
+    "interfaces": {},
+    "vrfs": {}
+}
+### [undrain-boot1] show maintenance units System | json
+{
+    "maintenanceUnits": {
+        "System": {
+            "origin": "builtin",
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "bgpGroups": [
+                "AllBgpNeighborVrf-default"
+            ],
+            "interfaceGroups": [
+                "AllEthernetInterface"
+            ],
+            "timeOfStateChange": 1793583149.767986,
+            "unitProfile": "FABRIC-BOOT",
+            "onBootMaintenance": true,
+            "onBootExitTime": 1793585549.7681527,
+            "history": [
+                {
+                    "eventInfo": "old state: 'maintenanceModeEnter' to new state: 'underMaintenance'",
+                    "timeStamp": 1793583149.7679868
+                },
+                {
+                    "eventInfo": "old state: 'active' to new state: 'maintenanceModeEnter'",
+                    "timeStamp": 1793583147.421985
+                }
+            ],
+            "intfsViolatingTrafficThreshold": [],
+            "totalIntfTrafficViolations": 0
+        }
+    }
+}
+### [undrain-boot1] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+### [undrain-boot1] show logging last 5 minutes | include -i maint|error|invalid
+### [undrain-boot2] show maintenance | json
+{
+    "units": {
+        "System": {
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "stateChangeTime": 1793583198.3022563,
+            "onBootMaintenance": true,
+            "intfsViolatingTrafficThreshold": false,
+            "aggInBpsRate": 0,
+            "aggOutBpsRate": 0
+        }
+    },
+    "interfaces": {},
+    "vrfs": {}
+}
+### [undrain-boot2] show maintenance units System | json
+{
+    "maintenanceUnits": {
+        "System": {
+            "origin": "builtin",
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "bgpGroups": [
+                "AllBgpNeighborVrf-default"
+            ],
+            "interfaceGroups": [
+                "AllEthernetInterface"
+            ],
+            "timeOfStateChange": 1793583198.3022566,
+            "unitProfile": "FABRIC-BOOT",
+            "onBootMaintenance": true,
+            "onBootExitTime": 1793585598.3024616,
+            "history": [
+                {
+                    "eventInfo": "old state: 'maintenanceModeEnter' to new state: 'underMaintenance'",
+                    "timeStamp": 1793583198.3022575
+                },
+                {
+                    "eventInfo": "old state: 'active' to new state: 'maintenanceModeEnter'",
+                    "timeStamp": 1793583196.5400574
+                }
+            ],
+            "intfsViolatingTrafficThreshold": [],
+            "totalIntfTrafficViolations": 0
+        }
+    }
+}
+### [undrain-boot2] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+### [undrain-boot2] show logging last 5 minutes | include -i maint|error|invalid
+### [undrain-after] show maintenance | json
+{
+    "units": {
+        "System": {
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "stateChangeTime": 1793583198.3022559,
+            "onBootMaintenance": true,
+            "intfsViolatingTrafficThreshold": false,
+            "aggInBpsRate": 0,
+            "aggOutBpsRate": 0
+        }
+    },
+    "interfaces": {},
+    "vrfs": {}
+}
+### [undrain-after] show maintenance units System | json
+{
+    "maintenanceUnits": {
+        "System": {
+            "origin": "builtin",
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "bgpGroups": [
+                "AllBgpNeighborVrf-default"
+            ],
+            "interfaceGroups": [
+                "AllEthernetInterface"
+            ],
+            "timeOfStateChange": 1793583198.3022566,
+            "unitProfile": "FABRIC-BOOT",
+            "onBootMaintenance": true,
+            "onBootExitTime": 1793585598.3024619,
+            "history": [
+                {
+                    "eventInfo": "old state: 'maintenanceModeEnter' to new state: 'underMaintenance'",
+                    "timeStamp": 1793583198.3022573
+                },
+                {
+                    "eventInfo": "old state: 'active' to new state: 'maintenanceModeEnter'",
+                    "timeStamp": 1793583196.5400577
+                }
+            ],
+            "intfsViolatingTrafficThreshold": [],
+            "totalIntfTrafficViolations": 0
+        }
+    }
+}
+### [undrain-after] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+   !
+   unit System
+### [undrain-after] show logging last 5 minutes | include -i maint|error|invalid
+### [exit-boot1] show maintenance | json
+{
+    "units": {
+        "System": {
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "stateChangeTime": 1793583372.203785,
+            "onBootMaintenance": true,
+            "intfsViolatingTrafficThreshold": false,
+            "aggInBpsRate": 0,
+            "aggOutBpsRate": 0
+        }
+    },
+    "interfaces": {},
+    "vrfs": {}
+}
+### [exit-boot1] show maintenance units System | json
+{
+    "maintenanceUnits": {
+        "System": {
+            "origin": "builtin",
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "bgpGroups": [
+                "AllBgpNeighborVrf-default"
+            ],
+            "interfaceGroups": [
+                "AllEthernetInterface"
+            ],
+            "timeOfStateChange": 1793583372.2037854,
+            "unitProfile": "FABRIC-BOOT",
+            "onBootMaintenance": true,
+            "onBootExitTime": 1793585772.203976,
+            "history": [
+                {
+                    "eventInfo": "old state: 'maintenanceModeEnter' to new state: 'underMaintenance'",
+                    "timeStamp": 1793583372.2037864
+                },
+                {
+                    "eventInfo": "old state: 'active' to new state: 'maintenanceModeEnter'",
+                    "timeStamp": 1793583369.8061671
+                }
+            ],
+            "intfsViolatingTrafficThreshold": [],
+            "totalIntfTrafficViolations": 0
+        }
+    }
+}
+### [exit-boot1] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+### [exit-boot1] show logging last 5 minutes | include -i maint|error|invalid
+### [exit-boot2] show maintenance | json
+{
+    "units": {
+        "System": {
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "stateChangeTime": 1793583422.2421775,
+            "onBootMaintenance": true,
+            "intfsViolatingTrafficThreshold": false,
+            "aggInBpsRate": 0,
+            "aggOutBpsRate": 0
+        }
+    },
+    "interfaces": {},
+    "vrfs": {}
+}
+### [exit-boot2] show maintenance units System | json
+{
+    "maintenanceUnits": {
+        "System": {
+            "origin": "builtin",
+            "state": "underMaintenance",
+            "adminState": "underMaintenance",
+            "bgpGroups": [
+                "AllBgpNeighborVrf-default"
+            ],
+            "interfaceGroups": [
+                "AllEthernetInterface"
+            ],
+            "timeOfStateChange": 1793583422.2421775,
+            "unitProfile": "FABRIC-BOOT",
+            "onBootMaintenance": true,
+            "onBootExitTime": 1793585822.2422812,
+            "history": [
+                {
+                    "eventInfo": "old state: 'maintenanceModeEnter' to new state: 'underMaintenance'",
+                    "timeStamp": 1793583422.2421787
+                },
+                {
+                    "eventInfo": "old state: 'active' to new state: 'maintenanceModeEnter'",
+                    "timeStamp": 1793583420.5213137
+                }
+            ],
+            "intfsViolatingTrafficThreshold": [],
+            "totalIntfTrafficViolations": 0
+        }
+    }
+}
+### [exit-boot2] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+### [exit-boot2] show logging last 5 minutes | include -i maint|error|invalid
+### [exit-after-c] show maintenance units System | json
+{
+    "maintenanceUnits": {
+        "System": {
+            "origin": "builtin",
+            "state": "active",
+            "adminState": "active",
+            "bgpGroups": [
+                "AllBgpNeighborVrf-default"
+            ],
+            "interfaceGroups": [
+                "AllEthernetInterface"
+            ],
+            "timeOfStateChange": 1793583461.2694852,
+            "unitProfile": "Default",
+            "onBootMaintenance": false,
+            "history": [
+                {
+                    "eventInfo": "old state: 'maintenanceModeExit' to new state: 'active'",
+                    "timeStamp": 1793583461.2694857
+                },
+                {
+                    "eventInfo": "old state: 'underMaintenance' to new state: 'maintenanceModeExit'",
+                    "timeStamp": 1793583461.2552695
+                },
+                {
+                    "eventInfo": "old state: 'maintenanceModeEnter' to new state: 'underMaintenance'",
+                    "timeStamp": 1793583422.2421787
+                },
+                {
+                    "eventInfo": "old state: 'active' to new state: 'maintenanceModeEnter'",
+                    "timeStamp": 1793583420.5213137
+                }
+            ],
+            "intfsViolatingTrafficThreshold": [],
+            "totalIntfTrafficViolations": 0
+        }
+    }
+}

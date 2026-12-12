@@ -1,0 +1,3 @@
+{
+ "output": "VRF name: default\n-----------------\nDstAddr        MyDisc   YourDisc Interface/Transport      Type          LastUp \n---------- ---------- ---------- -------------------- --------- ---------------\n10.27.0.1  1054129351 4101761263                  NA  multihop  10/08/26 22:11 \n10.27.4.0    40816575  528860256   Ethernet49/1(143)    normal  10/08/26 22:11 \n"
+}

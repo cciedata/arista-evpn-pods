@@ -1,0 +1,28 @@
+---
+# Two DCs with their blocks; internet aggregates are lab stand-ins
+# from the RFC 2544 benchmarking range (one /22 per DC) until real public prefixes are assigned;
+# IPv6 lab stand-ins from the RFC 3849 documentation range, one /48 per DC
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: LocationSite
+  data:
+    - {"name": "DC1", "shortname": "dc1", "dc_index": 1, "allow_documentation_aggregates": true, "internet_aggregates": ["198.18.0.0/22", "2001:db8:1::/48"], "fabric_block": ["default", "10.64.0.0/11"], "oob_block": ["default", "10.200.0.0/16"]}
+    - {"name": "DC2", "shortname": "dc2", "dc_index": 2, "allow_documentation_aggregates": true, "internet_aggregates": ["198.18.4.0/22", "2001:db8:2::/48"], "fabric_block": ["default", "10.96.0.0/11"], "oob_block": ["default", "10.201.0.0/16"]}
+---
+# Four server halls per DC plus the central room as hall 0
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: LocationHall
+  data:
+    - {"name": "DC1-CENTRAL", "hall_index": 0, "parent": "DC1", "description": "Central room: super-spines and the border/service pod"}
+    - {"name": "DC1-H1", "hall_index": 1, "parent": "DC1"}
+    - {"name": "DC1-H2", "hall_index": 2, "parent": "DC1"}
+    - {"name": "DC1-H3", "hall_index": 3, "parent": "DC1"}
+    - {"name": "DC1-H4", "hall_index": 4, "parent": "DC1"}
+    - {"name": "DC2-CENTRAL", "hall_index": 0, "parent": "DC2", "description": "Central room: super-spines and the border/service pod"}
+    - {"name": "DC2-H1", "hall_index": 1, "parent": "DC2"}
+    - {"name": "DC2-H2", "hall_index": 2, "parent": "DC2"}
+    - {"name": "DC2-H3", "hall_index": 3, "parent": "DC2"}
+    - {"name": "DC2-H4", "hall_index": 4, "parent": "DC2"}

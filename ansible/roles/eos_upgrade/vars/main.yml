@@ -1,0 +1,8 @@
+---
+# EOS show commands of the verify (same commands as lab/checks/eos_checks.py CMDS bgp_ipv4 / bgp_ipv6 / bgp_evpn).
+# Not design values: they are the EOS commands whose replies the filters read (vrfs -> <vrf> -> peers -> peerState).
+eos_upgrade_bgp_commands:
+  - {command: show ip bgp summary vrf all, output: json}
+  - {command: show ipv6 bgp summary vrf all, output: json}
+  - {command: show bgp evpn summary, output: json}
+eos_upgrade_evpn_index: 2

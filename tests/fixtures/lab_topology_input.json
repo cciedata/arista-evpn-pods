@@ -1,0 +1,24 @@
+{
+  "lab_name": "demolab",
+  "mgmt": {"network": "demolab-mgmt", "ipv4_subnet": "192.0.2.0/24", "ipv4_gateway": "192.0.2.1"},
+  "kinds": {
+    "arista_ceos": {"image": "ceos:9.9.9F", "env": {"CLAB_MGMT_VRF": "MGMT"}},
+    "linux": {"image": "registry.example.test/frr:1.0.0"}
+  },
+  "models": {
+    "MODEL-A": {"interfaces": ["Ethernet1", "Ethernet2", "Ethernet3/1"]},
+    "MODEL-B": {"interfaces": ["Ethernet1/1", "Ethernet2/1"]}
+  },
+  "nodes": [
+    {"name": "N-LEAF1", "kind": "arista_ceos", "model": "MODEL-A", "mgmt_ipv4": "192.0.2.10",
+     "startup_config": "configs/N-LEAF1.cfg", "groups": {"site": "S1", "role": "leaf"}},
+    {"name": "N-SPINE1", "kind": "arista_ceos", "model": "MODEL-B", "mgmt_ipv4": "192.0.2.11",
+     "startup_config": "configs/N-SPINE1.cfg", "groups": {"site": "S1", "role": "spine"}},
+    {"name": "N-HOST1", "kind": "linux", "mgmt_ipv4": "192.0.2.200", "exec": ["sh /init.sh"],
+     "binds": ["configs/N-HOST1.sh:/init.sh:ro"], "groups": {"site": "S1", "role": "host"}}
+  ],
+  "links": [
+    {"a": {"node": "N-LEAF1", "interface": "Ethernet3/1"}, "b": {"node": "N-SPINE1", "interface": "Ethernet1/1"}},
+    {"a": {"node": "N-LEAF1", "interface": "Ethernet1"}, "b": {"node": "N-HOST1", "interface": "eth1"}}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "vrfs": {
+  "default": {
+   "peers": {},
+   "routerId": "10.64.62.13"
+  }
+ }
+}

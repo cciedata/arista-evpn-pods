@@ -1,0 +1,16 @@
+---
+# Certificate and key files the intended config's SSL profile names that the switch does not have (read only).
+- name: List certificate and sslkey files
+  arista.eos.eos_command:
+    commands:
+      - command: "dir certificate:"
+        output: text
+      - command: "dir sslkey:"
+        output: text
+  register: day2_tls_dir
+  ignore_errors: true
+
+- name: Compare with the files the intended config names
+  no_log: true
+  ansible.builtin.set_fact:
+    day2_tls_absent: "{{ ['cannot read dir certificate: / dir sslkey:'] if ((day2_tls_dir.failed | default(false)) or (day2_tls_dir.stdout | default([])) | length < 2) else (day2_lines | day2_tls_missing(day2_tls_dir.stdout[0], day2_tls_dir.stdout[1])) }}"

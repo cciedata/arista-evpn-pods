@@ -1,0 +1,3068 @@
+{
+ "data": {
+  "DcimDevice": {
+   "edges": [
+    {
+     "node": {
+      "asn": {
+       "node": {
+        "asn": {
+         "value": 4201001000
+        }
+       }
+      },
+      "interfaces": {
+       "edges": [
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": "OOB management"
+          },
+          "ip_addresses": {
+           "edges": [
+            {
+             "node": {
+              "address": {
+               "value": "10.200.1.11/24"
+              }
+             }
+            }
+           ]
+          },
+          "name": {
+           "value": "Management1"
+          },
+          "role": {
+           "value": "management"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfaceVirtual",
+          "description": {
+           "value": "Router ID, BGP peering"
+          },
+          "ip_addresses": {
+           "edges": [
+            {
+             "node": {
+              "address": {
+               "value": "10.64.126.1/32"
+              }
+             }
+            }
+           ]
+          },
+          "name": {
+           "value": "Loopback0"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001001
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.5/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-L1"
+                  },
+                  "role": {
+                   "value": "leaf"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet1/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-POD01-L1 Ethernet49/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet1/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001002
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.6/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-L2"
+                  },
+                  "role": {
+                   "value": "leaf"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet2/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-POD01-L2 Ethernet49/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet2/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001003
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.7/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-L3"
+                  },
+                  "role": {
+                   "value": "leaf"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet3/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-POD01-L3 Ethernet49/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet3/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001004
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.8/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-L4"
+                  },
+                  "role": {
+                   "value": "leaf"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet4/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-POD01-L4 Ethernet49/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet4/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001005
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.9/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-L5"
+                  },
+                  "role": {
+                   "value": "leaf"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet5/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-POD01-L5 Ethernet49/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet5/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001006
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.10/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-L6"
+                  },
+                  "role": {
+                   "value": "leaf"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet6/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-POD01-L6 Ethernet49/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet6/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001007
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.11/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-L7"
+                  },
+                  "role": {
+                   "value": "leaf"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet7/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-POD01-L7 Ethernet49/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet7/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001008
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.12/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-L8"
+                  },
+                  "role": {
+                   "value": "leaf"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet8/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-POD01-L8 Ethernet49/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet8/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet9/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet10/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet11/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet12/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet13/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet14/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet15/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet16/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet17/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet18/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet19/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet20/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet21/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet22/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet23/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet24/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet25/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet26/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet27/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet28/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet29/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet30/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet31/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet32/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet33/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet34/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet35/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet36/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet37/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet38/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet39/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet40/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet41/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet42/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet43/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet44/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet45/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet46/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet47/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet48/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet49/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-SS1A"
+                  },
+                  "role": {
+                   "value": "super_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet1/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-SS1A Ethernet1/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet49/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet50/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-SS1A"
+                  },
+                  "role": {
+                   "value": "super_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet2/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-SS1A Ethernet2/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet50/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet51/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-SS1A"
+                  },
+                  "role": {
+                   "value": "super_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet3/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-SS1A Ethernet3/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet51/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet52/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-SS1A"
+                  },
+                  "role": {
+                   "value": "super_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet4/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-SS1A Ethernet4/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet52/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet53/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.2/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-SS1B"
+                  },
+                  "role": {
+                   "value": "super_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet1/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-SS1B Ethernet1/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet53/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet54/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.2/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-SS1B"
+                  },
+                  "role": {
+                   "value": "super_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet2/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-SS1B Ethernet2/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet54/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet55/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.2/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-SS1B"
+                  },
+                  "role": {
+                   "value": "super_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet3/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-SS1B Ethernet3/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet55/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201001000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.126.1/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-POD01-S1"
+                  },
+                  "role": {
+                   "value": "pod_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet56/1"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000000
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.2/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-SS1B"
+                  },
+                  "role": {
+                   "value": "super_spine"
+                  }
+                 }
+                },
+                "name": {
+                 "value": "Ethernet4/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-SS1B Ethernet4/1"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet56/1"
+          },
+          "role": {
+           "value": "fabric"
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        }
+       ]
+      },
+      "loopback0": {
+       "edges": [
+        {
+         "node": {
+          "ip_addresses": {
+           "edges": [
+            {
+             "node": {
+              "address": {
+               "value": "10.64.126.1/32"
+              }
+             }
+            }
+           ]
+          },
+          "name": {
+           "value": "Loopback0"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-POD01-S1"
+      },
+      "pod": {
+       "node": {
+        "name": {
+         "value": "DC1-POD01"
+        }
+       }
+      },
+      "role": {
+       "value": "pod_spine"
+      },
+      "site": {
+       "node": {
+        "dc_index": {
+         "value": 1
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "FabricDesign": {
+   "edges": [
+    {
+     "node": {
+      "bfd_multihop_interval": {
+       "value": 300
+      },
+      "bfd_multihop_min_rx": {
+       "value": 300
+      },
+      "bfd_multihop_multiplier": {
+       "value": 3
+      },
+      "bgp_convergence_slow_peer_time": {
+       "value": 90
+      },
+      "bgp_convergence_time": {
+       "value": 300
+      },
+      "drain_as_path_prepend_count": {
+       "value": 2
+      },
+      "drain_profile_name": {
+       "value": "FABRIC-DRAIN"
+      },
+      "eapi_certificate": {
+       "value": "eapi.crt"
+      },
+      "eapi_certificate_key": {
+       "value": "eapi.key"
+      },
+      "eapi_protocol": {
+       "value": "https"
+      },
+      "eapi_ssl_profile": {
+       "value": "EAPI-TLS"
+      },
+      "evpn_ebgp_multihop": {
+       "value": 3
+      },
+      "fabric_link_mtu": {
+       "value": 9214
+      },
+      "gnmi_transport_name": {
+       "value": "default"
+      },
+      "l2_vni_dc_stride": {
+       "value": 1000000
+      },
+      "mgmt_vrf": {
+       "value": "MGMT"
+      },
+      "name_servers": {
+       "value": []
+      },
+      "ntp_servers": {
+       "value": []
+      },
+      "onboot_maintenance_duration_s": {
+       "value": 2400
+      },
+      "onboot_maintenance_profile_name": {
+       "value": "FABRIC-BOOT"
+      },
+      "oob_gateway_host_offset": {
+       "value": 1
+      },
+      "overlay_max_routes": {
+       "value": 0
+      },
+      "overlay_peer_group": {
+       "value": "EVPN-OVERLAY-PEERS"
+      },
+      "pod_boundary_evpn_rcf": {
+       "value": "POD_BOUNDARY_EVPN"
+      },
+      "pod_stretched_rt_list": {
+       "value": "ECL-POD-STRETCHED-RT"
+      },
+      "spine_spanning_tree_mode": {
+       "value": "none"
+      },
+      "stretch_vlan_first": {
+       "value": 3000
+      },
+      "stretch_vlan_last": {
+       "value": 3199
+      },
+      "stretch_vni_offset": {
+       "value": 900000
+      },
+      "syslog_servers": {
+       "value": []
+      },
+      "tacacs_server_group": {
+       "value": "TACACS"
+      },
+      "tacacs_servers": {
+       "value": []
+      },
+      "underlay_addressing": {
+       "value": "ipv6_link_local"
+      },
+      "underlay_max_routes": {
+       "value": 12000
+      },
+      "underlay_peer_group": {
+       "value": "IPv4-UNDERLAY-PEERS"
+      }
+     }
+    }
+   ]
+  },
+  "FabricSegment": {
+   "edges": [
+    {
+     "node": {
+      "l2_vni": {
+       "value": 1903000
+      },
+      "name": {
+       "value": "TEST-STRETCH-3000"
+      },
+      "site": {
+       "node": {
+        "dc_index": {
+         "value": 1
+        }
+       }
+      },
+      "stretched": {
+       "value": true
+      },
+      "stretched_pods": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-POD01"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-POD02"
+          }
+         }
+        }
+       ]
+      },
+      "vlan_id": {
+       "value": 3000
+      }
+     }
+    },
+    {
+     "node": {
+      "l2_vni": {
+       "value": 1903199
+      },
+      "name": {
+       "value": "TEST-STRETCH-3199"
+      },
+      "site": {
+       "node": {
+        "dc_index": {
+         "value": 1
+        }
+       }
+      },
+      "stretched": {
+       "value": true
+      },
+      "stretched_pods": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-POD01"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-POD02"
+          }
+         }
+        }
+       ]
+      },
+      "vlan_id": {
+       "value": 3199
+      }
+     }
+    }
+   ]
+  }
+ },
+ "transform": "pod_spine_config"
+}

@@ -1,0 +1,27 @@
+# diagrams_design: the FabricDesign values the diagrams use: the page size of every paged read, and
+# the values the logical views print (management VRF and servers, monitoring target, gateway host offsets, server port settings).
+query diagrams_design($design: String!) {
+  FabricDesign(name__value: $design) {
+    edges {
+      node {
+        generator_read_page_size { value }
+        mgmt_vrf { value }
+        anycast_gateway_host_offset { value }
+        oob_gateway_host_offset { value }
+        monitoring_platform { value }
+        gnmi_port { value }
+        gnmi_transport_name { value }
+        ntp_servers { value }
+        syslog_servers { value }
+        tacacs_servers { value }
+        name_servers { value }
+        server_homing { value }
+        leaf_server_ports { value }
+        server_lacp_mode { value }
+        access_lacp_rate { value }
+        server_port_stp_edge { value }
+        server_port_bpduguard { value }
+      }
+    }
+  }
+}

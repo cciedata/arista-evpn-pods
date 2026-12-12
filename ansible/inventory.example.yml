@@ -1,0 +1,14 @@
+---
+# Example inventory; copy to ansible/inventory.yml and set the address and user of the lab host.
+all:
+  children:
+    lab_hosts:
+      hosts:
+        lab-host-1:
+          ansible_host: 192.0.2.50
+          ansible_user: labadmin
+          lab_host_user: labadmin
+      vars:
+        # Supplied by the inventory generated from Infrahub; placeholders here, for a syntax check only.
+        lab_host_ceos_file: /var/lib/lab-images/EXAMPLE.tar.xz
+        lab_host_ceos_tag: "ceos:EXAMPLE"

@@ -1,0 +1,186 @@
+---
+# Repository config: schemas, objects (load order: schemas, then objects by file name), queries, transforms, generators.
+schemas:
+  - schemas/base
+  - schemas/locations.yml
+  - schemas/fabric.yml
+  - schemas/design.yml
+  - schemas/cabling.yml
+
+objects:
+  - objects/
+
+queries:
+  - name: pod_site
+    file_path: queries/pod_site.gql
+  - name: config_targets
+    file_path: queries/config_targets.gql
+  - name: leaf_config
+    file_path: queries/leaf_config.gql
+  - name: pod_spine_config
+    file_path: queries/pod_spine_config.gql
+  - name: super_spine_config
+    file_path: queries/super_spine_config.gql
+  - name: border_pod_config
+    file_path: queries/border_pod_config.gql
+  - name: monitoring_design
+    file_path: queries/monitoring_design.gql
+  - name: monitoring_devices
+    file_path: queries/monitoring_devices.gql
+  - name: pod_checks
+    file_path: queries/pod_checks.gql
+  - name: drift_devices
+    file_path: queries/drift_devices.gql
+
+# EOS startup-configs per role; targets are the role groups of objects/00-groups-config.yml.
+jinja2_transforms:
+  - name: leaf_config
+    description: Leaf EOS startup-config
+    query: leaf_config
+    template_path: templates/leaf_config.j2
+  - name: pod_spine_config
+    description: Pod spine EOS startup-config
+    query: pod_spine_config
+    template_path: templates/pod_spine_config.j2
+  - name: super_spine_config
+    description: Super-spine EOS startup-config
+    query: super_spine_config
+    template_path: templates/super_spine_config.j2
+  - name: border_leaf_config
+    description: Border leaf EOS startup-config
+    query: border_pod_config
+    template_path: templates/border_leaf_config.j2
+  - name: service_leaf_config
+    description: Service leaf EOS startup-config
+    query: border_pod_config
+    template_path: templates/service_leaf_config.j2
+  - name: dci_config
+    description: DCI switch EOS startup-config
+    query: border_pod_config
+    template_path: templates/dci_config.j2
+  - name: edge_config
+    description: Edge switch EOS startup-config
+    query: border_pod_config
+    template_path: templates/edge_config.j2
+  - name: dmz_config
+    description: DMZ switch EOS startup-config
+    query: border_pod_config
+    template_path: templates/dmz_config.j2
+
+artifact_definitions:
+  - name: leaf_config
+    artifact_name: startup-config
+    parameters:
+      device: name__value
+    content_type: text/plain
+    targets: leaf-config-targets
+    transformation: leaf_config
+  - name: pod_spine_config
+    artifact_name: startup-config
+    parameters:
+      device: name__value
+    content_type: text/plain
+    targets: pod-spine-config-targets
+    transformation: pod_spine_config
+  - name: super_spine_config
+    artifact_name: startup-config
+    parameters:
+      device: name__value
+    content_type: text/plain
+    targets: super-spine-config-targets
+    transformation: super_spine_config
+  - name: border_leaf_config
+    artifact_name: startup-config
+    parameters:
+      device: name__value
+    content_type: text/plain
+    targets: border-leaf-config-targets
+    transformation: border_leaf_config
+  - name: service_leaf_config
+    artifact_name: startup-config
+    parameters:
+      device: name__value
+    content_type: text/plain
+    targets: service-leaf-config-targets
+    transformation: service_leaf_config
+  - name: dci_config
+    artifact_name: startup-config
+    parameters:
+      device: name__value
+    content_type: text/plain
+    targets: dci-config-targets
+    transformation: dci_config
+  - name: edge_config
+    artifact_name: startup-config
+    parameters:
+      device: name__value
+    content_type: text/plain
+    targets: edge-config-targets
+    transformation: edge_config
+  - name: dmz_config
+    artifact_name: startup-config
+    parameters:
+      device: name__value
+    content_type: text/plain
+    targets: dmz-config-targets
+    transformation: dmz_config
+
+# Two definitions, listed in run order: pod_central (border pods: super-spines and the border pod)
+# before pod_site (server and lab pods). scripts/rebuild.py runs them in this order; Infrahub itself does not order
+# definitions, so a pod run stops cleanly while its DC's super-spines are missing.
+generator_definitions:
+  - name: pod_central
+    file_path: generators/pod_site.py
+    targets: pod-central-targets
+    query: pod_site
+    class_name: PodSiteGenerator
+    convert_query_response: false
+    parameters:
+      pod: name__value
+  - name: pod_site
+    file_path: generators/pod_site.py
+    targets: pod-generator-targets
+    query: pod_site
+    class_name: PodSiteGenerator
+    convert_query_response: false
+    parameters:
+      pod: name__value
+  # Third, after pod_site: one run (target: the FabricDesign object) sets all config groups' members by role
+  #
+  - name: config_targets
+    file_path: generators/config_targets.py
+    targets: config-sync-targets
+    query: config_targets
+    class_name: ConfigTargetsGenerator
+    convert_query_response: false
+    parameters:
+      design: name__value
+
+# Proposed-change checks of every pod: the pod generator target groups, one run per pod.
+# pod_values: every value the pod plan needs is present and in range (generators/pod_plan.py rules, PlanError).
+# pod_cabling: every cable of the pod joins two existing interfaces of the planned roles, as one planned link.
+check_definitions:
+  - name: pod_values_central
+    file_path: checks/pod_checks.py
+    class_name: PodValuesCheck
+    targets: pod-central-targets
+    parameters:
+      pod: name__value
+  - name: pod_values
+    file_path: checks/pod_checks.py
+    class_name: PodValuesCheck
+    targets: pod-generator-targets
+    parameters:
+      pod: name__value
+  - name: pod_cabling_central
+    file_path: checks/pod_checks.py
+    class_name: PodCablingCheck
+    targets: pod-central-targets
+    parameters:
+      pod: name__value
+  - name: pod_cabling
+    file_path: checks/pod_checks.py
+    class_name: PodCablingCheck
+    targets: pod-generator-targets
+    parameters:
+      pod: name__value

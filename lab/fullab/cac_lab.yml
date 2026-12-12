@@ -1,0 +1,25 @@
+# Lab input for the lab change-acceptance rows CAC-1..CAC-3 (lab/fullab/cac.py, lab/fullab/cac_lab.py)
+# change-acceptance rows
+# Lab knobs only. Devices, interfaces, cables, roles, configs and the LLDP transmit interval come from Infrahub, the
+# renders, the lab topology input or the live switches; nothing here is a fabric design value.
+change:                               # CAC-1 and CAC-2: one change type = the description of one cabled interface
+  role: leaf                          # the first lab cEOS of this Infrahub role (name order) ...
+                                      # ... and its first cabled interface (model port order, Infrahub cables)
+  text: "lab CAC test change {run_id}" # the new description (CAC-1 branch; CAC-2 merged, then reverted)
+cac1:
+  branch_prefix: cac1                 # Infrahub branch cac1-<run id>, deleted at the end; nothing is merged
+cac2:
+  branch_prefix: cac2                 # branch with the change, merged into the base branch
+  revert_prefix: cac2r                # branch that sets the recorded value back, merged into the base branch
+  merge_wait_s: 120                   # after a merge: until the base branch shows the merged value
+  merge_poll_s: 5
+  diff_wait_s: 120                    # after DiffUpdate: until get_diff_summary lists the branch change (empty after = FAIL)
+  diff_poll_s: 5
+cac3:
+  miscable_role: leaf                 # the first cEOS of this role (name order) with two single-link hosts: the host
+                                      # ends of those two links are swapped (lab only), then swapped back
+  capture_margin_s: 10                # host/ISP LLDP capture = live LLDP transmit interval + this
+  capture_workers: 12
+  restore_wait_s: 180                 # after the swap back: until each host bond has its LACP partner again
+  restore_poll_s: 5
+  tmp_prefix: cac                     # temporary interface name prefix during the netns move (cac<ifindex>)

@@ -1,0 +1,125 @@
+{
+ "vrfs": {
+  "CITRIX": {
+   "asn": "4201000003",
+   "peers": {
+    "10.64.61.19": {
+     "asn": "4201000502",
+     "description": "DC1-BORDER-ESI-SL1-SL2 CITRIX",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Idle",
+     "peerStateIdleReason": "NoInterface",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475529.786914,
+     "version": 4
+    }
+   },
+   "routerId": "10.64.62.11",
+   "vrf": "CITRIX"
+  },
+  "DEV": {
+   "asn": "4201000003",
+   "peers": {
+    "10.64.61.11": {
+     "asn": "4201000501",
+     "description": "DC1-BORDER-ESI-SL1-SL2 DEV",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Idle",
+     "peerStateIdleReason": "NoInterface",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475529.784816,
+     "version": 4
+    }
+   },
+   "routerId": "10.64.62.11",
+   "vrf": "DEV"
+  },
+  "PROD": {
+   "asn": "4201000003",
+   "peers": {
+    "10.64.61.3": {
+     "asn": "4201000500",
+     "description": "DC1-BORDER-ESI-SL1-SL2 PROD",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Idle",
+     "peerStateIdleReason": "NoInterface",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475529.781726,
+     "version": 4
+    }
+   },
+   "routerId": "10.64.62.11",
+   "vrf": "PROD"
+  },
+  "REPLICATION": {
+   "asn": "4201000003",
+   "peers": {
+    "10.64.61.27": {
+     "asn": "4201000503",
+     "description": "DC1-BORDER-ESI-SL1-SL2 REPLICATION",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Idle",
+     "peerStateIdleReason": "NoInterface",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475529.786165,
+     "version": 4
+    }
+   },
+   "routerId": "10.64.62.11",
+   "vrf": "REPLICATION"
+  },
+  "TRANSIT": {
+   "asn": "4201000003",
+   "peers": {
+    "10.64.61.35": {
+     "asn": "4201000504",
+     "description": "DC1-BORDER-ESI-SL1-SL2 TRANSIT",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Idle",
+     "peerStateIdleReason": "NoInterface",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475529.78534,
+     "version": 4
+    }
+   },
+   "routerId": "10.64.62.11",
+   "vrf": "TRANSIT"
+  },
+  "default": {
+   "asn": "4201000003",
+   "peers": {},
+   "routerId": "10.64.62.11",
+   "vrf": "default"
+  }
+ }
+}

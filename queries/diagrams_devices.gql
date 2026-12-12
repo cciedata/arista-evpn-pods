@@ -1,0 +1,22 @@
+# diagrams_devices: one page of devices with the fields the diagrams need (name, role, pod, hall, site, rack, ASN,
+# platform: the platform marks a monitoring target; device type: the port map gives each port's speed).
+# Relationship peers carry __typename: a hierarchical location peer is refused without it (see generators/pod_site.py).
+query diagrams_devices($limit: Int!, $offset: Int!) {
+  DcimDevice(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        role { value }
+        site { node { __typename name { value } } }
+        hall { node { __typename name { value } } }
+        pod { node { __typename name { value } } }
+        location { node { __typename ... on LocationRack { name { value } rack_role { value } } } }
+        asn { node { __typename asn { value } } }
+        platform { node { __typename name { value } } }
+        device_type { node { __typename name { value } port_groups { value } port_map_verified { value } } }
+      }
+    }
+  }
+}

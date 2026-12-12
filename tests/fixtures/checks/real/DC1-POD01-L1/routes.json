@@ -1,0 +1,686 @@
+{
+ "vrfs": {
+  "default": {
+   "routingDisabled": false,
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notSet",
+   "routes": {
+    "10.64.126.1/32": {
+     "hardwareProgrammed": true,
+     "routeType": "eBGP",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "preference": 200,
+     "metric": 0,
+     "vias": [
+      {
+       "nexthopAddr": "fe80::2c8c:23ff:feb4:7a2c",
+       "interface": "Ethernet49/1"
+      }
+     ],
+     "routeAction": "forward",
+     "directlyConnected": false
+    },
+    "10.64.126.5/32": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "preference": 0,
+     "metric": 0,
+     "vias": [
+      {
+       "interface": "Loopback0"
+      }
+     ],
+     "routeAction": "forward",
+     "directlyConnected": true
+    },
+    "10.64.127.5/32": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "preference": 0,
+     "metric": 0,
+     "vias": [
+      {
+       "interface": "Loopback1"
+      }
+     ],
+     "routeAction": "forward",
+     "directlyConnected": true
+    }
+   }
+  },
+  "CITRIX": {
+   "routingDisabled": false,
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notSet",
+   "routes": {
+    "10.64.104.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1500"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.105.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1501"
+      }
+     ],
+     "directlyConnected": true
+    }
+   }
+  },
+  "DEV": {
+   "routingDisabled": false,
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notSet",
+   "routes": {
+    "10.64.84.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1110"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.85.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1111"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.86.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1112"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.87.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1113"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.88.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1114"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.89.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1115"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.90.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1116"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.91.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1117"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.92.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1118"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.93.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1140"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.94.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1141"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.95.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1142"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.96.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1143"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.97.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1144"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.98.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1145"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.99.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1146"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.100.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1147"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.101.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1148"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.102.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1149"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.103.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1150"
+      }
+     ],
+     "directlyConnected": true
+    }
+   }
+  },
+  "MGMT": {
+   "routingDisabled": true,
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "reachable",
+   "routes": {
+    "0.0.0.0/0": {
+     "hardwareProgrammed": true,
+     "routeType": "static",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "preference": 1,
+     "metric": 0,
+     "routeAction": "forward",
+     "directlyConnected": false,
+     "vias": [
+      {
+       "nexthopAddr": "10.200.1.1",
+       "interface": "Management1"
+      }
+     ]
+    },
+    "10.200.1.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Management1"
+      }
+     ],
+     "directlyConnected": true
+    }
+   }
+  },
+  "PROD": {
+   "routingDisabled": false,
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notSet",
+   "routes": {
+    "10.64.64.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1010"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.65.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1011"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.66.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1012"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.67.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1013"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.68.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1014"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.69.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1015"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.70.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1016"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.71.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1017"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.72.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1040"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.73.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1041"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.74.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1042"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.75.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1043"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.76.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1044"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.77.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1045"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.78.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1046"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.79.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1047"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.80.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1048"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.81.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1049"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.82.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1050"
+      }
+     ],
+     "directlyConnected": true
+    },
+    "10.64.83.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1051"
+      }
+     ],
+     "directlyConnected": true
+    }
+   }
+  },
+  "REPLICATION": {
+   "routingDisabled": false,
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notSet",
+   "routes": {
+    "10.64.106.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "vias": [
+      {
+       "interface": "Vlan1598"
+      }
+     ],
+     "directlyConnected": true
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,829 @@
+{
+ "bgpEvpnInstances": {
+  "VLAN 3800": {
+   "ethernetSegments": {
+    "0000:0000:0202:0000:0101": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:01",
+     "importRTs": [
+      "02:02:00:00:01:01"
+     ],
+     "intf": "Port-Channel1",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0102": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:02",
+     "importRTs": [
+      "02:02:00:00:01:02"
+     ],
+     "intf": "Port-Channel2",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0103": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:03",
+     "importRTs": [
+      "02:02:00:00:01:03"
+     ],
+     "intf": "Port-Channel3",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0104": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:04",
+     "importRTs": [
+      "02:02:00:00:01:04"
+     ],
+     "intf": "Port-Channel4",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0105": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:05",
+     "importRTs": [
+      "02:02:00:00:01:05"
+     ],
+     "intf": "Port-Channel5",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0106": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:06",
+     "importRTs": [
+      "02:02:00:00:01:06"
+     ],
+     "intf": "Port-Channel6",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0107": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:07",
+     "importRTs": [
+      "02:02:00:00:01:07"
+     ],
+     "intf": "Port-Channel7",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0108": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:08",
+     "importRTs": [
+      "02:02:00:00:01:08"
+     ],
+     "intf": "Port-Channel8",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0109": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:09",
+     "importRTs": [
+      "02:02:00:00:01:09"
+     ],
+     "intf": "Port-Channel9",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:010a": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:0a",
+     "importRTs": [
+      "02:02:00:00:01:0a"
+     ],
+     "intf": "Port-Channel10",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    }
+   },
+   "exportRts": [
+    579270831149912
+   ],
+   "importRts": [
+    579270831149912
+   ],
+   "localVxlanIp": "10.96.63.11",
+   "mplsEnabled": false,
+   "rd": "10.96.62.11:3800",
+   "serviceIntf": "vlanBased",
+   "vxlanEnabled": true
+  },
+  "VLAN 3801": {
+   "ethernetSegments": {
+    "0000:0000:0202:0000:0101": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:01",
+     "importRTs": [
+      "02:02:00:00:01:01"
+     ],
+     "intf": "Port-Channel1",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0102": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:02",
+     "importRTs": [
+      "02:02:00:00:01:02"
+     ],
+     "intf": "Port-Channel2",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0103": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:03",
+     "importRTs": [
+      "02:02:00:00:01:03"
+     ],
+     "intf": "Port-Channel3",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0104": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:04",
+     "importRTs": [
+      "02:02:00:00:01:04"
+     ],
+     "intf": "Port-Channel4",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0105": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:05",
+     "importRTs": [
+      "02:02:00:00:01:05"
+     ],
+     "intf": "Port-Channel5",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0106": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:06",
+     "importRTs": [
+      "02:02:00:00:01:06"
+     ],
+     "intf": "Port-Channel6",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0107": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:07",
+     "importRTs": [
+      "02:02:00:00:01:07"
+     ],
+     "intf": "Port-Channel7",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0108": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:08",
+     "importRTs": [
+      "02:02:00:00:01:08"
+     ],
+     "intf": "Port-Channel8",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0109": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:09",
+     "importRTs": [
+      "02:02:00:00:01:09"
+     ],
+     "intf": "Port-Channel9",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:010a": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:0a",
+     "importRTs": [
+      "02:02:00:00:01:0a"
+     ],
+     "intf": "Port-Channel10",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    }
+   },
+   "exportRts": [
+    579275126117209
+   ],
+   "importRts": [
+    579275126117209
+   ],
+   "localVxlanIp": "10.96.63.11",
+   "mplsEnabled": false,
+   "rd": "10.96.62.11:3801",
+   "serviceIntf": "vlanBased",
+   "vxlanEnabled": true
+  },
+  "VLAN 3802": {
+   "ethernetSegments": {
+    "0000:0000:0202:0000:0101": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:01",
+     "importRTs": [
+      "02:02:00:00:01:01"
+     ],
+     "intf": "Port-Channel1",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0102": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:02",
+     "importRTs": [
+      "02:02:00:00:01:02"
+     ],
+     "intf": "Port-Channel2",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0103": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:03",
+     "importRTs": [
+      "02:02:00:00:01:03"
+     ],
+     "intf": "Port-Channel3",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0104": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:04",
+     "importRTs": [
+      "02:02:00:00:01:04"
+     ],
+     "intf": "Port-Channel4",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0105": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:05",
+     "importRTs": [
+      "02:02:00:00:01:05"
+     ],
+     "intf": "Port-Channel5",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0106": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:06",
+     "importRTs": [
+      "02:02:00:00:01:06"
+     ],
+     "intf": "Port-Channel6",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0107": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:07",
+     "importRTs": [
+      "02:02:00:00:01:07"
+     ],
+     "intf": "Port-Channel7",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0108": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:08",
+     "importRTs": [
+      "02:02:00:00:01:08"
+     ],
+     "intf": "Port-Channel8",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0109": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:09",
+     "importRTs": [
+      "02:02:00:00:01:09"
+     ],
+     "intf": "Port-Channel9",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:010a": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:0a",
+     "importRTs": [
+      "02:02:00:00:01:0a"
+     ],
+     "intf": "Port-Channel10",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    }
+   },
+   "exportRts": [
+    579279421084506
+   ],
+   "importRts": [
+    579279421084506
+   ],
+   "localVxlanIp": "10.96.63.11",
+   "mplsEnabled": false,
+   "rd": "10.96.62.11:3802",
+   "serviceIntf": "vlanBased",
+   "vxlanEnabled": true
+  },
+  "VLAN 3803": {
+   "ethernetSegments": {
+    "0000:0000:0202:0000:0101": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:01",
+     "importRTs": [
+      "02:02:00:00:01:01"
+     ],
+     "intf": "Port-Channel1",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0102": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:02",
+     "importRTs": [
+      "02:02:00:00:01:02"
+     ],
+     "intf": "Port-Channel2",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0103": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:03",
+     "importRTs": [
+      "02:02:00:00:01:03"
+     ],
+     "intf": "Port-Channel3",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0104": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:04",
+     "importRTs": [
+      "02:02:00:00:01:04"
+     ],
+     "intf": "Port-Channel4",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0105": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:05",
+     "importRTs": [
+      "02:02:00:00:01:05"
+     ],
+     "intf": "Port-Channel5",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0106": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:06",
+     "importRTs": [
+      "02:02:00:00:01:06"
+     ],
+     "intf": "Port-Channel6",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0107": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:07",
+     "importRTs": [
+      "02:02:00:00:01:07"
+     ],
+     "intf": "Port-Channel7",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0108": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:08",
+     "importRTs": [
+      "02:02:00:00:01:08"
+     ],
+     "intf": "Port-Channel8",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0109": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:09",
+     "importRTs": [
+      "02:02:00:00:01:09"
+     ],
+     "intf": "Port-Channel9",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:010a": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:0a",
+     "importRTs": [
+      "02:02:00:00:01:0a"
+     ],
+     "intf": "Port-Channel10",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    }
+   },
+   "exportRts": [
+    579283716051803
+   ],
+   "importRts": [
+    579283716051803
+   ],
+   "localVxlanIp": "10.96.63.11",
+   "mplsEnabled": false,
+   "rd": "10.96.62.11:3803",
+   "serviceIntf": "vlanBased",
+   "vxlanEnabled": true
+  },
+  "VLAN 3804": {
+   "ethernetSegments": {
+    "0000:0000:0202:0000:0101": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:01",
+     "importRTs": [
+      "02:02:00:00:01:01"
+     ],
+     "intf": "Port-Channel1",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0102": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:02",
+     "importRTs": [
+      "02:02:00:00:01:02"
+     ],
+     "intf": "Port-Channel2",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0103": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:03",
+     "importRTs": [
+      "02:02:00:00:01:03"
+     ],
+     "intf": "Port-Channel3",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0104": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:04",
+     "importRTs": [
+      "02:02:00:00:01:04"
+     ],
+     "intf": "Port-Channel4",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0105": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:05",
+     "importRTs": [
+      "02:02:00:00:01:05"
+     ],
+     "intf": "Port-Channel5",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0106": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:06",
+     "importRTs": [
+      "02:02:00:00:01:06"
+     ],
+     "intf": "Port-Channel6",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0107": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:07",
+     "importRTs": [
+      "02:02:00:00:01:07"
+     ],
+     "intf": "Port-Channel7",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0108": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:08",
+     "importRTs": [
+      "02:02:00:00:01:08"
+     ],
+     "intf": "Port-Channel8",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:0109": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:09",
+     "importRTs": [
+      "02:02:00:00:01:09"
+     ],
+     "intf": "Port-Channel9",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    },
+    "0000:0000:0202:0000:010a": {
+     "dFElectionState": "pending",
+     "dFPeer": {
+      "ip": ""
+     },
+     "forwardingPeers": [],
+     "importRT": "02:02:00:00:01:0a",
+     "importRTs": [
+      "02:02:00:00:01:0a"
+     ],
+     "intf": "Port-Channel10",
+     "nonDFPeers": [],
+     "redundancyMode": "allActive",
+     "state": "down"
+    }
+   },
+   "exportRts": [
+    579288011019100
+   ],
+   "importRts": [
+    579288011019100
+   ],
+   "localVxlanIp": "10.96.63.11",
+   "mplsEnabled": false,
+   "rd": "10.96.62.11:3804",
+   "serviceIntf": "vlanBased",
+   "vxlanEnabled": true
+  }
+ }
+}

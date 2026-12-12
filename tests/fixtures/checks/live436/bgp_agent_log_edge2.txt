@@ -1,0 +1,35 @@
+2026-10-31 22:43:42.057559  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.13 (VRF default AS 4201000002) old state OpenConfirm event Established new state Established
+2026-10-31 22:43:42.199228  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 2001:db8:1::f (VRF default AS 4201000002) old state OpenConfirm event Established new state Established
+2026-10-31 22:43:42.205603  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 2001:db8:1::d (VRF default AS 4201000002) old state OpenConfirm event Established new state Established
+2026-10-31 22:43:42.215598  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.15 (VRF default AS 4201000002) old state OpenConfirm event Established new state Established
+2026-10-31 22:44:06.634974  1832  1932 Log                  0 %BGP-3-NOTIFICATION: sent to neighbor 2001:db8:1::7 (VRF default AS 4201000001) 6/7 (Cease/connection collision resolution) 0 bytes 
+2026-10-31 22:44:06.640066  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 2001:db8:1::7 (VRF default AS 4201000001) old state OpenConfirm event Established new state Established
+2026-10-31 22:44:06.681555  1832  1932 Log                  0 %BGP-3-NOTIFICATION: sent to neighbor 2001:db8:1::5 (VRF default AS 4201000001) 6/7 (Cease/connection collision resolution) 0 bytes 
+2026-10-31 22:44:06.683744  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 2001:db8:1::5 (VRF default AS 4201000001) old state OpenConfirm event Established new state Established
+2026-10-31 22:44:06.692196  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.5 (VRF default AS 4201000001) old state OpenConfirm event Established new state Established
+2026-10-31 22:44:06.725455  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.7 (VRF default AS 4201000001) old state OpenConfirm event Established new state Established
+2026-10-31 22:45:12.064143  1832  1832 Log                  0 %BGP-5-VRF_AFI_SAFI_RIB_READY: BGP in VRF default has converged and all routes for address family IPv4 Unicast have been processed
+2026-10-31 22:45:12.064952  1832  1832 Log                  0 %BGP-5-VRF_AFI_SAFI_RIB_READY: BGP in VRF default has converged and all routes for address family IPv6 Unicast have been processed
+2026-10-31 23:00:22.684791  1832  1932 Log                  0 %BGP-3-NOTIFICATION: sent to neighbor 10.64.60.20 (VRF default AS 4201000600) 6/7 (Cease/connection collision resolution) 0 bytes 
+2026-10-31 23:00:22.686514  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.20 (VRF default AS 4201000600) old state OpenConfirm event Established new state Established
+2026-10-31 23:00:22.687232  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.22 (VRF default AS 4201000600) old state OpenConfirm event Established new state Established
+2026-10-31 23:00:22.687765  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 2001:db8:1:1::6 (VRF default AS 4201000600) old state OpenConfirm event Established new state Established
+2026-10-31 23:00:22.710575  1832  1932 Log                  0 %BGP-3-NOTIFICATION: sent to neighbor 2001:db8:1:1::4 (VRF default AS 4201000600) 6/7 (Cease/connection collision resolution) 0 bytes 
+2026-10-31 23:00:22.711237  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 2001:db8:1:1::4 (VRF default AS 4201000600) old state OpenConfirm event Established new state Established
+2026-10-31 23:00:26.002351  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.28 (VRF default AS 4201000601) old state OpenConfirm event Established new state Established
+2026-10-31 23:00:26.007114  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.30 (VRF default AS 4201000601) old state OpenConfirm event Established new state Established
+2026-10-31 23:00:26.012367  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 2001:db8:1:1::c (VRF default AS 4201000601) old state OpenConfirm event Established new state Established
+2026-10-31 23:00:26.013211  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 2001:db8:1:1::e (VRF default AS 4201000601) old state OpenConfirm event Established new state Established
+2026-10-31 23:10:03.627246  1832  1932 Log                  0 %BGP-3-NOTIFICATION: received from neighbor 10.64.60.22 (VRF default AS 4201000600) 6/2 (Cease/administrative shutdown <Hard Reset>) reason: 
+2026-10-31 23:10:03.627332  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.22 (VRF default AS 4201000600) old state Established event RecvHardReset new state Idle
+2026-10-31 23:10:03.690671  1832  1932 Log                  0 %BGP-3-NOTIFICATION: received from neighbor 10.64.60.30 (VRF default AS 4201000601) 6/2 (Cease/administrative shutdown <Hard Reset>) reason: 
+2026-10-31 23:10:03.690763  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.30 (VRF default AS 4201000601) old state Established event RecvHardReset new state Idle
+2026-10-31 23:10:10.965392  1832  1932 Log                  0 %BGP-3-NOTIFICATION: received from neighbor 10.64.60.20 (VRF default AS 4201000600) 6/2 (Cease/administrative shutdown <Hard Reset>) reason: 
+2026-10-31 23:10:10.965483  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.20 (VRF default AS 4201000600) old state Established event RecvHardReset new state Idle
+2026-10-31 23:12:16.894695  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.20 (VRF default AS 4201000600) old state OpenConfirm event Established new state Established
+2026-10-31 23:12:22.971659  1832  1932 Log                  0 %BGP-5-IF_MAXROUTESEARLYWARNING: Number of paths received from peer 10.64.60.20 (VRF default AS 4201000600) has exceeded the configured early warning limit (100)
+2026-10-31 23:14:37.282088  1832  1932 Log                  0 %BGP-5-IF_MAXROUTESLIMIT: Peer 10.64.60.20 (VRF default AS 4201000600) has exceeded its configured maximum total number of routes (200); Put into idle state forever
+2026-10-31 23:14:37.282198  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.20 (VRF default AS 4201000600) old state Established event MaxPath new state Idle
+2026-10-31 23:14:37.283353  1832  1938 Log                  0 %BGP-3-NOTIFICATION: sent to neighbor 10.64.60.20 (VRF default AS 4201000600) 6/1 (Cease/maximum number of prefixes reached <Hard Reset>) 0 bytes
+2026-10-31 23:15:33.679374  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.22 (VRF default AS 4201000600) old state OpenConfirm event Established new state Established
+2026-10-31 23:15:33.752049  1832  1932 Log                  0 %BGP-5-ADJCHANGE: peer 10.64.60.30 (VRF default AS 4201000601) old state OpenConfirm event Established new state Established

@@ -1,0 +1,137 @@
+{
+ "vrfs": {
+  "default": {
+   "asn": "4201000005",
+   "peers": {
+    "10.64.62.1": {
+     "asn": "4201000000",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.324635,
+     "version": 4
+    },
+    "10.64.62.2": {
+     "asn": "4201000000",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.320677,
+     "version": 4
+    },
+    "10.64.62.3": {
+     "asn": "4201000000",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.405649,
+     "version": 4
+    },
+    "10.64.62.4": {
+     "asn": "4201000000",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.326375,
+     "version": 4
+    },
+    "10.64.62.5": {
+     "asn": "4201000000",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.453398,
+     "version": 4
+    },
+    "10.64.62.6": {
+     "asn": "4201000000",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.399347,
+     "version": 4
+    },
+    "10.64.62.7": {
+     "asn": "4201000000",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.448527,
+     "version": 4
+    },
+    "10.64.62.8": {
+     "asn": "4201000000",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.436546,
+     "version": 4
+    },
+    "10.96.62.13": {
+     "asn": "4202000005",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.400399,
+     "version": 4
+    }
+   },
+   "routerId": "10.64.62.13",
+   "vrf": "default"
+  }
+ }
+}

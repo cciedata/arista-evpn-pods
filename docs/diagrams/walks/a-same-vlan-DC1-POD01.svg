@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1945" height="970" viewBox="0 0 1945 970" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">DC1-POD01 · Same VLAN, two leaf pairs</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">One frame from H1 to H2, both in VLAN 1010 (VRF PROD): bridged on L2 VNI 1011010</text>
+<line x1="32" y1="80" x2="1913" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<rect x="201.0" y="429.0" width="428.0" height="142.0" rx="6" fill="none" stroke="#cc4e00" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="951.0" y="429.0" width="428.0" height="142.0" rx="6" fill="none" stroke="#cc4e00" stroke-width="1.6" stroke-dasharray="6 4"/>
+<g class="walked" data-walked="DC1-POD01-L1|DC1-POD01-S1"><line x1="230.0" y1="447.0" x2="355.0" y2="254.0" stroke="#cc4e00" stroke-width="9" stroke-opacity="0.35" stroke-linecap="round"/></g>
+<g class="walked" data-walked="DC1-POD01-L3|DC1-POD01-S1"><line x1="980.0" y1="447.0" x2="435.0" y2="254.0" stroke="#cc4e00" stroke-width="9" stroke-opacity="0.35" stroke-linecap="round"/></g>
+<g class="walked" data-walked="DC1-POD01-L1|H1"><line x1="395.0" y1="694.0" x2="290.0" y2="553.0" stroke="#cc4e00" stroke-width="9" stroke-opacity="0.35" stroke-linecap="round"/></g>
+<g class="walked" data-walked="DC1-POD01-L3|H2"><line x1="1145.0" y1="694.0" x2="1040.0" y2="553.0" stroke="#cc4e00" stroke-width="9" stroke-opacity="0.35" stroke-linecap="round"/></g>
+<line x1="230.0" y1="447.0" x2="355.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="270.0" y1="447.0" x2="605.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="310.0" y1="447.0" x2="855.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="350.0" y1="447.0" x2="1105.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="480.0" y1="447.0" x2="395.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="520.0" y1="447.0" x2="645.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="560.0" y1="447.0" x2="895.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="600.0" y1="447.0" x2="1145.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="980.0" y1="447.0" x2="435.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1020.0" y1="447.0" x2="685.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1060.0" y1="447.0" x2="935.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1100.0" y1="447.0" x2="1185.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1230.0" y1="447.0" x2="475.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1270.0" y1="447.0" x2="725.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1310.0" y1="447.0" x2="975.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1350.0" y1="447.0" x2="1225.0" y2="254.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="395.0" y1="694.0" x2="290.0" y2="553.0" stroke="#2e7d32" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="435.0" y1="694.0" x2="540.0" y2="553.0" stroke="#2e7d32" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="1145.0" y1="694.0" x2="1040.0" y2="553.0" stroke="#2e7d32" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="1185.0" y1="694.0" x2="1290.0" y2="553.0" stroke="#2e7d32" stroke-width="0.9" stroke-linecap="round"/>
+<g class="device" data-name="DC1-POD01-L1">
+<rect x="215.0" y="455.0" width="150.0" height="90.0" rx="3" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="290.0" y="483.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-L1</text>
+<text x="290.0" y="497.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaf · AS 4201001001</text>
+<text x="290.0" y="511.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.5</text>
+<text x="290.0" y="525.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VTEP 10.64.127.5</text>
+<rect x="210.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="230.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<rect x="250.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="270.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">50/1</text>
+<rect x="290.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="310.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">51/1</text>
+<rect x="330.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="350.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">52/1</text>
+<rect x="270.0" y="537.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="290.0" y="548.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1</text>
+</g>
+<g class="device" data-name="DC1-POD01-L2">
+<rect x="465.0" y="455.0" width="150.0" height="90.0" rx="3" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="540.0" y="483.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-L2</text>
+<text x="540.0" y="497.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaf · AS 4201001002</text>
+<text x="540.0" y="511.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.6</text>
+<text x="540.0" y="525.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VTEP 10.64.127.6</text>
+<rect x="460.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="480.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<rect x="500.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="520.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">50/1</text>
+<rect x="540.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="560.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">51/1</text>
+<rect x="580.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="600.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">52/1</text>
+<rect x="520.0" y="537.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="540.0" y="548.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1</text>
+</g>
+<g class="device" data-name="DC1-POD01-L3">
+<rect x="965.0" y="455.0" width="150.0" height="90.0" rx="3" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="1040.0" y="483.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-L3</text>
+<text x="1040.0" y="497.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaf · AS 4201001003</text>
+<text x="1040.0" y="511.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.7</text>
+<text x="1040.0" y="525.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VTEP 10.64.127.7</text>
+<rect x="960.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="980.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<rect x="1000.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1020.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">50/1</text>
+<rect x="1040.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1060.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">51/1</text>
+<rect x="1080.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1100.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">52/1</text>
+<rect x="1020.0" y="537.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1040.0" y="548.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1</text>
+</g>
+<g class="device" data-name="DC1-POD01-L4">
+<rect x="1215.0" y="455.0" width="150.0" height="90.0" rx="3" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="1290.0" y="483.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-L4</text>
+<text x="1290.0" y="497.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaf · AS 4201001004</text>
+<text x="1290.0" y="511.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.8</text>
+<text x="1290.0" y="525.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VTEP 10.64.127.8</text>
+<rect x="1210.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1230.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<rect x="1250.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1270.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">50/1</text>
+<rect x="1290.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1310.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">51/1</text>
+<rect x="1330.0" y="447.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1350.0" y="458.5" font-size="8.5" fill="#1f2933" text-anchor="middle">52/1</text>
+<rect x="1270.0" y="537.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1290.0" y="548.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1</text>
+</g>
+<g class="device" data-name="DC1-POD01-S1">
+<rect x="332.1" y="170.0" width="165.8" height="76.0" rx="3" fill="#315796" filter="url(#lift)"/>
+<text x="415.0" y="198.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-S1</text>
+<text x="415.0" y="212.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">pod spine · AS 4201001000</text>
+<text x="415.0" y="226.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.1</text>
+<rect x="335.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="355.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1/1</text>
+<rect x="375.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="395.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">2/1</text>
+<rect x="415.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="435.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">3/1</text>
+<rect x="455.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="475.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">4/1</text>
+</g>
+<g class="device" data-name="DC1-POD01-S2">
+<rect x="582.1" y="170.0" width="165.8" height="76.0" rx="3" fill="#315796" filter="url(#lift)"/>
+<text x="665.0" y="198.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-S2</text>
+<text x="665.0" y="212.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">pod spine · AS 4201001000</text>
+<text x="665.0" y="226.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.2</text>
+<rect x="585.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="605.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1/1</text>
+<rect x="625.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="645.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">2/1</text>
+<rect x="665.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="685.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">3/1</text>
+<rect x="705.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="725.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">4/1</text>
+</g>
+<g class="device" data-name="DC1-POD01-S3">
+<rect x="832.1" y="170.0" width="165.8" height="76.0" rx="3" fill="#315796" filter="url(#lift)"/>
+<text x="915.0" y="198.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-S3</text>
+<text x="915.0" y="212.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">pod spine · AS 4201001000</text>
+<text x="915.0" y="226.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.3</text>
+<rect x="835.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="855.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1/1</text>
+<rect x="875.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="895.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">2/1</text>
+<rect x="915.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="935.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">3/1</text>
+<rect x="955.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="975.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">4/1</text>
+</g>
+<g class="device" data-name="DC1-POD01-S4">
+<rect x="1082.1" y="170.0" width="165.8" height="76.0" rx="3" fill="#315796" filter="url(#lift)"/>
+<text x="1165.0" y="198.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-S4</text>
+<text x="1165.0" y="212.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">pod spine · AS 4201001000</text>
+<text x="1165.0" y="226.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.4</text>
+<rect x="1085.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1105.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1/1</text>
+<rect x="1125.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1145.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">2/1</text>
+<rect x="1165.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1185.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">3/1</text>
+<rect x="1205.0" y="238.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1225.0" y="249.5" font-size="8.5" fill="#1f2933" text-anchor="middle">4/1</text>
+</g>
+<g class="device" data-name="H1">
+<rect x="340.0" y="702.0" width="150.0" height="90.0" rx="3" fill="#2e7d32" filter="url(#lift)"/>
+<text x="415.0" y="730.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">H1</text>
+<text x="415.0" y="744.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">server (example)</text>
+<text x="415.0" y="758.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">10.64.64.20 (example)</text>
+<text x="415.0" y="772.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VLAN 1010</text>
+<rect x="375.0" y="694.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="395.0" y="705.5" font-size="8.5" fill="#1f2933" text-anchor="middle">eth1</text>
+<rect x="415.0" y="694.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="435.0" y="705.5" font-size="8.5" fill="#1f2933" text-anchor="middle">eth2</text>
+</g>
+<g class="device" data-name="H2">
+<rect x="1090.0" y="702.0" width="150.0" height="90.0" rx="3" fill="#2e7d32" filter="url(#lift)"/>
+<text x="1165.0" y="730.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">H2</text>
+<text x="1165.0" y="744.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">server (example)</text>
+<text x="1165.0" y="758.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">10.64.64.30 (example)</text>
+<text x="1165.0" y="772.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VLAN 1010</text>
+<rect x="1125.0" y="694.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1145.0" y="705.5" font-size="8.5" fill="#1f2933" text-anchor="middle">eth1</text>
+<rect x="1165.0" y="694.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="1185.0" y="705.5" font-size="8.5" fill="#1f2933" text-anchor="middle">eth2</text>
+</g>
+<rect x="331.5" y="612.5" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="342.5" y="627.5" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="291.5" y="324.1" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="302.5" y="339.1" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="849.1" y="393.5" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="860.1" y="408.5" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<rect x="1081.5" y="612.5" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="1092.5" y="627.5" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="1435.0" y="150.0" font-size="13" font-weight="700" fill="#1f2933">The walk, step by step</text>
+<rect x="1436.0" y="165.0" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="1447.0" y="180.0" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="1469.0" y="180.0" font-size="10.5" font-weight="700" fill="#1f2933">H1 sends to H2&#x27;s MAC</text>
+<text x="1469.0" y="198.0" font-size="9.5" fill="#1f2933">10.64.64.20 to 10.64.64.30, both in VLAN 1010 (10.64.64.0/24, VRF PROD): one</text>
+<text x="1469.0" y="211.0" font-size="9.5" fill="#1f2933">subnet, so the frame is bridged. No routing, the TTL does not change.</text>
+<text x="1469.0" y="224.0" font-size="9.5" fill="#1f2933">H1 already knows H2&#x27;s MAC from ARP. It hashes the frame onto one member of its</text>
+<text x="1469.0" y="237.0" font-size="9.5" fill="#1f2933">bond, here to DC1-POD01-L1.</text>
+<rect x="1436.0" y="247.0" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="1447.0" y="262.0" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="1469.0" y="262.0" font-size="10.5" font-weight="700" fill="#1f2933">DC1-POD01-L1 looks up the destination MAC in VLAN 1010</text>
+<text x="1469.0" y="280.0" font-size="9.5" fill="#1f2933">It has a type-2 MAC route for H2 from DC1-POD01-L3 and DC1-POD01-L4, both</text>
+<text x="1469.0" y="293.0" font-size="9.5" fill="#1f2933">naming H2&#x27;s Ethernet segment (DC1-POD01-ESI-L3-L4). The type-1 routes of that</text>
+<text x="1469.0" y="306.0" font-size="9.5" fill="#1f2933">segment let DC1-POD01-L1 load-share across both leaves.</text>
+<rect x="1436.0" y="316.0" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="1447.0" y="331.0" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="1469.0" y="331.0" font-size="10.5" font-weight="700" fill="#1f2933">DC1-POD01-L1 encapsulates with L2 VNI 1011010</text>
+<text x="1469.0" y="349.0" font-size="9.5" fill="#1f2933">Outer source 10.64.127.5 (DC1-POD01-L1&#x27;s VTEP), outer destination 10.64.127.7</text>
+<text x="1469.0" y="362.0" font-size="9.5" fill="#1f2933">(DC1-POD01-L3&#x27;s VTEP), UDP 4789.</text>
+<rect x="1436.0" y="372.0" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="1447.0" y="387.0" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1469.0" y="387.0" font-size="10.5" font-weight="700" fill="#1f2933">DC1-POD01-S1 forwards on the underlay</text>
+<text x="1469.0" y="405.0" font-size="9.5" fill="#1f2933">DC1-POD01-L1 hashes the outer packet onto one of its 4 uplinks. The pod spine</text>
+<text x="1469.0" y="418.0" font-size="9.5" fill="#1f2933">forwards on the underlay /32 of 10.64.127.7.</text>
+<rect x="1436.0" y="428.0" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="1447.0" y="443.0" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="1469.0" y="443.0" font-size="10.5" font-weight="700" fill="#1f2933">DC1-POD01-L3 decapsulates and bridges</text>
+<text x="1469.0" y="461.0" font-size="9.5" fill="#1f2933">VNI 1011010 maps to VLAN 1010; DC1-POD01-L3 sends the frame out the</text>
+<text x="1469.0" y="474.0" font-size="9.5" fill="#1f2933">port-channel to H2.</text>
+<text x="1435.0" y="499.0" font-size="9.5" fill="#5f6b7a">The return path is the same with the roles swapped, and may use DC1-POD01-L4 instead</text>
+<text x="1435.0" y="512.0" font-size="9.5" fill="#5f6b7a">of DC1-POD01-L3. If H2 were on DC1-POD01-L2, the partner of DC1-POD01-L1, the frame</text>
+<text x="1435.0" y="525.0" font-size="9.5" fill="#5f6b7a">would still cross a spine: the pair has no peer link.</text>
+<line x1="32.0" y1="842.0" x2="1913.0" y2="842.0" stroke="#c9ced6"/>
+<rect x="32.0" y="858.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="72.0" y="869.0" font-size="9.5" fill="#1f2933">pod spine</text>
+<rect x="155.6" y="858.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="195.6" y="869.0" font-size="9.5" fill="#1f2933">leaf</text>
+<rect x="251.6" y="858.0" width="26" height="14" rx="2" fill="#2e7d32"/>
+<text x="291.6" y="869.0" font-size="9.5" fill="#1f2933">server (example)</text>
+<rect x="406.8" y="857.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="426.8" y="868.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<text x="453.8" y="869.0" font-size="9.5" fill="#1f2933">port</text>
+<line x1="509.8" y1="865.0" x2="535.8" y2="865.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<text x="549.8" y="869.0" font-size="9.5" fill="#1f2933">100G cable</text>
+<line x1="638.9" y1="865.0" x2="664.9" y2="865.0" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round"/>
+<text x="678.9" y="869.0" font-size="9.5" fill="#1f2933">server / host link</text>
+<rect x="812.1" y="858.0" width="26" height="14" rx="3" fill="none" stroke="#cc4e00" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="852.1" y="869.0" font-size="9.5" fill="#1f2933">switch pair</text>
+<text x="32.0" y="890.0" font-size="9.5" fill="#5f6b7a">Not yet verified on the switch: the port map, and so the speeds, of DCS-7050CX4M-48D8 (pod spine).</text>
+<rect x="33.0" y="899.0" width="22.0" height="22" rx="11" fill="#cc4e00" stroke="#ffffff" stroke-width="2"/>
+<text x="44.0" y="914.0" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="64.0" y="914.0" font-size="9.5" fill="#1f2933">step of the walk, on the cable that carries it; the shaded cables are the path</text>
+<line x1="32" y1="934" x2="1913" y2="934" stroke="#c9ced6"/>
+<text x="32" y="954" font-size="9.5" fill="#5f6b7a">Generated from Infrahub: devices, cables, VRFs, segments, VNIs and IP addresses as stored there. The servers and their cables are examples inside the real subnets: servers are not in Infrahub.</text>
+</svg>

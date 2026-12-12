@@ -1,0 +1,810 @@
+{# DCI switch EOS startup-config, rendered from queries/border_pod_config.gql.
+   EVPN VTEP and EVPN gateway (type-5) to the other DC over numbered point-to-point circuits.
+   Strict: every value comes from the query; a missing, null or empty value stops the render.
+   Fabric links are unnumbered toward the super-spines; external links are numbered.
+   Secrets are never rendered: __VAULT_INCLUDE_AAA_SECRETS__ is replaced by the Day-2 push from the vault.
+   The body below the role check is identical in the five border pod templates (tested). #}
+{# ---------------------------------------------------------------- strict helpers #}
+{% macro req(v) %}{% if v is none or (v is string and v == "") %}{{ missing_value_in_infrahub }}{% else %}{{ v }}{% endif %}{% endmacro %}
+{% macro touch(v) %}{% if v is undefined %}{{ v }}{% endif %}{% endmacro %}
+{% macro flag(v) %}{% if v is none %}{{ missing_value_in_infrahub }}{% elif v %}1{% endif %}{% endmacro %}
+{% macro fail(why) %}{{ why ~ render_stopped }}{% endmacro %}
+{% macro one(edges, why) %}{% if edges | length != 1 %}{{ fail(why) }}{% endif %}{% endmacro %}
+{# ---------------------------------------------------------------- IPv4 arithmetic without filters #}
+{% macro ip_int(a) %}{% set o = a.split("/")[0].split(".") %}{{ ((o[0] | int * 256 + o[1] | int) * 256 + o[2] | int) * 256 + o[3] | int }}{% endmacro %}
+{% macro int_ip(n) %}{% set n = n | int %}{{ n // 256 ** 3 }}.{{ n // 256 ** 2 % 256 }}.{{ n // 256 % 256 }}.{{ n % 256 }}{% endmacro %}
+{% macro host(prefix, offset) %}{% set size = 2 ** (32 - prefix.split("/")[1] | int) %}{% set off = req(offset) | int %}{% if off < 1 or off >= size - 1 %}{{ fail("host offset outside the subnet") }}{% endif %}{{ int_ip((ip_int(prefix) | int // size) * size + off) }}{% endmacro %}
+{% macro nat_key(s) %}{% set ns = namespace(out="", num="") %}{% for ch in s %}{% if ch.isdigit() %}{% set ns.num = ns.num ~ ch %}{% else %}{% if ns.num %}{% set ns.out = ns.out ~ ("%06d" % (ns.num | int)) %}{% set ns.num = "" %}{% endif %}{% set ns.out = ns.out ~ ch %}{% endif %}{% endfor %}{% if ns.num %}{% set ns.out = ns.out ~ ("%06d" % (ns.num | int)) %}{% endif %}{{ ns.out }}{% endmacro %}
+{% macro addr(intf) %}{{ one(intf.ip_addresses.edges, "one address expected") }}{{ req(intf.ip_addresses.edges[0].node.address.value) }}{% endmacro %}
+{# Cable peer of a fabric port: "<device>|<port>|<ASN>|<Loopback0 IP>"; both cable ends are checked #}
+{% macro peer(intf, me) %}{% set ns = namespace(rows=[]) %}{% if intf.connector.node is none %}{{ fail("no cable on fabric port " ~ intf.name.value) }}{% endif %}{% for e in intf.connector.node.connected_endpoints.edges | map(attribute="node") %}{% set dn = e.device.node %}{{ one(dn.loopback0.edges, "Loopback0 of " ~ dn.name.value) }}{% set lo = addr(dn.loopback0.edges[0].node).split("/")[0] %}{% set row = [req(dn.name.value), req(e.name.value), req(dn.asn.node.asn.value), lo] %}{% if row[0] == me %}{% if row[1] != intf.name.value %}{{ fail("cable end mismatch") }}{% endif %}{% else %}{% set ns.rows = ns.rows + [row | join("|")] %}{% endif %}{% endfor %}{{ one(ns.rows, "one cable peer expected on " ~ intf.name.value) }}{{ ns.rows[0] }}{% endmacro %}
+{# ---------------------------------------------------------------- values from the query #}
+{% set dev = data.DcimDevice.edges[0].node %}
+{% set chk = one(data.DcimDevice.edges, "one device expected") %}
+{% set d = data.FabricDesign.edges[0].node %}
+{% set chk = one(data.FabricDesign.edges, "one FabricDesign expected") %}
+{% set me = req(dev.name.value) %}
+{% if req(dev.role.value) != "dci" %}{{ fail("dci template on a " ~ dev.role.value) }}{% endif %}
+{# Cable peer of any port: "<device>|<port>|<ASN>|<role>|<Loopback0 IP or empty>|<peer port address or empty>" #}
+{% macro xpeer(intf, me) %}{% set ns = namespace(rows=[]) %}{% if intf.connector.node is none %}{{ fail("no cable on " ~ intf.name.value) }}{% endif %}{% for e in intf.connector.node.connected_endpoints.edges | map(attribute="node") %}{% set dn = e.device.node %}{% if dn.loopback0.edges | length > 1 %}{{ fail("two Loopback0 on " ~ dn.name.value) }}{% endif %}{% set lo = addr(dn.loopback0.edges[0].node).split("/")[0] if dn.loopback0.edges | length == 1 else "" %}{% set pa = fam(e, false) %}{% set pa6 = fam(e, true) %}{% if dn.vtep.edges | length > 1 %}{{ fail("two VTEP loopbacks on " ~ dn.name.value) }}{% endif %}{% set vt = addr(dn.vtep.edges[0].node).split("/")[0] if dn.vtep.edges | length == 1 else "" %}{% set row = [req(dn.name.value), req(e.name.value), req(dn.asn.node.asn.value), req(dn.role.value), lo, pa, vt, pa6] %}{% if row[0] == me %}{% if row[1] != intf.name.value %}{{ fail("cable end mismatch") }}{% endif %}{% else %}{% set ns.rows = ns.rows + [row | join("|")] %}{% endif %}{% endfor %}{{ one(ns.rows, "one cable peer expected on " ~ intf.name.value) }}{{ ns.rows[0] }}{% endmacro %}
+{# ---------------------------------------------------------------- common border pod body #}
+{% for f in ["mgmt_vrf", "oob_gateway_host_offset", "underlay_peer_group", "overlay_peer_group", "underlay_max_routes", "overlay_max_routes", "evpn_ebgp_multihop", "bfd_multihop_interval", "bfd_multihop_min_rx", "bfd_multihop_multiplier", "fabric_link_mtu", "tacacs_server_group", "eapi_protocol", "eapi_ssl_profile", "eapi_certificate", "eapi_certificate_key", "gnmi_transport_name", "underlay_addressing", "leaf_spanning_tree_mode", "leaf_spanning_tree_priority", "spine_spanning_tree_mode", "svi_mtu", "vxlan_encap_overhead", "vxlan_udp_port", "server_lacp_mode", "esi_short_prefix", "evpn_hostflap_window", "evpn_hostflap_threshold", "asn_range_first", "asn_dc_stride", "asn_pod_stride", "bum_replication", "l2_vni_dc_stride", "l2_vni_pod_stride", "edge_link_vrf", "p2p_link_prefix_length", "evpn_gateway_peer_group", "external_link_mtu", "dci_link_mtu", "evpn_gateway_max_routes", "dci_prefix_list_local", "dci_prefix_list_remote", "dci_route_map_in", "dci_route_map_out", "dci_evpn_rcf", "pod_stretched_rt_list", "stretch_vlan_first", "stretch_vlan_last", "stretch_vni_offset", "isp_max_routes", "isp_route_map_in", "isp_route_map_out", "edge_to_border_route_map", "prefix_list_aggregates", "prefix_list_aggregates_v6", "prefix_list_default_v6", "isp_max_routes_v6", "p2p_link_v6_prefix_length", "prefix_list_default", "isp_max_routes_warning_percent", "isp_max_accepted_routes", "isp_max_accepted_routes_v6", "isp_route_map_in_v6", "isp_route_map_out_v6", "edge_to_border_route_map_v6", "isp_as_path_list", "isp_local_preference", "isp_asn_offset", "bgp_convergence_time", "bgp_convergence_slow_peer_time", "drain_profile_name", "drain_as_path_prepend_count", "onboot_maintenance_profile_name", "onboot_maintenance_duration_s"] %}{% set chk = req(d[f].value) %}{% endfor %}
+{% if req(d.underlay_addressing.value) != "ipv6_link_local" %}{{ fail("only the unnumbered fabric underlay is implemented") }}{% endif %}
+{% if req(d.bum_replication.value) != "ingress" %}{{ fail("only ingress replication is implemented") }}{% endif %}
+{% if d.dci_route_types.value | list != ["type5"] %}{{ fail("the DCI gateway implements type-5 only") }}{% endif %}
+{% if d.svi_mtu.value | int + d.vxlan_encap_overhead.value | int > d.fabric_link_mtu.value | int %}{{ fail("svi_mtu + VXLAN overhead exceeds fabric_link_mtu") }}{% endif %}
+{% set fw_ports = d.firewall_switch_ports.value | list %}
+{% set chk = touch(d.external_multipath_relax.value) %}{% if d.external_multipath_relax.value is none %}{{ fail("external_multipath_relax missing") }}{% endif %}
+{% set relax = d.external_multipath_relax.value %}
+{% set lab_flag = dev.site.node.allow_documentation_aggregates.value %}
+{% set chk = touch(lab_flag) %}
+{% if lab_flag is none %}{{ fail("LocationSite.allow_documentation_aggregates missing") }}{% endif %}
+{# address inside a prefix (IPv4) #}
+{# Addresses by family: an interface holds at most one IPv4 and one IPv6 address #}
+{% macro fam(intf, v6) %}{% set fn = namespace(rows=[]) %}{% for x in intf.ip_addresses.edges %}{% set a = req(x.node.address.value) %}{% if (":" in a) == v6 %}{% set fn.rows = fn.rows + [a] %}{% endif %}{% endfor %}{% if fn.rows | length > 1 %}{{ fail("two addresses of one family") }}{% endif %}{{ fn.rows[0] if fn.rows else "" }}{% endmacro %}
+{% macro addr4(intf) %}{% set a = fam(intf, false) %}{% if a == "" %}{{ fail("IPv4 address expected") }}{% endif %}{{ a }}{% endmacro %}
+{% set v6_vrfs = d.ipv6_vrfs.value | list %}
+{% set p2p6_len = d.p2p_link_v6_prefix_length.value | string %}
+{# IPv4 or IPv6 address/prefix as an integer, and family-aware containment #}
+{% macro ip6_int(a) %}{% set h = a.split("/")[0] %}{% set parts = h.split("::") %}{% set left = parts[0].split(":") if parts[0] else [] %}{% set right = (parts[1].split(":") if parts[1] else []) if parts | length > 1 else [] %}{% set ns6 = namespace(n=0) %}{% for g in left + ["0"] * (8 - (left | length) - (right | length)) + right %}{% set ns6.n = ns6.n * 256 * 256 + (g | int(0, 16)) %}{% endfor %}{{ ns6.n }}{% endmacro %}
+{% macro prefix_in(x, g) %}{% set v6 = ":" in x %}{% if v6 == (":" in g) %}{% set width = 128 if v6 else 32 %}{% set gl = g.split("/")[1] | int %}{% set size = 2 ** (width - gl) %}{% set xi = (ip6_int(x) if v6 else ip_int(x)) | int %}{% set gi = (ip6_int(g) if v6 else ip_int(g)) | int %}{% if x.split("/")[1] | int >= gl and xi // size == gi // size %}1{% endif %}{% endif %}{% endmacro %}
+{% macro in_prefix(ip, prefix) %}{% set size = 2 ** (32 - prefix.split("/")[1] | int) %}{% if ip_int(ip) | int // size == ip_int(prefix) | int // size %}1{% endif %}{% endmacro %}
+{% set p2p_len = d.p2p_link_prefix_length.value | string %}
+{% set mgmt_vrf = d.mgmt_vrf.value %}
+{% set pg_u = d.underlay_peer_group.value %}
+{% set pg_o = d.overlay_peer_group.value %}
+{% set pg_g = d.evpn_gateway_peer_group.value %}
+{% set asn = req(dev.asn.node.asn.value) | int %}
+{% set dc_index = req(dev.site.node.dc_index.value) | int %}
+{% set pod_index = req(dev.pod.node.pod_index.value) | int %}
+{% set chk = one(dev.loopback0.edges, "Loopback0 expected") %}
+{% set lo0 = dev.loopback0.edges[0].node %}
+{% set router_id = addr(lo0).split("/")[0] %}
+{% set lo0_name = req(lo0.name.value) %}
+{% if dev.vtep.edges | length > 1 %}{{ fail("two VTEP loopbacks") }}{% endif %}
+{% set is_vtep = dev.vtep.edges | length == 1 %}
+{# The DMZ pair is L2-only: Loopback0 and an ASN, no VTEP, no routed link, no routing protocol #}
+{% set l2_only = dev.role.value == "dmz" %}
+{% if l2_only and is_vtep %}{{ fail("VTEP on the L2-only DMZ") }}{% endif %}
+{% if is_vtep %}{% set vtep_name = req(dev.vtep.edges[0].node.name.value) %}{% set vtep_addr = addr(dev.vtep.edges[0].node) %}{% endif %}
+{# ESI pair index from the ASN offset n #}
+{% set n = asn - (d.asn_range_first.value | int + dc_index * d.asn_dc_stride.value | int + pod_index * d.asn_pod_stride.value | int) %}
+{% if n < 1 %}{{ fail("ASN offset below 1") }}{% endif %}
+{% set pair_index = (n - 1) // 2 %}
+{# Tenant and transit VRFs with their L3 VNIs #}
+{% set vn = namespace(rows=[]) %}
+{% for x in data.FabricVRF.edges | map(attribute="node") %}{% set vn.rows = vn.rows + [[req(x.name.value), req(x.l3_vni.value) | int]] %}{% endfor %}
+{% set vrfs = vn.rows | sort(attribute="0") %}
+{% if vrfs | map(attribute="0") | unique | list | length != vrfs | length %}{{ fail("two VRFs with one name") }}{% endif %}
+{% if is_vtep and vrfs | length < 1 %}{{ fail("no VRFs") }}{% endif %}
+{# Firewall attachments of this switch's pair; every attachment is checked #}
+{% set an = namespace(rows=[]) %}
+{% for a in data.FabricAttachment.edges | map(attribute="node") %}
+{% set mn = namespace(names=[]) %}
+{% for x in a.switch_pair.node.members.edges %}{% set mn.names = mn.names + [req(x.node.name.value)] %}{% endfor %}
+{% set members = mn.names %}
+{% set row = [req(a.vlan_id.value) | int, req(a.vrf.node.name.value), req(a.peer_address.node.address.value).split("/")[0], req(a.peer_asn.node.asn.value), req(a.name.value), req(a.switch_pair.node.name.value), req(a.prefix.node.prefix.value)] %}
+{% set chk = a.peer_devices.edges | map(attribute="node.name.value") | map("string") | list %}
+{% set chk = touch(a.prefix_v6.node) ~ touch(a.peer_address_v6.node) %}
+{% set p6 = req(a.prefix_v6.node.prefix.value) if a.prefix_v6.node is not none else "" %}
+{% set f6 = req(a.peer_address_v6.node.address.value) if a.peer_address_v6.node is not none else "" %}
+{% if (p6 != "") != (f6 != "") or (p6 != "") != (row[1] in v6_vrfs) %}{{ fail("attachment IPv6 must exist exactly for IPv6 VRFs: " ~ row[4]) }}{% endif %}
+{% set row = row + [p6, f6.split("/")[0]] %}
+{% if members | length != 2 %}{{ fail("attachment pair without two members") }}{% endif %}
+{% if me in members %}{% if row[1] not in vrfs | map(attribute="0") | list %}{{ fail("attachment VRF unknown: " ~ row[1]) }}{% endif %}{% set an.rows = an.rows + [row] %}{% endif %}
+{% endfor %}
+{% set attachments = an.rows | sort(attribute="0") %}
+{% if attachments | map(attribute="0") | unique | list | length != attachments | length %}{{ fail("two attachments on one VLAN") }}{% endif %}
+{# L2-only VLANs of this switch's pair, gateway on the firewall cluster; every one is checked #}
+{% set ln = namespace(rows=[]) %}
+{% for x in data.FabricL2Vlan.edges | map(attribute="node") %}
+{% set mn = namespace(names=[], gw=[]) %}
+{% for y in x.switch_pair.node.members.edges %}{% set mn.names = mn.names + [req(y.node.name.value)] %}{% endfor %}
+{% for y in x.gateway_devices.edges %}{% set mn.gw = mn.gw + [req(y.node.name.value)] %}{% endfor %}
+{% set row = [req(x.vlan_id.value) | int, req(x.name.value), req(x.switch_pair.node.name.value), mn.gw | sort | join(" ")] %}
+{% if mn.names | length != 2 %}{{ fail("L2 VLAN pair without two members: " ~ row[1]) }}{% endif %}
+{% if not mn.gw %}{{ fail("L2 VLAN without gateway devices: " ~ row[1]) }}{% endif %}
+{% if me in mn.names %}{% set ln.rows = ln.rows + [row] %}{% endif %}
+{% endfor %}
+{% set l2vlans = ln.rows | sort(attribute="0") %}
+{% if l2vlans | map(attribute="0") | unique | list | length != l2vlans | length %}{{ fail("two L2 VLANs with one VLAN ID") }}{% endif %}
+{% if l2vlans and not l2_only %}{{ fail("L2-only VLANs on a routed switch") }}{% endif %}
+{% if l2_only and (not l2vlans or attachments) %}{{ fail("the DMZ pair needs DMZ VLANs and no firewall attachment") }}{% endif %}
+{# Interfaces, sorted by name in natural order #}
+{% set ns = namespace(keyed=[]) %}
+{% for i in dev.interfaces.edges | map(attribute="node") %}{% set ns.keyed = ns.keyed + [[nat_key(req(i.name.value)), i]] %}{% endfor %}
+{% set interfaces = ns.keyed | sort(attribute="0") | map(attribute="1") | list %}
+{% set physical = interfaces | selectattr("__typename", "equalto", "InterfacePhysical") | list %}
+{% set virtual = interfaces | selectattr("__typename", "equalto", "InterfaceVirtual") | list %}
+{% if physical | length + virtual | length != interfaces | length %}{{ fail("unknown interface kind") }}{% endif %}
+{% set mgmt = physical | selectattr("role.value", "equalto", "management") | list %}
+{% set chk = one(mgmt, "one management port expected") %}
+{# Port classes: fabric (unnumbered), firewall (ESI LAG member), routed (numbered point-to-point) #}
+{% set pn = namespace(fabric=[], firewall=[], routed=[], routed6=[], trunk=[]) %}
+{% for i in physical %}
+{% set chk = req(i.status.value) ~ touch(i.role.value) ~ touch(i.description.value) ~ touch(i.connector) ~ touch(i.storm_control_multicast_pps) %}
+{% if i.storm_control_multicast_pps.value is not none %}{{ fail("storm-control override is for leaf server ports only: " ~ i.name.value) }}{% endif %}
+{% if i.status.value == "free" %}
+{% if i.role.value is not none or i.connector.node is not none or i.ip_addresses.edges | length != 0 %}{{ fail("free port in use: " ~ i.name.value) }}{% endif %}
+{% elif i.role.value == "fabric" %}
+{% if i.ip_addresses.edges | length != 0 %}{{ fail("address on unnumbered port " ~ i.name.value) }}{% endif %}
+{% set p = xpeer(i, me).split("|") %}
+{% if p[4] == "" %}{{ fail("fabric peer without Loopback0") }}{% endif %}
+{% if p[5] != "" or p[7] != "" %}{{ fail("address on the far end of an unnumbered link") }}{% endif %}
+{% set pn.fabric = pn.fabric + [[i, p]] %}
+{% elif i.role.value in ["peering", "upstream", "dci_circuit"] %}
+{% set p = xpeer(i, me).split("|") %}
+{% if l2_only %}
+{# DMZ: one unaddressed trunk to each unit of the DMZ firewall cluster #}
+{% if p[3] != "firewall" or i.role.value != "peering" or i.ip_addresses.edges | length != 0 or p[5] != "" or p[7] != "" %}{{ fail("the L2-only DMZ has only unaddressed firewall trunks: " ~ i.name.value) }}{% endif %}
+{% set pn.trunk = pn.trunk + [[i, p]] %}
+{% elif p[3] == "firewall" %}
+{% if i.ip_addresses.edges | length != 0 or p[5] != "" or p[7] != "" or i.name.value not in fw_ports %}{{ fail("firewall port must be an unaddressed firewall_switch_ports member: " ~ i.name.value) }}{% endif %}
+{% set pn.firewall = pn.firewall + [[i, p, fw_ports.index(i.name.value) + 1]] %}
+{% else %}
+{% set own = addr4(i) %}
+{% set own6 = fam(i, true) %}
+{% if own.split("/")[1] != p2p_len or p[5] == "" or p[5].split("/")[1] != p2p_len %}{{ fail("numbered link is not /" ~ p2p_len ~ ": " ~ i.name.value) }}{% endif %}
+{% set vrf = d.edge_link_vrf.value if (dev.role.value == "border_leaf" and p[3] == "edge") else "" %}
+{% if vrf and vrf not in vrfs | map(attribute="0") | list %}{{ fail("edge_link_vrf is not a VRF") }}{% endif %}
+{% set pn.routed = pn.routed + [[i, p, own, p[5].split("/")[0], vrf]] %}
+{% if own6 or p[7] %}
+{% if not own6 or not p[7] or own6.split("/")[1] != p2p6_len or p[7].split("/")[1] != p2p6_len %}{{ fail("IPv6 link is not /" ~ p2p6_len ~ " on both ends: " ~ i.name.value) }}{% endif %}
+{% if vrf and vrf not in v6_vrfs %}{{ fail("IPv6 on a port in a VRF without IPv6: " ~ i.name.value) }}{% endif %}
+{% set pn.routed6 = pn.routed6 + [[i, p, own6, p[7].split("/")[0], vrf]] %}
+{% endif %}
+{% endif %}
+{% elif i.role.value != "management" %}
+{{ fail("unknown port role on " ~ i.name.value) }}
+{% endif %}
+{% endfor %}
+{% if pn.fabric and not is_vtep %}{{ fail("fabric ports on a switch without VTEP") }}{% endif %}
+{% if pn.firewall and not attachments %}{{ fail("firewall ports without attachments") }}{% endif %}
+{# LACP rate of every host-facing ESI port-channel member, here the firewall members: EOS member
+   command `lacp timer fast|normal`, from FabricDesign.access_lacp_rate; required on every role, like the leaf #}
+{% set lacp_rate = req(d.access_lacp_rate.value) %}
+{% if lacp_rate not in ["fast", "normal"] %}{{ fail("access_lacp_rate must be fast or normal (EOS lacp timer), got " ~ lacp_rate) }}{% endif %}
+{% if l2_only %}
+{% set peers = pn.trunk | map(attribute="1.0") | unique | sort | join(" ") %}
+{% if not pn.trunk %}{{ fail("DMZ switch without firewall trunks") }}{% endif %}
+{% for v in l2vlans %}{% if v[3] != peers %}{{ fail("DMZ VLAN gateway devices are not the trunk peers: " ~ v[1]) }}{% endif %}{% endfor %}
+{% endif %}
+{% set dci = pn.routed | selectattr("0.role.value", "equalto", "dci_circuit") | list %}
+{% if dci and not is_vtep %}{{ fail("DCI circuits on a switch without VTEP") }}{% endif %}
+{# ECMP per VRF: the most links sharing one peer ASN #}
+{% macro ecmp(asns) %}{% set en = namespace(best=0) %}{% for a in asns | unique %}{% set c = asns | select("equalto", a) | list | length %}{% if c > en.best %}{% set en.best = c %}{% endif %}{% endfor %}{{ en.best }}{% endmacro %}
+{% set kn = namespace(default=[], vrf={}) %}
+{% for i, p in pn.fabric %}{% set kn.default = kn.default + ["asn " ~ p[2]] %}{% endfor %}
+{% for i, p, own, peer_ip, vrf in pn.routed if vrf == "" %}{% set kn.default = kn.default + [("role " ~ p[3]) if relax else ("asn " ~ p[2])] %}{% endfor %}
+{% set default_asns = kn.default %}
+hostname {{ me }}
+!
+service routing protocols model multi-agent
+!
+{# bridging switches (VTEPs and the L2-only DMZ) run the leaf spanning tree #}
+{% if is_vtep or l2_only %}
+spanning-tree mode {{ d.leaf_spanning_tree_mode.value }}
+spanning-tree mst 0 priority {{ d.leaf_spanning_tree_priority.value }}
+{% else %}
+spanning-tree mode {{ d.spine_spanning_tree_mode.value }}
+{% endif %}
+!
+{# TACACS+ for logins, local break-glass account. Hosts are rendered without a key:
+   the vault lines that replace __VAULT_INCLUDE_AAA_SECRETS__ carry `tacacs-server key 0 <key>` and the break-glass
+   user. With no server in Infrahub nothing TACACS-related is rendered and logins are local. #}
+{% set tacacs_group = req(d.tacacs_server_group.value) %}
+{% set tacacs = d.tacacs_servers.value | list %}
+{% if tacacs | unique | list | length != tacacs | length %}{{ fail("duplicate TACACS+ server") }}{% endif %}
+{% if tacacs | length > 0 %}
+ip tacacs vrf {{ mgmt_vrf }} source-interface {{ req(mgmt[0].name.value) }}
+!
+{% for s in tacacs %}
+tacacs-server host {{ req(s) }} vrf {{ mgmt_vrf }}
+{% endfor %}
+!
+aaa group server tacacs+ {{ tacacs_group }}
+{% for s in tacacs %}
+   server {{ s }} vrf {{ mgmt_vrf }}
+{% endfor %}
+!
+aaa authentication login default group {{ tacacs_group }} local
+aaa authorization exec default group {{ tacacs_group }} local
+{% else %}
+aaa authentication login default local
+aaa authorization exec default local
+{% endif %}
+!
+__VAULT_INCLUDE_AAA_SECRETS__
+!
+{% if (d.ntp_servers.value | length) + (d.name_servers.value | length) + (d.syslog_servers.value | length) > 0 %}
+{% for s in d.ntp_servers.value %}
+ntp server vrf {{ mgmt_vrf }} {{ req(s) }}
+{% endfor %}
+{% for s in d.name_servers.value %}
+ip name-server vrf {{ mgmt_vrf }} {{ req(s) }}
+{% endfor %}
+{% for s in d.syslog_servers.value %}
+logging vrf {{ mgmt_vrf }} host {{ req(s) }}
+{% endfor %}
+!
+{% endif %}
+{% for a in attachments %}
+vlan {{ a[0] }}
+   name {{ a[4] | replace(" ", "_") }}
+!
+{% endfor %}
+{% for v in l2vlans %}
+vlan {{ v[0] }}
+   name {{ v[1] | replace(" ", "_") }}
+!
+{% endfor %}
+vrf instance {{ mgmt_vrf }}
+!
+{% if is_vtep %}
+{% for v in vrfs %}
+vrf instance {{ v[0] }}
+!
+{% endfor %}
+{% endif %}
+{# Firewall unit port-channels: ESI all-active LAG, trunk of the pair's attachment VLANs #}
+{% set esi_prefix = d.esi_short_prefix.value | int %}
+{% for i, p, j in pn.firewall %}
+{% set b = [esi_prefix, dc_index, pod_index // 256, pod_index % 256, pair_index, j] %}
+{% if b | max >= 256 %}{{ fail("ESI field above one byte") }}{% endif %}
+{% set hn = namespace(hx=[]) %}
+{% for x in b %}{% set hn.hx = hn.hx + ["%02x" % x] %}{% endfor %}
+{% set hx = hn.hx %}
+{% set zero = "%04x" % 0 %}
+interface Port-Channel{{ j }}
+   description {{ p[0] }}
+   switchport mode trunk
+   switchport trunk allowed vlan {{ attachments | map(attribute="0") | map("string") | join(",") }}
+   evpn ethernet-segment
+      identifier {{ zero }}:{{ zero }}:{{ hx[0] }}{{ hx[1] }}:{{ hx[2] }}{{ hx[3] }}:{{ hx[4] }}{{ hx[5] }}
+      route-target import {{ hx | join(":") }}
+   lacp system-id {{ hx[0] }}{{ hx[1] }}.{{ hx[2] }}{{ hx[3] }}.{{ hx[4] }}{{ hx[5] }}
+!
+{% endfor %}
+{% for i in physical %}
+{% if i.status.value == "free" %}
+interface {{ i.name.value }}
+   shutdown
+!
+{% elif i.role.value == "fabric" %}
+interface {{ i.name.value }}
+   description {{ req(i.description.value) }}
+   no shutdown
+   mtu {{ d.fabric_link_mtu.value }}
+   no switchport
+   ipv6 enable
+!
+{% elif i.role.value != "management" %}
+{% set fw = pn.firewall | selectattr("0.name.value", "equalto", i.name.value) | list %}
+{% set rt = pn.routed | selectattr("0.name.value", "equalto", i.name.value) | list %}
+interface {{ i.name.value }}
+   description {{ req(i.description.value) }}
+   no shutdown
+{% if l2_only %}
+   switchport mode trunk
+   switchport trunk allowed vlan {{ l2vlans | map(attribute="0") | map("string") | join(",") }}
+{% elif fw %}
+   channel-group {{ fw[0][2] }} mode {{ d.server_lacp_mode.value }}
+   lacp timer {{ lacp_rate }}
+{% else %}
+   mtu {{ d.dci_link_mtu.value if i.role.value == "dci_circuit" else (d.external_link_mtu.value if rt[0][1][3] == "isp_router" else d.fabric_link_mtu.value) }}
+   no switchport
+{% if rt[0][4] %}
+   vrf {{ rt[0][4] }}
+{% endif %}
+   ip address {{ rt[0][2] }}
+{% set r6 = pn.routed6 | selectattr("0.name.value", "equalto", i.name.value) | list %}
+{% if r6 %}
+   ipv6 address {{ r6[0][2] }}
+{% endif %}
+{% endif %}
+!
+{% endif %}
+{% endfor %}
+{% set sv = namespace(svis=[], other=[]) %}
+{% for i in virtual %}{% if i.name.value.startswith("Vlan") %}{% set sv.svis = sv.svis + [i] %}{% else %}{% set sv.other = sv.other + [i] %}{% endif %}{% endfor %}
+{% set svis = sv.svis %}
+{% for i in sv.other %}
+{% set chk = touch(i.status.value) ~ touch(i.role.value) %}
+{% if fam(i, true) %}{{ fail("IPv6 on a loopback is not in the design: " ~ i.name.value) }}{% endif %}
+interface {{ i.name.value }}
+   description {{ req(i.description.value) }}
+   ip address {{ addr4(i) }}
+!
+{% endfor %}
+{% set m = mgmt[0] %}
+{% if m.connector.node is not none %}{{ fail("management port in a fabric cable") }}{% endif %}
+interface {{ m.name.value }}
+   description {{ req(m.description.value) }}
+   vrf {{ mgmt_vrf }}
+   ip address {{ addr4(m) }}
+!
+{# Firewall attachment SVIs: this switch's own address, VRF from the attachment #}
+{% if svis | length != attachments | length %}{{ fail("SVIs and attachments differ") }}{% endif %}
+{% for i in svis %}
+{% set chk = touch(i.status.value) ~ touch(i.role.value) %}
+{% set at = attachments | selectattr("0", "equalto", i.name.value[4:] | int) | list %}
+{% if at | length != 1 %}{{ fail("SVI without attachment: " ~ i.name.value) }}{% endif %}
+{% set svi_addr = addr4(i) %}
+{% set svi6 = fam(i, true) %}
+{% if (svi6 != "") != (at[0][7] != "") or (svi6 and (svi6.split("/")[1] != at[0][7].split("/")[1] or not prefix_in(svi6, at[0][7]) or not prefix_in(at[0][8] ~ "/" ~ at[0][7].split("/")[1], at[0][7]) or svi6.split("/")[0] == at[0][8])) %}{{ fail("SVI IPv6 address missing, outside the attachment prefix or equal to the firewall: " ~ i.name.value) }}{% endif %}
+{% if svi_addr.split("/")[1] != at[0][6].split("/")[1] or not in_prefix(svi_addr, at[0][6]) or not in_prefix(at[0][2], at[0][6]) or svi_addr.split("/")[0] == at[0][2] %}{{ fail("SVI or firewall address outside the attachment prefix, or equal: " ~ i.name.value) }}{% endif %}
+interface {{ i.name.value }}
+   description {{ req(i.description.value) }}
+   no shutdown
+   mtu {{ d.svi_mtu.value }}
+   vrf {{ at[0][1] }}
+   ip address {{ svi_addr }}
+{% if svi6 %}
+   ipv6 address {{ svi6 }}
+{% endif %}
+!
+{% endfor %}
+{% if is_vtep %}
+interface Vxlan1
+   vxlan source-interface {{ vtep_name }}
+   vxlan udp-port {{ d.vxlan_udp_port.value }}
+{# attachment VLAN VNI: the L2 VNI scheme at the border pod index #}
+{% for a in attachments %}
+   vxlan vlan {{ a[0] }} vni {{ dc_index * d.l2_vni_dc_stride.value | int + pod_index * d.l2_vni_pod_stride.value | int + a[0] }}
+{% endfor %}
+{% for v in vrfs %}
+   vxlan vrf {{ v[0] }} vni {{ v[1] }}
+{% endfor %}
+!
+{% endif %}
+ip routing
+{% if pn.fabric %}
+{# not yet confirmed on cEOS: needed for IPv4 forwarding over IPv6 next hops on addressless ports #}
+ip routing ipv6 interfaces
+{% endif %}
+no ip routing vrf {{ mgmt_vrf }}
+{% if is_vtep %}
+{% for v in vrfs %}
+ip routing vrf {{ v[0] }}
+{% endfor %}
+{% endif %}
+!
+{% if pn.fabric or pn.routed6 %}
+ipv6 unicast-routing
+{% endif %}
+{% if is_vtep %}
+{# not yet confirmed on cEOS: per-VRF IPv6 routing form #}
+{% for v in vrfs if v[0] in v6_vrfs %}
+ipv6 unicast-routing vrf {{ v[0] }}
+{% endfor %}
+{% endif %}
+!
+ip route vrf {{ mgmt_vrf }} 0.0.0.0/0 {{ host(addr4(m), d.oob_gateway_host_offset.value) }}
+!
+{# Internet edge policy: only a default route in from each ISP router, only the DC
+   aggregates out, a default on to the border leaves only while an ISP default exists #}
+{% set aggregates = dev.site.node.internet_aggregates.value | list %}
+{% set bogons = d.bogon_prefixes.value | list %}
+{% set isp = pn.routed | selectattr("1.3", "equalto", "isp_router") | list %}
+{% set to_border = pn.routed | selectattr("1.3", "equalto", "border_leaf") | list %}
+{% if isp %}
+{% if not aggregates or not bogons %}{{ fail("ISP peers need internet_aggregates and bogon_prefixes") }}{% endif %}
+{% for x in aggregates %}{% set chk = req(x) %}{% if "/" not in x %}{{ fail("aggregate without length: " ~ x) }}{% endif %}{% endfor %}
+{# an aggregate inside a bogon block (e.g. an RFC 5737 lab stand-in) is refused unless the lab flag allows it #}
+{% for x in aggregates %}{% for g in bogons %}{% if prefix_in(x, req(g)) and not lab_flag %}{{ fail("internet aggregate " ~ x ~ " lies in bogon " ~ g) }}{% endif %}{% endfor %}{% endfor %}
+{% set ag = namespace(v4=[], v6=[]) %}
+{% for x in aggregates %}{% if ":" in x %}{% set ag.v6 = ag.v6 + [x] %}{% else %}{% set ag.v4 = ag.v4 + [x] %}{% endif %}{% endfor %}
+{% set isp6 = pn.routed6 | selectattr("1.3", "equalto", "isp_router") | list %}
+{% if (ag.v6 != []) != (isp6 != []) %}{{ fail("IPv6 aggregates need IPv6 ISP links and the reverse") }}{% endif %}
+{# Default-route preference per ISP router: the ISP router index k comes from its ASN (generator
+   numbering: ISP router k has ASN n = isp_asn_offset + k in the border pod's stride and the name ISP<k+1>); each ISP
+   router gets its own inbound route-maps with local-preference isp_local_preference[k]. The list must strictly
+   descend, so the edge's own ISP1 default beats its own ISP2 default; a default learned from the border leaves has
+   no inbound policy and keeps the BGP default local-preference (EOS protocol default, not a design value), which
+   every value must exceed #}
+{% set BGP_DEFAULT_LOCAL_PREF = 100 %}
+{% set lp = d.isp_local_preference.value %}
+{% if lp is none or lp is string or lp | length == 0 %}{{ fail("FabricDesign.isp_local_preference missing") }}{% endif %}
+{% for x in lp %}{% if x is not number or x is boolean or x < 1 %}{{ fail("isp_local_preference holds a value that is not a positive number") }}{% endif %}{% if x is number and x <= BGP_DEFAULT_LOCAL_PREF %}{{ fail("isp_local_preference " ~ x ~ " does not exceed the BGP default local-preference " ~ BGP_DEFAULT_LOCAL_PREF) }}{% endif %}{% if not loop.first and x >= lp[loop.index0 - 1] %}{{ fail("isp_local_preference does not strictly descend") }}{% endif %}{% endfor %}
+{% set isp_base = d.asn_range_first.value | int + dc_index * d.asn_dc_stride.value | int + pod_index * d.asn_pod_stride.value | int + req(d.isp_asn_offset.value) | int %}
+{% set ir = namespace(rows=[]) %}
+{% for i, p, own, peer_ip, vrf in isp %}
+{% set k = (p[2] | int) - isp_base %}
+{% if k < 0 or k >= lp | length %}{{ fail("ISP router " ~ p[0] ~ " ASN " ~ p[2] ~ " has no isp_local_preference entry") }}{% endif %}
+{% if [p[0], k] not in ir.rows %}{% set ir.rows = ir.rows + [[p[0], k]] %}{% endif %}
+{% endfor %}
+{% set isp_rows = ir.rows | sort(attribute="1") %}
+{% if isp_rows | map(attribute="0") | unique | list | length != isp_rows | length or isp_rows | map(attribute="1") | unique | list | length != isp_rows | length %}{{ fail("ISP routers and ISP indexes do not pair one to one") }}{% endif %}
+{% set isp6_names = isp6 | map(attribute="1") | map(attribute="0") | unique | list %}
+{% for x in isp6_names %}{% if x not in isp_rows | map(attribute="0") | list %}{{ fail("IPv6 ISP router without an IPv4 session: " ~ x) }}{% endif %}{% endfor %}
+{% set warn = d.isp_max_routes_warning_percent.value | int %}
+{% if warn < 1 or (warn | string | length) > 2 %}{{ fail("isp_max_routes_warning_percent out of range") }}{% endif %}
+ip prefix-list {{ d.prefix_list_aggregates.value }}
+{% for x in ag.v4 %}
+   seq {{ loop.index }} permit {{ x }}
+{% endfor %}
+!
+{% if ag.v6 %}
+ipv6 prefix-list {{ d.prefix_list_aggregates_v6.value }}
+{% for x in ag.v6 %}
+   seq {{ loop.index }} permit {{ x }}
+{% endfor %}
+!
+{% endif %}
+{# not yet confirmed on cEOS: as-path access-list form; routes whose first AS is one of the DC's ISP routers #}
+{% for a in isp | map(attribute="1") | map(attribute="2") | unique %}
+ip as-path access-list {{ d.isp_as_path_list.value }} permit ^{{ a }}_
+{% endfor %}
+!
+{% endif %}
+{% if to_border or isp %}
+ip prefix-list {{ d.prefix_list_default.value }}
+   seq 1 permit 0.0.0.0/0
+!
+{% if pn.routed6 %}
+ipv6 prefix-list {{ d.prefix_list_default_v6.value }}
+   seq 1 permit ::/0
+!
+{% endif %}
+{% endif %}
+{% if isp %}
+{# anchors so the aggregates are always announced; Null0 forms not yet confirmed on cEOS #}
+{% for x in ag.v4 %}
+ip route {{ x }} Null0
+{% endfor %}
+{% for x in ag.v6 %}
+ipv6 route {{ x }} Null0
+{% endfor %}
+!
+{% for name, k in isp_rows %}
+route-map {{ d.isp_route_map_in.value }}-{{ name }} permit 1
+   match ip address prefix-list {{ d.prefix_list_default.value }}
+   set local-preference {{ lp[k] }}
+!
+{% endfor %}
+{% for name, k in isp_rows if name in isp6_names %}
+route-map {{ d.isp_route_map_in_v6.value }}-{{ name }} permit 1
+   match ipv6 address prefix-list {{ d.prefix_list_default_v6.value }}
+   set local-preference {{ lp[k] }}
+!
+{% endfor %}
+route-map {{ d.isp_route_map_out.value }} permit 1
+   match ip address prefix-list {{ d.prefix_list_aggregates.value }}
+!
+{% if ag.v6 %}
+route-map {{ d.isp_route_map_out_v6.value }} permit 1
+   match ipv6 address prefix-list {{ d.prefix_list_aggregates_v6.value }}
+!
+{% endif %}
+{% endif %}
+{% if to_border %}
+{% if not isp %}{{ fail("an edge needs ISP routes to send a default to the border leaves") }}{% endif %}
+{# only the ISP-learned default passes on to the border leaves, so it is withdrawn when the ISPs are down and a
+   default learned from one border leaf is never sent back to the other #}
+route-map {{ d.edge_to_border_route_map.value }} permit 1
+   match ip address prefix-list {{ d.prefix_list_default.value }}
+   match as-path {{ d.isp_as_path_list.value }}
+!
+{% if pn.routed6 | selectattr("1.3", "equalto", "border_leaf") | list %}
+route-map {{ d.edge_to_border_route_map_v6.value }} permit 1
+   match ipv6 address prefix-list {{ d.prefix_list_default_v6.value }}
+   match as-path {{ d.isp_as_path_list.value }}
+!
+{% endif %}
+{% endif %}
+{# No L2 between DCs: any route carrying the route-target of a stretched VLAN of either DC is refused first, in and out,
+   before the type-5 test; flag, range and L2 VNI scheme re-checked on every border role, rendered on DCIs #}
+{% set sx = namespace(keyed=[]) %}
+{% for s in data.FabricSegment.edges | map(attribute="node") %}
+{% set chk = req(s.name.value) %}
+{% if flag(s.stretched.value) %}
+{% set vlan = req(s.vlan_id.value) | int %}
+{% if vlan < req(d.stretch_vlan_first.value) | int or vlan > req(d.stretch_vlan_last.value) | int %}{{ fail("stretched segment outside the stretch range: " ~ s.name.value) }}{% endif %}
+{% if req(s.l2_vni.value) | int != req(s.site.node.dc_index.value) | int * req(d.l2_vni_dc_stride.value) | int + req(d.stretch_vni_offset.value) | int + vlan %}{{ fail("stretched L2 VNI off the scheme: " ~ s.name.value) }}{% endif %}
+{% set sx.keyed = sx.keyed + [["%06d" % vlan ~ "%09d" % (s.l2_vni.value | int), vlan ~ ":" ~ s.l2_vni.value]] %}
+{% endif %}
+{% endfor %}
+{% set sx_rts = sx.keyed | sort(attribute="0") | map(attribute="1") | unique | list %}
+{% if dci %}
+{# DCI circuits carry only the DCI loopbacks: out = own Loopback0/1, in = the other DC's DCI Loopback0/1, kept out of
+   the local fabric with no-export (RFC 1997) #}
+{% set rn = namespace(remote=[]) %}
+{% for i, p, own, peer_ip, vrf in dci %}{% for x in [p[4], p[6]] %}{% if x == "" %}{{ fail("DCI peer without Loopback0/Loopback1") }}{% endif %}{% if x not in rn.remote %}{% set rn.remote = rn.remote + [x] %}{% endif %}{% endfor %}{% endfor %}
+ip prefix-list {{ d.dci_prefix_list_local.value }}
+   seq 1 permit {{ router_id }}/32
+   seq 2 permit {{ vtep_addr.split("/")[0] }}/32
+!
+ip prefix-list {{ d.dci_prefix_list_remote.value }}
+{% for x in rn.remote %}
+   seq {{ loop.index }} permit {{ x }}/32
+{% endfor %}
+!
+route-map {{ d.dci_route_map_out.value }} permit 1
+   match ip address prefix-list {{ d.dci_prefix_list_local.value }}
+!
+route-map {{ d.dci_route_map_in.value }} permit 1
+   match ip address prefix-list {{ d.dci_prefix_list_remote.value }}
+   set community no-export
+!
+{# EVPN to the other DC: type-5 (IP prefix) only, both directions. RCF per the EOS manual EVPN chapter (Configuring EVPN)
+   (evpn.route_type, neighbor ... rcf in/out); not yet confirmed on cEOS: the type-5 constant name and the code/EOF form #}
+{% for rt in sx_rts %}
+ip extcommunity-list {{ req(d.pod_stretched_rt_list.value) }} permit rt {{ rt }}
+{% endfor %}
+{% if sx_rts %}
+!
+{% endif %}
+router general
+   control-functions
+      code
+         function {{ d.dci_evpn_rcf.value }}() {
+{% if sx_rts %}
+            if ext_community match ext_community_list {{ d.pod_stretched_rt_list.value }} {
+               return false;
+            }
+{% endif %}
+            return evpn.route_type is EVPN_IP_PREFIX;
+         }
+         EOF
+!
+{% endif %}
+{% if is_vtep %}
+router bfd
+   multihop interval {{ d.bfd_multihop_interval.value }} min-rx {{ d.bfd_multihop_min_rx.value }} multiplier {{ d.bfd_multihop_multiplier.value }}
+!
+{% endif %}
+{# no routing protocol on the L2-only DMZ: no routed link, so no router bgp; Loopback0 stays as identity #}
+{% if not l2_only %}
+{% set paths = ecmp(default_asns) %}
+{% if paths | int < 1 %}{{ fail("no routed links") }}{% endif %}
+router bgp {{ asn }}
+   router-id {{ router_id }}
+{# startup isolation: no advertisement and no hardware programming until BGP has converged after a reload or a BGP start,
+   then a route is advertised only once it is installed in hardware (lab finding 1) #}
+{% for t in [d.bgp_convergence_time.value, d.bgp_convergence_slow_peer_time.value] %}{% if t is not integer or t < 1 %}{{ fail("BGP convergence timers must be whole seconds, got " ~ t) }}{% endif %}{% endfor %}
+   bgp convergence time {{ d.bgp_convergence_time.value }}
+   bgp convergence slow-peer time {{ d.bgp_convergence_slow_peer_time.value }}
+   update wait-for-convergence
+   update wait-install
+   no bgp default ipv4-unicast
+   maximum-paths {{ paths }} ecmp {{ paths }}
+{% if relax and pn.routed | selectattr("4", "equalto", "") | list %}
+{# ECMP across peers with different AS paths (both border leaves, both edges); line not yet confirmed on cEOS #}
+   bgp bestpath as-path multipath-relax
+{% endif %}
+{% if pn.fabric %}
+   neighbor {{ pg_u }} peer group
+   neighbor {{ pg_u }} bfd
+   neighbor {{ pg_u }} maximum-routes {{ d.underlay_max_routes.value }}
+{% endif %}
+{% if is_vtep %}
+   neighbor {{ pg_o }} peer group
+   neighbor {{ pg_o }} update-source {{ lo0_name }}
+   neighbor {{ pg_o }} bfd
+   neighbor {{ pg_o }} ebgp-multihop {{ d.evpn_ebgp_multihop.value }}
+   neighbor {{ pg_o }} send-community
+   neighbor {{ pg_o }} maximum-routes {{ d.overlay_max_routes.value }}
+{% endif %}
+{% if dci %}
+{# EVPN gateway toward the other DC's DCI pair, type-5 only; gateway lines not yet confirmed on cEOS #}
+   neighbor {{ pg_g }} peer group
+   neighbor {{ pg_g }} update-source {{ lo0_name }}
+   neighbor {{ pg_g }} bfd
+   neighbor {{ pg_g }} ebgp-multihop {{ d.evpn_ebgp_multihop.value }}
+   neighbor {{ pg_g }} send-community
+   neighbor {{ pg_g }} maximum-routes {{ d.evpn_gateway_max_routes.value }}
+{% endif %}
+{% set ov = namespace(rows=[], gw=[]) %}
+{% for i, p in pn.fabric %}
+   neighbor interface {{ i.name.value }} peer-group {{ pg_u }} remote-as {{ p[2] }}
+{% if [p[4], p[2]] not in ov.rows %}{% set ov.rows = ov.rows + [[p[4], p[2]]] %}{% endif %}
+{% endfor %}
+{% for row in ov.rows %}
+   neighbor {{ row[0] }} peer group {{ pg_o }}
+   neighbor {{ row[0] }} remote-as {{ row[1] }}
+{% endfor %}
+{% for i, p, own, peer_ip, vrf in dci %}
+{% if p[4] == "" %}{{ fail("DCI peer without Loopback0") }}{% endif %}
+{% if [p[4], p[2]] not in ov.gw %}{% set ov.gw = ov.gw + [[p[4], p[2]]] %}{% endif %}
+{% endfor %}
+{% for row in ov.gw %}
+   neighbor {{ row[0] }} peer group {{ pg_g }}
+   neighbor {{ row[0] }} remote-as {{ row[1] }}
+{% endfor %}
+{% for i, p, own, peer_ip, vrf in pn.routed if vrf == "" %}
+   neighbor {{ peer_ip }} remote-as {{ p[2] }}
+   neighbor {{ peer_ip }} description {{ p[0] }} {{ p[1] }}
+{% if p[3] == "dci" %}
+   neighbor {{ peer_ip }} route-map {{ d.dci_route_map_in.value }} in
+   neighbor {{ peer_ip }} route-map {{ d.dci_route_map_out.value }} out
+{% endif %}
+{% if p[3] == "isp_router" %}
+   neighbor {{ peer_ip }} route-map {{ d.isp_route_map_in.value }}-{{ p[0] }} in
+   neighbor {{ peer_ip }} route-map {{ d.isp_route_map_out.value }} out
+{# received (pre-policy) limit with warning, and accepted (post-policy) limit; warning-limit form and the counting
+   semantics verified on cEOS with FRR peers: received counted before policy, warning log at the
+   percent, hard Cease above the maximum #}
+   neighbor {{ peer_ip }} maximum-routes {{ d.isp_max_routes.value }} warning-limit {{ warn }} percent
+   neighbor {{ peer_ip }} maximum-accepted-routes {{ d.isp_max_accepted_routes.value }}
+{% endif %}
+{% if p[3] == "border_leaf" %}
+   neighbor {{ peer_ip }} route-map {{ d.edge_to_border_route_map.value }} out
+{% endif %}
+{% endfor %}
+{% for i, p, own, peer_ip, vrf in pn.routed6 if vrf == "" %}
+   neighbor {{ peer_ip }} remote-as {{ p[2] }}
+   neighbor {{ peer_ip }} description {{ p[0] }} {{ p[1] }}
+{% if p[3] == "isp_router" %}
+   neighbor {{ peer_ip }} route-map {{ d.isp_route_map_in_v6.value }}-{{ p[0] }} in
+   neighbor {{ peer_ip }} route-map {{ d.isp_route_map_out_v6.value }} out
+   neighbor {{ peer_ip }} maximum-routes {{ d.isp_max_routes_v6.value }} warning-limit {{ warn }} percent
+   neighbor {{ peer_ip }} maximum-accepted-routes {{ d.isp_max_accepted_routes_v6.value }}
+{% elif p[3] == "border_leaf" %}
+   neighbor {{ peer_ip }} route-map {{ d.edge_to_border_route_map_v6.value }} out
+{% else %}
+{{ fail("IPv6 session toward an unexpected role: " ~ p[3]) }}
+{% endif %}
+{% endfor %}
+{% for a in attachments %}
+   !
+   vlan {{ a[0] }}
+      rd {{ router_id }}:{{ a[0] }}
+      route-target both {{ a[0] }}:{{ dc_index * d.l2_vni_dc_stride.value | int + pod_index * d.l2_vni_pod_stride.value | int + a[0] }}
+      redistribute learned
+{% endfor %}
+{% if is_vtep %}
+   !
+   address-family evpn
+{# line form not yet confirmed on cEOS (AVD evpn_hostflap_detection) #}
+      host-flap detection window {{ d.evpn_hostflap_window.value }} threshold {{ d.evpn_hostflap_threshold.value }}
+      neighbor {{ pg_o }} activate
+{% if dci %}
+      neighbor {{ pg_g }} activate
+      neighbor {{ pg_g }} rcf in {{ d.dci_evpn_rcf.value }}()
+      neighbor {{ pg_g }} rcf out {{ d.dci_evpn_rcf.value }}()
+{# the other DC is the remote EVPN domain; type-5 routes crossing it get this gateway as next hop (Arista Multi-Domain
+   EVPN VXLAN guide: "neighbor GW2 domain remote"); the hyphenated inter-domain keyword is the form this cEOS
+   release accepted in the live syntax replay; domain remote is not yet confirmed on cEOS #}
+      neighbor {{ pg_g }} domain remote
+      neighbor default next-hop-self received-evpn-routes route-type ip-prefix inter-domain
+{% endif %}
+{% endif %}
+   !
+   address-family ipv4
+{% if pn.fabric %}
+      neighbor {{ pg_u }} activate
+      neighbor {{ pg_u }} next-hop address-family ipv6 originate
+{% endif %}
+{% for i, p, own, peer_ip, vrf in pn.routed if vrf == "" %}
+      neighbor {{ peer_ip }} activate
+{% endfor %}
+      network {{ router_id }}/32
+{% if isp %}
+{% for x in ag.v4 %}
+      network {{ x }}
+{% endfor %}
+{% endif %}
+{% if is_vtep %}
+      network {{ vtep_addr.split("/")[0] }}/32
+{% endif %}
+{% if pn.routed6 | selectattr("4", "equalto", "") | list %}
+   !
+   address-family ipv6
+{% for i, p, own, peer_ip, vrf in pn.routed6 if vrf == "" %}
+      neighbor {{ peer_ip }} activate
+{% endfor %}
+{% for x in ag.v6 %}
+      network {{ x }}
+{% endfor %}
+{% endif %}
+{% if is_vtep %}
+{% for v in vrfs %}
+{% set vpeers = pn.routed | selectattr("4", "equalto", v[0]) | list %}
+{% set fpeers = attachments | selectattr("1", "equalto", v[0]) | list %}
+   !
+   vrf {{ v[0] }}
+      rd {{ router_id }}:{{ v[1] }}
+      route-target import evpn {{ v[1] }}:{{ v[1] }}
+      route-target export evpn {{ v[1] }}:{{ v[1] }}
+      router-id {{ router_id }}
+{% if vpeers or fpeers %}
+{% set vk = namespace(keys=[]) %}
+{% for i, p, own, peer_ip, vrf in vpeers %}{% set vk.keys = vk.keys + [("role " ~ p[3]) if relax else ("asn " ~ p[2])] %}{% endfor %}
+{% for a in fpeers %}{% set vk.keys = vk.keys + ["asn " ~ a[3]] %}{% endfor %}
+{% set vp = ecmp(vk.keys) %}
+      maximum-paths {{ vp }} ecmp {{ vp }}
+{% if relax and vpeers %}
+      bgp bestpath as-path multipath-relax
+{% endif %}
+{% endif %}
+{% for i, p, own, peer_ip, vrf in vpeers %}
+      neighbor {{ peer_ip }} remote-as {{ p[2] }}
+      neighbor {{ peer_ip }} description {{ p[0] }} {{ p[1] }}
+{% endfor %}
+{% for a in fpeers %}
+      neighbor {{ a[2] }} remote-as {{ a[3] }}
+      neighbor {{ a[2] }} description {{ a[4] }}
+{% endfor %}
+{% set vpeers6 = pn.routed6 | selectattr("4", "equalto", v[0]) | list %}
+{% set fpeers6 = fpeers | rejectattr("8", "equalto", "") | list %}
+{% for i, p, own, peer_ip, vrf in vpeers6 %}
+      neighbor {{ peer_ip }} remote-as {{ p[2] }}
+      neighbor {{ peer_ip }} description {{ p[0] }} {{ p[1] }}
+{% endfor %}
+{% for a in fpeers6 %}
+      neighbor {{ a[8] }} remote-as {{ a[3] }}
+      neighbor {{ a[8] }} description {{ a[4] }}
+{% endfor %}
+      redistribute connected
+{% if vpeers or fpeers %}
+      !
+      address-family ipv4
+{% for i, p, own, peer_ip, vrf in vpeers %}
+         neighbor {{ peer_ip }} activate
+{% endfor %}
+{% for a in fpeers %}
+         neighbor {{ a[2] }} activate
+{% endfor %}
+{% endif %}
+{% if v[0] in v6_vrfs %}
+      !
+      address-family ipv6
+{% for i, p, own, peer_ip, vrf in vpeers6 %}
+         neighbor {{ peer_ip }} activate
+{% endfor %}
+{% for a in fpeers6 %}
+         neighbor {{ a[8] }} activate
+{% endfor %}
+         redistribute connected
+{% endif %}
+{% endfor %}
+{% endif %}
+!
+{# ---------------------------------------------------------------- on-boot maintenance
+   After a reload or boot EOS puts unit System into maintenance for onboot_maintenance_duration_s (on-boot duration of
+   the default unit profile) and takes it out by itself; while it is in maintenance every BGP peer
+   gets the default BGP profile, the drain shape of lab row FAIL-2 (own ASN prepended drain_as_path_prepend_count
+   times, inbound and outbound). Default profiles, no unit and no group attachment: the drain
+   playbook's explicit profile on System's BGP group overrides them and its undrain leaves these lines alone. The startup-isolation lines stay. Arista EOS manual, Maintenance Mode
+   (on-boot profile; BGP profile under maintenance): https://www.arista.com/en/um-eos/eos-maintenance-mode #}
+{% set ob_p = req(d.onboot_maintenance_profile_name.value) %}
+{% set ob_drain = req(d.drain_profile_name.value) %}
+{% set ob_t = d.onboot_maintenance_duration_s.value %}
+{% set ob_n = d.drain_as_path_prepend_count.value %}
+{% set ob = namespace(ok=ob_p[0].isalpha()) %}
+{% for ch in ob_p %}{% if not (ch.isalnum() or ch in "-_") %}{% set ob.ok = false %}{% endif %}{% endfor %}
+{% if not ob.ok %}{{ fail("on-boot maintenance profile name is not a plain name: " ~ ob_p) }}{% endif %}
+{% if ob_drain in ob_p or ob_p in ob_drain %}{{ fail("on-boot maintenance profile name overlaps the drain profile name") }}{% endif %}
+{% if ob_t is not integer or ob_t < d.bgp_convergence_time.value %}{{ fail("on-boot maintenance duration must be whole seconds, at least the BGP convergence time, got " ~ ob_t) }}{% endif %}
+{% if ob_n is not integer or ob_n < 1 %}{{ fail("AS-path prepend count must be a whole number of at least one, got " ~ ob_n) }}{% endif %}
+route-map {{ ob_p }} permit 1
+   set as-path prepend {{ ([asn] * ob_n) | join(" ") }}
+!
+maintenance
+   profile bgp {{ ob_p }}
+      initiator route-map {{ ob_p }} inout
+   !
+   profile unit {{ ob_p }}
+      on-boot duration {{ ob_t }}
+   !
+   profile bgp {{ ob_p }} default
+   profile unit {{ ob_p }} default
+!
+{% endif %}
+management api http-commands
+   protocol {{ d.eapi_protocol.value }} ssl profile {{ d.eapi_ssl_profile.value }}
+   no shutdown
+   !
+   vrf {{ mgmt_vrf }}
+      no shutdown
+!
+{# not yet confirmed on cEOS: gNMI transport form #}
+management api gnmi
+   transport grpc {{ d.gnmi_transport_name.value }}
+      vrf {{ mgmt_vrf }}
+!
+management security
+   ssl profile {{ d.eapi_ssl_profile.value }}
+      certificate {{ d.eapi_certificate.value }} key {{ d.eapi_certificate_key.value }}
+!
+end

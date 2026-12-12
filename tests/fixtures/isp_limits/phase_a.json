@@ -1,0 +1,210 @@
+{
+ "_note": "Expected eAPI JSON shape (show ip bgp summary, show ip route 0.0.0.0/0, show logging lines), not yet recorded from cEOS 4.36.2F; replace with the live phases.json once the lab run has passed.",
+ "pass": {
+  "summary": {
+   "vrfs": {
+    "default": {
+     "routerId": "10.64.62.15",
+     "asn": "4201000007",
+     "peers": {
+      "172.29.251.21": {
+       "peerState": "Established",
+       "prefixReceived": 50,
+       "prefixAccepted": 1,
+       "asn": "4201000600"
+      },
+      "172.29.251.22": {
+       "peerState": "Established",
+       "prefixReceived": 1,
+       "prefixAccepted": 1,
+       "asn": "4201000601"
+      }
+     }
+    }
+   }
+  },
+  "route": {
+   "vrfs": {
+    "default": {
+     "routes": {
+      "0.0.0.0/0": {
+       "routeType": "eBGP",
+       "vias": [
+        {
+         "nexthopAddr": "172.29.251.21",
+         "interface": "Ethernet1"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "negatives": {
+  "a session up": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Active",
+        "prefixReceived": 0,
+        "prefixAccepted": 0,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "route": {
+    "vrfs": {
+     "default": {
+      "routes": {
+       "0.0.0.0/0": {
+        "routeType": "eBGP",
+        "vias": [
+         {
+          "nexthopAddr": "172.29.251.22",
+          "interface": "Ethernet1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "a received = default + extras (below warning)": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "route": {
+    "vrfs": {
+     "default": {
+      "routes": {
+       "0.0.0.0/0": {
+        "routeType": "eBGP",
+        "vias": [
+         {
+          "nexthopAddr": "172.29.251.21",
+          "interface": "Ethernet1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "a only the default accepted": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 50,
+        "prefixAccepted": 50,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "route": {
+    "vrfs": {
+     "default": {
+      "routes": {
+       "0.0.0.0/0": {
+        "routeType": "eBGP",
+        "vias": [
+         {
+          "nexthopAddr": "172.29.251.21",
+          "interface": "Ethernet1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "a default via ISP1": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 50,
+        "prefixAccepted": 1,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "route": {
+    "vrfs": {
+     "default": {
+      "routes": {
+       "0.0.0.0/0": {
+        "routeType": "eBGP",
+        "vias": [
+         {
+          "nexthopAddr": "172.29.251.22",
+          "interface": "Ethernet1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,427 @@
+{
+ "interfaces": {
+  "Vxlan1": {
+   "name": "Vxlan1",
+   "forwardingModel": "bridged",
+   "lineProtocolStatus": "up",
+   "interfaceStatus": "connected",
+   "hardware": "vxlan",
+   "interfaceAddress": [],
+   "description": "",
+   "bandwidth": 0,
+   "mtu": 0,
+   "l3MtuConfigured": false,
+   "l2Mru": 0,
+   "vniInDottedNotation": false,
+   "srcIpIntf": "Loopback1",
+   "srcIpAddr": "10.64.127.5",
+   "udpPort": 4789,
+   "secUdpPort": 5500,
+   "mcastGrpDecap": "",
+   "vlanToVniMap": {
+    "1110": {
+     "vni": 1011110,
+     "source": ""
+    },
+    "1113": {
+     "vni": 1011113,
+     "source": ""
+    },
+    "4098": {
+     "vni": 50002,
+     "source": "evpn"
+    },
+    "1111": {
+     "vni": 1011111,
+     "source": ""
+    },
+    "1047": {
+     "vni": 1011047,
+     "source": ""
+    },
+    "1146": {
+     "vni": 1011146,
+     "source": ""
+    },
+    "1041": {
+     "vni": 1011041,
+     "source": ""
+    },
+    "1118": {
+     "vni": 1011118,
+     "source": ""
+    },
+    "1015": {
+     "vni": 1011015,
+     "source": ""
+    },
+    "1011": {
+     "vni": 1011011,
+     "source": ""
+    },
+    "1500": {
+     "vni": 1011500,
+     "source": ""
+    },
+    "1117": {
+     "vni": 1011117,
+     "source": ""
+    },
+    "1148": {
+     "vni": 1011148,
+     "source": ""
+    },
+    "1051": {
+     "vni": 1011051,
+     "source": ""
+    },
+    "1114": {
+     "vni": 1011114,
+     "source": ""
+    },
+    "1014": {
+     "vni": 1011014,
+     "source": ""
+    },
+    "1501": {
+     "vni": 1011501,
+     "source": ""
+    },
+    "4099": {
+     "vni": 50022,
+     "source": "evpn"
+    },
+    "1115": {
+     "vni": 1011115,
+     "source": ""
+    },
+    "1042": {
+     "vni": 1011042,
+     "source": ""
+    },
+    "1016": {
+     "vni": 1011016,
+     "source": ""
+    },
+    "1598": {
+     "vni": 1011598,
+     "source": ""
+    },
+    "1013": {
+     "vni": 1011013,
+     "source": ""
+    },
+    "1048": {
+     "vni": 1011048,
+     "source": ""
+    },
+    "1049": {
+     "vni": 1011049,
+     "source": ""
+    },
+    "1150": {
+     "vni": 1011150,
+     "source": ""
+    },
+    "1046": {
+     "vni": 1011046,
+     "source": ""
+    },
+    "1143": {
+     "vni": 1011143,
+     "source": ""
+    },
+    "1149": {
+     "vni": 1011149,
+     "source": ""
+    },
+    "1141": {
+     "vni": 1011141,
+     "source": ""
+    },
+    "1112": {
+     "vni": 1011112,
+     "source": ""
+    },
+    "1116": {
+     "vni": 1011116,
+     "source": ""
+    },
+    "1017": {
+     "vni": 1011017,
+     "source": ""
+    },
+    "1040": {
+     "vni": 1011040,
+     "source": ""
+    },
+    "4097": {
+     "vni": 50001,
+     "source": "evpn"
+    },
+    "1144": {
+     "vni": 1011144,
+     "source": ""
+    },
+    "1043": {
+     "vni": 1011043,
+     "source": ""
+    },
+    "1044": {
+     "vni": 1011044,
+     "source": ""
+    },
+    "1050": {
+     "vni": 1011050,
+     "source": ""
+    },
+    "1147": {
+     "vni": 1011147,
+     "source": ""
+    },
+    "1012": {
+     "vni": 1011012,
+     "source": ""
+    },
+    "4100": {
+     "vni": 50041,
+     "source": "evpn"
+    },
+    "1140": {
+     "vni": 1011140,
+     "source": ""
+    },
+    "1145": {
+     "vni": 1011145,
+     "source": ""
+    },
+    "1010": {
+     "vni": 1011010,
+     "source": ""
+    },
+    "1142": {
+     "vni": 1011142,
+     "source": ""
+    },
+    "1045": {
+     "vni": 1011045,
+     "source": ""
+    }
+   },
+   "vlanToVtepList": {},
+   "staticFloodlists": false,
+   "replicationMode": "headendVcs",
+   "vlanToLearnRestrict": {
+    "1146": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1049": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1148": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1143": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1110": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1045": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1115": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1014": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1147": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1150": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1017": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1117": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1114": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1111": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1042": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1145": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1116": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1144": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1048": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1500": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1140": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1051": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1011": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1141": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1047": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1016": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1050": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1112": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1040": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1012": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1118": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1044": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1598": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1142": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1041": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1149": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1113": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1010": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1046": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1015": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1043": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1501": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    },
+    "1013": {
+     "learnFrom": "learnFromAny",
+     "prefixList": []
+    }
+   },
+   "vrfToVniMap": {
+    "PROD": 50001,
+    "DEV": 50002,
+    "CITRIX": 50022,
+    "REPLICATION": 50041
+   },
+   "decapVniToVrfMap": {},
+   "dataPathLearningMode": false,
+   "controllerClientMode": false,
+   "controllerControlPlane": true,
+   "vccImportVlan": "",
+   "vccArpProxy": false,
+   "vccNdProxy": false,
+   "vxlanArpProxy": false,
+   "vxlanNdProxy": false,
+   "arpReplyRelayMode": false,
+   "arpLocalAddress": false,
+   "portDot1qVniMapping": false,
+   "mlagSharedRouterMacAddr": "00:00:00:00:00:00",
+   "vtepAddrMask": "255.255.255.255",
+   "use32BitVni": false,
+   "vtepToVtepBridging": false,
+   "vtepSetForSourcePruning": [],
+   "vtepSourcePruningAll": false,
+   "decapFilterMode": "filterEnabled",
+   "decapFilterIntf": [],
+   "decapRouteAll": false,
+   "mcastRouting": false,
+   "vxlanEncapsulation": "ipv4",
+   "vArpVtepSrcIpIntf": "",
+   "floodLearnedAll": false,
+   "vtepToSecProfileTotal": 0,
+   "bfdPrefixList": "",
+   "remoteVxlanDomain": false,
+   "tcpMssV4": 0,
+   "tcpMssV6": 0,
+   "vxlanMacDrop": false
+  }
+ }
+}

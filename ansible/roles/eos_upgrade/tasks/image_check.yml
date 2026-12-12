@@ -1,0 +1,31 @@
+---
+# Image check: the design image is on flash with the design SHA-512 before anything changes.
+# Per the Arista EOS manual (Standard Upgrades and Downgrades) the image is verified on flash before boot system.
+- name: Hash the image on flash
+  arista.eos.eos_command:
+    commands:
+      - command: "verify /sha512 flash:{{ eos_upgrade_image_name }}"
+        output: text
+  register: eos_upgrade_verify
+  ignore_errors: true  # a missing file is reported by the check below with the switch's own message
+
+- name: Read the running version
+  arista.eos.eos_command:
+    commands:
+      - command: show version
+        output: json
+  register: eos_upgrade_version
+
+- name: Judge the image check
+  ansible.builtin.set_fact:
+    eos_upgrade_image_bad: >-
+      {{ {'image': eos_upgrade_image_name, 'sha512': eos_upgrade_image_sha512,
+          'verify_text': (eos_upgrade_verify.stdout | default([eos_upgrade_verify.msg | default('')]))[0],
+          'version': eos_upgrade_version.stdout[0].version, 'target_version': eos_upgrade_target_version}
+         | eos_image_problems }}
+    eos_upgrade_on_target: "{{ eos_upgrade_version.stdout[0].version | eos_on_target(eos_upgrade_target_version) }}"
+
+- name: Stop when the image check fails
+  ansible.builtin.fail:
+    msg: "image check failed on {{ inventory_hostname }}: {{ eos_upgrade_image_bad }}"
+  when: eos_upgrade_image_bad | length > 0

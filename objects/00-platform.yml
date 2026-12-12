@@ -1,0 +1,15 @@
+---
+# Manufacturer and the one EOS platform: the lab EOS release
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: OrganizationManufacturer
+  data:
+    - {"name": "Arista"}
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: DcimPlatform
+  data:
+    - {"name": "Arista EOS", "manufacturer": "Arista", "os_version": "4.36.2F"}

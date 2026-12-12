@@ -1,0 +1,21 @@
+{#- Lab OpenBao server configuration (integrated Raft storage). Every value comes from the JSON input of
+    lab/security/render.py; no secrets. Keys per https://openbao.org/docs/configuration/ (page not readable here;
+    confirmed by a live start). No disable_mlock and no file storage: current OpenBao rejects both. -#}
+ui           = {{ "true" if ui else "false" }}
+api_addr     = "{{ api_addr }}"
+cluster_addr = "{{ cluster_addr }}"
+
+storage "raft" {
+  path    = "{{ storage_path }}"
+  node_id = "{{ node_id }}"
+}
+
+listener "tcp" {
+  address     = "{{ listen_address }}"
+{% if tls_disable %}
+  tls_disable = true
+{% else %}
+  tls_cert_file = "{{ tls_cert_file }}"
+  tls_key_file  = "{{ tls_key_file }}"
+{% endif %}
+}

@@ -1,0 +1,41 @@
+{
+ "vrfs": {
+  "default": {
+   "peers": {
+    "2001:db8:1:1::": {
+     "asn": "4201000600",
+     "peerState": "Established"
+    },
+    "2001:db8:1:1::2": {
+     "asn": "4201000600",
+     "peerState": "Established"
+    },
+    "2001:db8:1:1::8": {
+     "asn": "4201000601",
+     "peerState": "Established"
+    },
+    "2001:db8:1:1::a": {
+     "asn": "4201000601",
+     "peerState": "Established"
+    },
+    "2001:db8:1::1": {
+     "asn": "4201000001",
+     "peerState": "Established"
+    },
+    "2001:db8:1::3": {
+     "asn": "4201000001",
+     "peerState": "Established"
+    },
+    "2001:db8:1::9": {
+     "asn": "4201000002",
+     "peerState": "Established"
+    },
+    "2001:db8:1::b": {
+     "asn": "4201000002",
+     "peerState": "Established"
+    }
+   },
+   "routerId": "10.64.62.15"
+  }
+ }
+}

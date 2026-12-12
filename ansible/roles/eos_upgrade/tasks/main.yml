@@ -1,0 +1,113 @@
+---
+# EOS upgrade of one switch: image check, drain, upgrade, verify, undrain; stop on failure.
+# Before the drain nothing changes on the switch. After the drain a failure leaves the switch drained (traffic stays
+# away from it) and fails the host, which stops the run; the operator undrains with ansible/drain.yml.
+- name: Refuse when a required input is missing
+  ansible.builtin.assert:
+    that:
+      - eos_upgrade_image_name is defined
+      - eos_upgrade_image_sha512 is defined
+      - eos_upgrade_target_version is defined
+      - eos_upgrade_prometheus_url is defined and eos_upgrade_prometheus_url is match('^https?://')
+      - eos_upgrade_reload_timeout_s is defined and (eos_upgrade_reload_timeout_s | int) > 0
+      - eos_upgrade_verify_timeout_s is defined and (eos_upgrade_verify_timeout_s | int) > 0
+      - eos_upgrade_poll_s is defined and (eos_upgrade_poll_s | int) > 0
+      - eos_upgrade_alert_device_label is defined and eos_upgrade_alert_device_label | length > 0
+    fail_msg: "refused: image name / SHA-512 / target version / Prometheus URL / timeouts / poll / alert device label missing or invalid"
+
+- name: Image check
+  ansible.builtin.include_tasks: image_check.yml
+
+- name: Read the maintenance state of a switch already on the target version
+  arista.eos.eos_command:
+    commands: [{command: show maintenance, output: json}]
+  register: eos_upgrade_done_maint
+  when: eos_upgrade_on_target | bool
+
+#
+- name: Read on-boot maintenance of a switch already on the target version
+  arista.eos.eos_command:
+    commands: [{command: show maintenance units System, output: json}]
+  register: eos_upgrade_done_units
+  when: eos_upgrade_on_target | bool
+
+- name: Fail when a switch on the target version is in on-boot maintenance (it rebooted; not drained by a run)
+  ansible.builtin.fail:
+    msg: >-
+      {{ inventory_hostname }} runs {{ eos_upgrade_target_version }} and unit System is in on-boot maintenance after a
+      boot (profile {{ (eos_upgrade_done_units.stdout[0] | eos_upgrade_onboot_info).profile }}); it ends by itself at
+      {{ (eos_upgrade_done_units.stdout[0] | eos_upgrade_onboot_info).exit_utc }}. Find why it rebooted, then re-run after that time.
+  when:
+    - eos_upgrade_on_target | bool
+    - (eos_upgrade_done_units.stdout[0] | eos_upgrade_onboot_info).state == 'onboot'
+
+- name: Fail when a switch on the target version is still drained (a previous run stopped after its drain)
+  ansible.builtin.fail:
+    msg: "{{ inventory_hostname }} runs {{ eos_upgrade_target_version }} but unit System is {{ eos_upgrade_done_maint.stdout[0] | eos_upgrade_maintenance_state }}; check it, undrain with ansible/drain.yml, then re-run"
+  when:
+    - eos_upgrade_on_target | bool
+    - (eos_upgrade_done_units.stdout[0] | eos_upgrade_onboot_info).state != 'onboot'
+    - (eos_upgrade_done_maint.stdout[0] | eos_upgrade_maintenance_state) != 'active'
+
+- name: Verify a switch already on the target version
+  when: eos_upgrade_on_target | bool
+  block:
+    - name: Snapshot a switch already on the target version (healthy, no alerts for it or its partner)
+      ansible.builtin.include_tasks: snapshot.yml
+    - name: Compare startup with running on a switch already on the target version (no write)
+      ansible.builtin.include_tasks: save_check.yml
+      vars:
+        eos_upgrade_save: false
+
+- name: Report a switch already on the target version
+  ansible.builtin.debug:
+    msg: "on-target: {{ inventory_hostname }} already runs {{ eos_upgrade_target_version }}, not drained, healthy, skipped"
+  when: eos_upgrade_on_target | bool
+
+- name: Skip a switch already on the target version
+  ansible.builtin.meta: end_host
+  when: eos_upgrade_on_target | bool
+
+- name: Snapshot before the drain
+  ansible.builtin.include_tasks: snapshot.yml
+
+- name: Report the dry run
+  ansible.builtin.debug:
+    msg: "dry-run: {{ inventory_hostname }} image check and pre-upgrade state passed; nothing changed"
+  when: eos_upgrade_dry_run | bool
+
+- name: Stop here on a dry run
+  ansible.builtin.meta: end_host
+  when: eos_upgrade_dry_run | bool
+
+- name: Drain
+  ansible.builtin.include_role:
+    name: eos_drain
+    tasks_from: drain
+
+- name: Upgrade and verify while drained
+  block:
+    - name: Upgrade and reload
+      ansible.builtin.include_tasks: upgrade.yml
+    - name: Verify
+      ansible.builtin.include_tasks: verify.yml
+  rescue:
+    - name: Stop with the switch left drained
+      ansible.builtin.fail:
+        msg: >-
+          upgrade or verify failed on {{ inventory_hostname }}: {{ ansible_failed_result.msg | default('no message') }};
+          the switch is left drained (BGP maintenance); the run stops. Check it, then undrain with ansible/drain.yml.
+
+- name: Undrain
+  ansible.builtin.include_role:
+    name: eos_drain
+    tasks_from: undrain
+  vars:
+    eos_drain_end_onboot: true    # verify passed: end the on-boot maintenance of the reload
+
+- name: Save and compare startup with running
+  ansible.builtin.include_tasks: save_check.yml
+
+- name: Report the upgrade
+  ansible.builtin.debug:
+    msg: "upgraded: {{ inventory_hostname }} runs {{ eos_upgrade_target_version }}, verified and undrained"

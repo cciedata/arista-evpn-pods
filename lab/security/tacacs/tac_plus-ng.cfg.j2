@@ -1,0 +1,74 @@
+{#- Lab tac_plus-ng configuration. Every value comes from the JSON input of lab/security/render.py.
+    Secrets are never rendered: each __SECRET_<ref>__ token is filled by the lab entrypoint from the vault at start.
+    Keywords follow https://projects.pro-bono-publico.de/event-driven-servers/doc/tac_plus-ng.html -#}
+id = spawnd {
+    listen { port = {{ listen_port }} }
+}
+
+id = tac_plus-ng {
+    log authclog { destination = {{ authn_log }} }
+    log authzlog { destination = {{ authz_log }} }
+    log acctlog { destination = {{ acct_log }} }
+    authentication log = authclog
+    authorization log = authzlog
+    accounting log = acctlog
+
+{% for c in clients %}
+    device {{ c.name }} {
+        address = {{ c.address }}
+        key = __SECRET_{{ c.key_ref }}__
+    }
+{% endfor %}
+
+{% for g in (roles.admin, roles.readonly) %}
+    group {{ g }}
+{% endfor %}
+
+    # {{ roles.admin }}: full access, privilege 15
+    profile {{ roles.admin }} {
+        script {
+            if (service == shell) {
+                if (cmd == "") {
+                    set priv-lvl = 15
+                    permit
+                }
+                permit
+            }
+        }
+    }
+
+    # {{ roles.readonly }}: privilege 1; if command authorization is on, only show/ping/traceroute pass and
+    # configuration, shell and file commands are denied
+    profile {{ roles.readonly }} {
+        script {
+            if (service == shell) {
+                if (cmd == "") {
+                    set priv-lvl = 1
+                    permit
+                }
+                if (cmd =~ /^(show|ping|traceroute)( |$)/) permit
+                deny
+            }
+        }
+    }
+
+{% for u in users %}
+    user {{ u.name }} {
+        password login = clear __SECRET_{{ u.password_ref }}__
+        member = {{ roles[u.role] }}
+    }
+{% endfor %}
+
+    ruleset {
+{% for g in (roles.admin, roles.readonly) %}
+        rule {{ g }} {
+            script {
+                if (member == {{ g }}) {
+                    profile = {{ g }}
+                    permit
+                }
+            }
+        }
+{% endfor %}
+    }
+}

@@ -1,0 +1,20 @@
+# diagrams_segments: one page of every segment (VLAN, L2 VNI, VRF, prefix, pod) and, for a stretched segment, the pods it spans.
+query diagrams_segments($limit: Int!, $offset: Int!) {
+  FabricSegment(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        vlan_id { value }
+        l2_vni { value }
+        stretched { value }
+        vrf { node { __typename name { value } } }
+        pod { node { __typename name { value } } }
+        site { node { __typename name { value } } }
+        prefix { node { __typename prefix { value } } }
+        stretched_pods { edges { node { __typename name { value } } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+---
+# Day-2 full-replace push through an EOS configure session over eAPI (httpapi).
+# Same safety semantics as lab/day2/push.py: refuse on pending timer, diff, commit timer, verify, confirm.
+# Waves: day2_waves is a list of serial batch sizes; the play stops at the first failing batch.
+#   ansible-playbook -i inventory.day2.yml ansible/day2-push.yml -e day2_dry_run=false
+- name: Day-2 config push (configure session, commit timer, verify, confirm)
+  hosts: "{{ day2_hosts | default('switches') }}"
+  gather_facts: false
+  connection: ansible.netcommon.httpapi
+  serial: "{{ day2_waves | default([1, '25%', '100%']) }}"
+  max_fail_percentage: 0
+  vars:
+    ansible_network_os: arista.eos.eos
+    ansible_httpapi_use_ssl: true
+    ansible_httpapi_validate_certs: true
+  roles:
+    - day2_push

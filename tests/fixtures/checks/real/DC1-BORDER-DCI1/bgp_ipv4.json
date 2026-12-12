@@ -1,0 +1,101 @@
+{
+ "vrfs": {
+  "CITRIX": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "CITRIX"
+  },
+  "DEV": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "DEV"
+  },
+  "PROD": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "PROD"
+  },
+  "REPLICATION": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "REPLICATION"
+  },
+  "TRANSIT": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "TRANSIT"
+  },
+  "default": {
+   "asn": "4201000005",
+   "peers": {
+    "10.96.59.1": {
+     "asn": "4202000005",
+     "description": "DC2-BORDER-DCI1 Ethernet33/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.329851,
+     "version": 4
+    },
+    "10.96.59.3": {
+     "asn": "4202000005",
+     "description": "DC2-BORDER-DCI1 Ethernet34/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.478452,
+     "version": 4
+    },
+    "10.96.59.5": {
+     "asn": "4202000005",
+     "description": "DC2-BORDER-DCI1 Ethernet35/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.293405,
+     "version": 4
+    },
+    "10.96.59.7": {
+     "asn": "4202000005",
+     "description": "DC2-BORDER-DCI1 Ethernet36/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475168.401072,
+     "version": 4
+    }
+   },
+   "routerId": "10.64.62.13",
+   "vrf": "default"
+  }
+ }
+}

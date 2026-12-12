@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="750" viewBox="0 0 800 750" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Fabric layout</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">How the pods, the border pod and the other DC reach the super-spines</text>
+<line x1="32" y1="80" x2="768" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<g class="block" data-name="Super-spines: 4 planes x 2 boxes / SS1A, SS1B · SS2A, SS2B · SS3A, SS3B · SS4A, SS4B"><rect x="40.0" y="104.0" width="720.0" height="66.0" rx="4" fill="#1f3a68" filter="url(#lift)"/>
+<text x="400.0" y="134.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Super-spines: 4 planes x 2 boxes</text>
+<text x="400.0" y="149.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">SS1A, SS1B · SS2A, SS2B · SS3A, SS3B · SS4A, SS4B</text>
+</g>
+<g class="block" data-name="Server pod 1 / 4 spines, 32 leaves"><rect x="40.0" y="320.0" width="200.0" height="64.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="140.0" y="349.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Server pod 1</text>
+<text x="140.0" y="364.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">4 spines, 32 leaves</text>
+</g>
+<g class="block" data-name="Server pods 2 to 13 / same pattern"><rect x="270.0" y="320.0" width="200.0" height="64.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="370.0" y="349.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Server pods 2 to 13</text>
+<text x="370.0" y="364.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">same pattern</text>
+</g>
+<g class="block" data-name="Border pod / BL, SL, DCI pairs"><rect x="510.0" y="320.0" width="250.0" height="64.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="635.0" y="349.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Border pod</text>
+<text x="635.0" y="364.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">BL, SL, DCI pairs</text>
+</g>
+<line x1="140.0" y1="320.0" x2="140.0" y2="170.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<text x="149.0" y="242.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">spine N to plane N</text>
+<text x="149.0" y="256.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">4 x 400G per box</text>
+<line x1="370.0" y1="320.0" x2="370.0" y2="170.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="585.0" y1="320.0" x2="585.0" y2="170.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<text x="594.0" y="242.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">1 x 400G to</text>
+<text x="594.0" y="256.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">each of the 8 boxes</text>
+<g class="block" data-name="Edge pair"><rect x="510.0" y="474.0" width="120.0" height="44.0" rx="4" fill="#b4561a" filter="url(#lift)"/>
+<text x="570.0" y="500.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Edge pair</text>
+</g>
+<g class="block" data-name="Other DC&#x27;s DCI pair"><rect x="650.0" y="474.0" width="110.0" height="60.0" rx="4" fill="#6d4c41" filter="url(#lift)"/>
+<text x="705.0" y="501.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Other DC&#x27;s</text>
+<text x="705.0" y="516.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">DCI pair</text>
+</g>
+<line x1="570.0" y1="384.0" x2="570.0" y2="474.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="705.0" y1="384.0" x2="705.0" y2="474.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<text x="696.0" y="426.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="end">2 paths,</text>
+<text x="696.0" y="440.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="end">4 links each</text>
+<g class="block" data-name="ISP1, ISP2"><rect x="510.0" y="588.0" width="120.0" height="44.0" rx="4" fill="#546170" filter="url(#lift)"/>
+<text x="570.0" y="614.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">ISP1, ISP2</text>
+</g>
+<line x1="570.0" y1="518.0" x2="570.0" y2="588.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="40.0" y1="658.0" x2="760.0" y2="658.0" stroke="#c9ced6"/>
+<rect x="40.0" y="674.0" width="26" height="14" rx="2" fill="#1f3a68"/>
+<text x="80.0" y="685.0" font-size="9.5" fill="#1f2933">super-spine</text>
+<rect x="174.6" y="674.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="214.6" y="685.0" font-size="9.5" fill="#1f2933">server pod</text>
+<rect x="303.7" y="674.0" width="26" height="14" rx="2" fill="#5b3fa0"/>
+<text x="343.7" y="685.0" font-size="9.5" fill="#1f2933">border pod</text>
+<rect x="432.8" y="674.0" width="26" height="14" rx="2" fill="#b4561a"/>
+<text x="472.8" y="685.0" font-size="9.5" fill="#1f2933">edge</text>
+<rect x="528.8" y="674.0" width="26" height="14" rx="2" fill="#6d4c41"/>
+<text x="568.8" y="685.0" font-size="9.5" fill="#1f2933">DCI</text>
+<rect x="619.4" y="674.0" width="26" height="14" rx="2" fill="#546170"/>
+<text x="659.4" y="685.0" font-size="9.5" fill="#1f2933">ISP</text>
+<line x1="32" y1="714" x2="768" y2="714" stroke="#c9ced6"/>
+<text x="32" y="734" font-size="9.5" fill="#5f6b7a">Lines are cables; each note names the speed and count per box.</text>
+</svg>

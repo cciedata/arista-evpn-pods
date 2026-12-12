@@ -1,0 +1,33 @@
+---
+# Maintenance state of eos_drain_state_hosts (each read on its own switch) -> eos_drain_states {host: state}, and the
+# health of the active ones (every BGP session Established) -> eos_drain_health {host: [problems]}.
+- name: Read show maintenance on the guard peers
+  arista.eos.eos_command:
+    commands:
+      - command: show maintenance
+        output: json
+  delegate_to: "{{ item }}"
+  loop: "{{ eos_drain_state_hosts }}"
+  register: eos_drain_peer_reads
+  ignore_errors: true  # an unreachable peer is 'unknown', which the guard refuses
+
+- name: Map each guard peer to its state
+  ansible.builtin.set_fact:
+    eos_drain_states: >-
+      {{ dict(eos_drain_peer_reads.results | default([]) | map(attribute='item')
+         | zip(eos_drain_peer_reads.results | default([]) | map(attribute='stdout', default=[{}]) | map('first')
+               | map('eos_maintenance_state'))) }}
+
+- name: Read the BGP summaries of the guard peers that are active
+  arista.eos.eos_command:
+    commands: "{{ eos_drain_bgp_commands }}"
+  delegate_to: "{{ item }}"
+  loop: "{{ eos_drain_states | dict2items | selectattr('value', 'equalto', 'active') | map(attribute='key') | list }}"
+  register: eos_drain_peer_bgp
+  ignore_errors: true  # an unreadable peer gets an 'unreadable' problem below, which the guard refuses
+
+- name: Map each active guard peer to its health problems
+  ansible.builtin.set_fact:
+    eos_drain_health: >-
+      {{ dict(eos_drain_peer_bgp.results | default([]) | map(attribute='item')
+         | zip(eos_drain_peer_bgp.results | default([]) | map(attribute='stdout', default=[]) | map('eos_peer_health'))) }}

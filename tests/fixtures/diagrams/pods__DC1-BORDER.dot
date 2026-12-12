@@ -1,0 +1,145 @@
+digraph "DC1-BORDER" {
+  label="DC1-BORDER  (border, DC1 / DC1-CENTRAL)\n30 devices, 88 cables"; labelloc=t; fontname=Helvetica; fontsize=14;
+  rankdir=BT; newrank=true; nodesep=0.25; ranksep=1.2; splines=true;
+  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=9];
+  edge [fontname=Helvetica, fontsize=7, labelfontsize=7, arrowhead=none, color="#666666"];
+  subgraph cluster_0 {
+    label="DC1-BORDER-NET1 [network]"; fontsize=9; style="solid"; color="#999999";
+    "DC1-BORDER-BL1" [label="DC1-BORDER-BL1\nborder_leaf\nDC1-BORDER-NET1", fillcolor="#cfe2f3", width=3.6];
+    "DC1-BORDER-BL2" [label="DC1-BORDER-BL2\nborder_leaf\nDC1-BORDER-NET1", fillcolor="#cfe2f3", width=3.6];
+  }
+  subgraph cluster_1 {
+    label="DC1-BORDER-NET2 [network]"; fontsize=9; style="solid"; color="#999999";
+    "DC1-BORDER-FW1A" [label="DC1-BORDER-FW1A\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW1B" [label="DC1-BORDER-FW1B\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW2A" [label="DC1-BORDER-FW2A\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW2B" [label="DC1-BORDER-FW2B\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW3A" [label="DC1-BORDER-FW3A\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW3B" [label="DC1-BORDER-FW3B\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW4A" [label="DC1-BORDER-FW4A\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW4B" [label="DC1-BORDER-FW4B\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW5A" [label="DC1-BORDER-FW5A\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-FW5B" [label="DC1-BORDER-FW5B\nfirewall\nDC1-BORDER-NET2", fillcolor="#d9d2e9"];
+    "DC1-BORDER-SL1" [label="DC1-BORDER-SL1\nservice_leaf\nDC1-BORDER-NET2", fillcolor="#d0e0e3", width=5.4];
+    "DC1-BORDER-SL2" [label="DC1-BORDER-SL2\nservice_leaf\nDC1-BORDER-NET2", fillcolor="#d0e0e3", width=5.4];
+  }
+  subgraph cluster_2 {
+    label="DC1-BORDER-NET3 [network]"; fontsize=9; style="solid"; color="#999999";
+    "DC1-BORDER-DCI1" [label="DC1-BORDER-DCI1\ndci\nDC1-BORDER-NET3", fillcolor="#d9ead3", width=2.4];
+    "DC1-BORDER-DCI2" [label="DC1-BORDER-DCI2\ndci\nDC1-BORDER-NET3", fillcolor="#d9ead3", width=2.4];
+  }
+  subgraph cluster_3 {
+    label="DC1-BORDER-NET4 [network]"; fontsize=9; style="solid"; color="#999999";
+    "DC1-BORDER-EDGE1" [label="DC1-BORDER-EDGE1\nedge\nDC1-BORDER-NET4", fillcolor="#f4cccc", width=2.4];
+    "DC1-BORDER-EDGE2" [label="DC1-BORDER-EDGE2\nedge\nDC1-BORDER-NET4", fillcolor="#f4cccc", width=2.4];
+    "DC1-BORDER-ISP1" [label="DC1-BORDER-ISP1\nisp_router\nDC1-BORDER-NET4", fillcolor="#fce5cd"];
+    "DC1-BORDER-ISP2" [label="DC1-BORDER-ISP2\nisp_router\nDC1-BORDER-NET4", fillcolor="#fce5cd"];
+  }
+  subgraph cluster_4 {
+    label="DC1-BORDER-NET5 [network]"; fontsize=9; style="solid"; color="#999999";
+    "DC1-BORDER-DMZ1" [label="DC1-BORDER-DMZ1\ndmz\nDC1-BORDER-NET5", fillcolor="#fff2cc"];
+    "DC1-BORDER-DMZ2" [label="DC1-BORDER-DMZ2\ndmz\nDC1-BORDER-NET5", fillcolor="#fff2cc"];
+  }
+  subgraph cluster_5 {
+    label="DC1-SS-R1 [central]"; fontsize=9; style="solid"; color="#999999";
+    "DC1-SS1A" [label="DC1-SS1A\nsuper_spine\nDC1-SS-R1", fillcolor="#ead1dc", width=1.8];
+    "DC1-SS2A" [label="DC1-SS2A\nsuper_spine\nDC1-SS-R1", fillcolor="#ead1dc", width=1.8];
+    "DC1-SS3A" [label="DC1-SS3A\nsuper_spine\nDC1-SS-R1", fillcolor="#ead1dc", width=1.8];
+    "DC1-SS4A" [label="DC1-SS4A\nsuper_spine\nDC1-SS-R1", fillcolor="#ead1dc", width=1.8];
+  }
+  subgraph cluster_6 {
+    label="DC1-SS-R2 [central]"; fontsize=9; style="solid"; color="#999999";
+    "DC1-SS1B" [label="DC1-SS1B\nsuper_spine\nDC1-SS-R2", fillcolor="#ead1dc", width=1.8];
+    "DC1-SS2B" [label="DC1-SS2B\nsuper_spine\nDC1-SS-R2", fillcolor="#ead1dc", width=1.8];
+    "DC1-SS3B" [label="DC1-SS3B\nsuper_spine\nDC1-SS-R2", fillcolor="#ead1dc", width=1.8];
+    "DC1-SS4B" [label="DC1-SS4B\nsuper_spine\nDC1-SS-R2", fillcolor="#ead1dc", width=1.8];
+  }
+  "DC1-BORDER-BL1" -> "DC1-SS1A" [taillabel="Ethernet25/1", headlabel="Ethernet57/1"];
+  "DC1-BORDER-BL1" -> "DC1-SS1B" [taillabel="Ethernet26/1", headlabel="Ethernet57/1"];
+  "DC1-BORDER-BL1" -> "DC1-SS2A" [taillabel="Ethernet27/1", headlabel="Ethernet57/1"];
+  "DC1-BORDER-BL1" -> "DC1-SS2B" [taillabel="Ethernet28/1", headlabel="Ethernet57/1"];
+  "DC1-BORDER-BL1" -> "DC1-SS3A" [taillabel="Ethernet29/1", headlabel="Ethernet57/1"];
+  "DC1-BORDER-BL1" -> "DC1-SS3B" [taillabel="Ethernet30/1", headlabel="Ethernet57/1"];
+  "DC1-BORDER-BL1" -> "DC1-SS4A" [taillabel="Ethernet31/1", headlabel="Ethernet57/1"];
+  "DC1-BORDER-BL1" -> "DC1-SS4B" [taillabel="Ethernet32/1", headlabel="Ethernet57/1"];
+  "DC1-BORDER-BL2" -> "DC1-SS1A" [taillabel="Ethernet25/1", headlabel="Ethernet58/1"];
+  "DC1-BORDER-BL2" -> "DC1-SS1B" [taillabel="Ethernet26/1", headlabel="Ethernet58/1"];
+  "DC1-BORDER-BL2" -> "DC1-SS2A" [taillabel="Ethernet27/1", headlabel="Ethernet58/1"];
+  "DC1-BORDER-BL2" -> "DC1-SS2B" [taillabel="Ethernet28/1", headlabel="Ethernet58/1"];
+  "DC1-BORDER-BL2" -> "DC1-SS3A" [taillabel="Ethernet29/1", headlabel="Ethernet58/1"];
+  "DC1-BORDER-BL2" -> "DC1-SS3B" [taillabel="Ethernet30/1", headlabel="Ethernet58/1"];
+  "DC1-BORDER-BL2" -> "DC1-SS4A" [taillabel="Ethernet31/1", headlabel="Ethernet58/1"];
+  "DC1-BORDER-BL2" -> "DC1-SS4B" [taillabel="Ethernet32/1", headlabel="Ethernet58/1"];
+  "DC1-BORDER-DCI1" -> "DC1-SS1A" [taillabel="Ethernet25/1", headlabel="Ethernet61/1"];
+  "DC1-BORDER-DCI1" -> "DC1-SS1B" [taillabel="Ethernet26/1", headlabel="Ethernet61/1"];
+  "DC1-BORDER-DCI1" -> "DC1-SS2A" [taillabel="Ethernet27/1", headlabel="Ethernet61/1"];
+  "DC1-BORDER-DCI1" -> "DC1-SS2B" [taillabel="Ethernet28/1", headlabel="Ethernet61/1"];
+  "DC1-BORDER-DCI1" -> "DC1-SS3A" [taillabel="Ethernet29/1", headlabel="Ethernet61/1"];
+  "DC1-BORDER-DCI1" -> "DC1-SS3B" [taillabel="Ethernet30/1", headlabel="Ethernet61/1"];
+  "DC1-BORDER-DCI1" -> "DC1-SS4A" [taillabel="Ethernet31/1", headlabel="Ethernet61/1"];
+  "DC1-BORDER-DCI1" -> "DC1-SS4B" [taillabel="Ethernet32/1", headlabel="Ethernet61/1"];
+  "DC1-BORDER-DCI2" -> "DC1-SS1A" [taillabel="Ethernet25/1", headlabel="Ethernet62/1"];
+  "DC1-BORDER-DCI2" -> "DC1-SS1B" [taillabel="Ethernet26/1", headlabel="Ethernet62/1"];
+  "DC1-BORDER-DCI2" -> "DC1-SS2A" [taillabel="Ethernet27/1", headlabel="Ethernet62/1"];
+  "DC1-BORDER-DCI2" -> "DC1-SS2B" [taillabel="Ethernet28/1", headlabel="Ethernet62/1"];
+  "DC1-BORDER-DCI2" -> "DC1-SS3A" [taillabel="Ethernet29/1", headlabel="Ethernet62/1"];
+  "DC1-BORDER-DCI2" -> "DC1-SS3B" [taillabel="Ethernet30/1", headlabel="Ethernet62/1"];
+  "DC1-BORDER-DCI2" -> "DC1-SS4A" [taillabel="Ethernet31/1", headlabel="Ethernet62/1"];
+  "DC1-BORDER-DCI2" -> "DC1-SS4B" [taillabel="Ethernet32/1", headlabel="Ethernet62/1"];
+  "DC1-BORDER-EDGE1" -> "DC1-BORDER-BL1" [taillabel="Ethernet25/1", headlabel="Ethernet33/1"];
+  "DC1-BORDER-EDGE1" -> "DC1-BORDER-BL1" [taillabel="Ethernet26/1", headlabel="Ethernet34/1"];
+  "DC1-BORDER-EDGE1" -> "DC1-BORDER-BL2" [taillabel="Ethernet27/1", headlabel="Ethernet33/1"];
+  "DC1-BORDER-EDGE1" -> "DC1-BORDER-BL2" [taillabel="Ethernet28/1", headlabel="Ethernet34/1"];
+  "DC1-BORDER-EDGE2" -> "DC1-BORDER-BL1" [taillabel="Ethernet25/1", headlabel="Ethernet35/1"];
+  "DC1-BORDER-EDGE2" -> "DC1-BORDER-BL1" [taillabel="Ethernet26/1", headlabel="Ethernet36/1"];
+  "DC1-BORDER-EDGE2" -> "DC1-BORDER-BL2" [taillabel="Ethernet27/1", headlabel="Ethernet35/1"];
+  "DC1-BORDER-EDGE2" -> "DC1-BORDER-BL2" [taillabel="Ethernet28/1", headlabel="Ethernet36/1"];
+  "DC1-BORDER-FW1A" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet1/1"];
+  "DC1-BORDER-FW1A" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet1/1"];
+  "DC1-BORDER-FW1B" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet2/1"];
+  "DC1-BORDER-FW1B" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet2/1"];
+  "DC1-BORDER-FW2A" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet3/1"];
+  "DC1-BORDER-FW2A" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet3/1"];
+  "DC1-BORDER-FW2B" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet4/1"];
+  "DC1-BORDER-FW2B" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet4/1"];
+  "DC1-BORDER-FW3A" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet5/1"];
+  "DC1-BORDER-FW3A" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet5/1"];
+  "DC1-BORDER-FW3B" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet6/1"];
+  "DC1-BORDER-FW3B" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet6/1"];
+  "DC1-BORDER-FW4A" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet7/1"];
+  "DC1-BORDER-FW4A" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet7/1"];
+  "DC1-BORDER-FW4B" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet8/1"];
+  "DC1-BORDER-FW4B" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet8/1"];
+  "DC1-BORDER-FW5A" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet9/1"];
+  "DC1-BORDER-FW5A" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet9/1"];
+  "DC1-BORDER-FW5A" -> "DC1-BORDER-DMZ1" [taillabel="eth3", headlabel="Ethernet1/1"];
+  "DC1-BORDER-FW5A" -> "DC1-BORDER-DMZ2" [taillabel="eth4", headlabel="Ethernet1/1"];
+  "DC1-BORDER-FW5B" -> "DC1-BORDER-SL1" [taillabel="eth1", headlabel="Ethernet10/1"];
+  "DC1-BORDER-FW5B" -> "DC1-BORDER-SL2" [taillabel="eth2", headlabel="Ethernet10/1"];
+  "DC1-BORDER-FW5B" -> "DC1-BORDER-DMZ1" [taillabel="eth3", headlabel="Ethernet2/1"];
+  "DC1-BORDER-FW5B" -> "DC1-BORDER-DMZ2" [taillabel="eth4", headlabel="Ethernet2/1"];
+  "DC1-BORDER-ISP1" -> "DC1-BORDER-EDGE1" [taillabel="eth1", headlabel="Ethernet29/1"];
+  "DC1-BORDER-ISP1" -> "DC1-BORDER-EDGE1" [taillabel="eth2", headlabel="Ethernet30/1"];
+  "DC1-BORDER-ISP1" -> "DC1-BORDER-EDGE2" [taillabel="eth3", headlabel="Ethernet29/1"];
+  "DC1-BORDER-ISP1" -> "DC1-BORDER-EDGE2" [taillabel="eth4", headlabel="Ethernet30/1"];
+  "DC1-BORDER-ISP2" -> "DC1-BORDER-EDGE1" [taillabel="eth1", headlabel="Ethernet31/1"];
+  "DC1-BORDER-ISP2" -> "DC1-BORDER-EDGE1" [taillabel="eth2", headlabel="Ethernet32/1"];
+  "DC1-BORDER-ISP2" -> "DC1-BORDER-EDGE2" [taillabel="eth3", headlabel="Ethernet31/1"];
+  "DC1-BORDER-ISP2" -> "DC1-BORDER-EDGE2" [taillabel="eth4", headlabel="Ethernet32/1"];
+  "DC1-BORDER-SL1" -> "DC1-SS1A" [taillabel="Ethernet25/1", headlabel="Ethernet59/1"];
+  "DC1-BORDER-SL1" -> "DC1-SS1B" [taillabel="Ethernet26/1", headlabel="Ethernet59/1"];
+  "DC1-BORDER-SL1" -> "DC1-SS2A" [taillabel="Ethernet27/1", headlabel="Ethernet59/1"];
+  "DC1-BORDER-SL1" -> "DC1-SS2B" [taillabel="Ethernet28/1", headlabel="Ethernet59/1"];
+  "DC1-BORDER-SL1" -> "DC1-SS3A" [taillabel="Ethernet29/1", headlabel="Ethernet59/1"];
+  "DC1-BORDER-SL1" -> "DC1-SS3B" [taillabel="Ethernet30/1", headlabel="Ethernet59/1"];
+  "DC1-BORDER-SL1" -> "DC1-SS4A" [taillabel="Ethernet31/1", headlabel="Ethernet59/1"];
+  "DC1-BORDER-SL1" -> "DC1-SS4B" [taillabel="Ethernet32/1", headlabel="Ethernet59/1"];
+  "DC1-BORDER-SL2" -> "DC1-SS1A" [taillabel="Ethernet25/1", headlabel="Ethernet60/1"];
+  "DC1-BORDER-SL2" -> "DC1-SS1B" [taillabel="Ethernet26/1", headlabel="Ethernet60/1"];
+  "DC1-BORDER-SL2" -> "DC1-SS2A" [taillabel="Ethernet27/1", headlabel="Ethernet60/1"];
+  "DC1-BORDER-SL2" -> "DC1-SS2B" [taillabel="Ethernet28/1", headlabel="Ethernet60/1"];
+  "DC1-BORDER-SL2" -> "DC1-SS3A" [taillabel="Ethernet29/1", headlabel="Ethernet60/1"];
+  "DC1-BORDER-SL2" -> "DC1-SS3B" [taillabel="Ethernet30/1", headlabel="Ethernet60/1"];
+  "DC1-BORDER-SL2" -> "DC1-SS4A" [taillabel="Ethernet31/1", headlabel="Ethernet60/1"];
+  "DC1-BORDER-SL2" -> "DC1-SS4B" [taillabel="Ethernet32/1", headlabel="Ethernet60/1"];
+}

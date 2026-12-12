@@ -1,0 +1,52 @@
+{
+ "vrfs": {
+  "default": {
+   "ipv4Neighbors": {
+    "10.64.126.1": {
+     "peerStats": {
+      "": {
+       "sessType": "sessionTypeMultihop",
+       "localDisc": 4118592392,
+       "status": "up",
+       "remoteDisc": 717090371,
+       "lastUp": 1793178489.5648482,
+       "lastDown": 0.0,
+       "lastDiag": "diagNone",
+       "authType": "None",
+       "authProfileName": "",
+       "l3intf": "",
+       "proxy": null,
+       "kernelIfIndex": 0,
+       "tunnelId": 0
+      }
+     }
+    }
+   },
+   "ipv6Neighbors": {
+    "fe80::2c8c:23ff:feb4:7a2c": {
+     "peerStats": {
+      "Ethernet49/1": {
+       "sessType": "sessionTypeNormal",
+       "localDisc": 4249429918,
+       "status": "up",
+       "remoteDisc": 1064133390,
+       "lastUp": 1793178488.8585846,
+       "lastDown": 0.0,
+       "lastDiag": "diagNone",
+       "authType": "None",
+       "authProfileName": "",
+       "l3intf": "Ethernet49/1",
+       "proxy": null,
+       "kernelIfIndex": 3,
+       "tunnelId": 0
+      }
+     }
+    }
+   },
+   "ipv4InitiatorNeighbors": {},
+   "ipv6InitiatorNeighbors": {},
+   "ipv4ReflectorNeighbors": {},
+   "ipv6ReflectorNeighbors": {}
+  }
+ }
+}

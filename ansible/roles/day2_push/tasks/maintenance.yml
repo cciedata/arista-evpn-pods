@@ -1,0 +1,14 @@
+---
+# Read `show maintenance` and set day2_maint_blockers: the units not active, or why the state is unknown; [] = no units
+# or every unit active. Same parser as lab/day2/push.py maintenance_blockers.
+- name: Read the maintenance state
+  arista.eos.eos_command:
+    commands:
+      - command: show maintenance
+        output: json
+  register: day2_maint
+  ignore_errors: true
+
+- name: List the maintenance units that are not active
+  ansible.builtin.set_fact:
+    day2_maint_blockers: "{{ ['cannot read show maintenance'] if ((day2_maint.failed | default(false)) or (day2_maint.stdout | default([])) | length == 0) else (day2_maint.stdout[0] | day2_maintenance_blockers) }}"

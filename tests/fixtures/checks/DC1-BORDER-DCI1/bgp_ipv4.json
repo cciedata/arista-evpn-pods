@@ -1,0 +1,57 @@
+{
+ "vrfs": {
+  "default": {
+   "peers": {
+    "10.96.59.1": {
+     "asn": "4202000005",
+     "peerState": "Established"
+    },
+    "10.96.59.3": {
+     "asn": "4202000005",
+     "peerState": "Established"
+    },
+    "10.96.59.5": {
+     "asn": "4202000005",
+     "peerState": "Established"
+    },
+    "10.96.59.7": {
+     "asn": "4202000005",
+     "peerState": "Established"
+    },
+    "Ethernet25/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet26/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet27/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet28/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet29/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet30/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet31/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet32/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    }
+   },
+   "routerId": "10.64.62.13"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "vrfs": {
+  "default": {
+   "asn": "4202000007",
+   "peers": {},
+   "routerId": "10.96.62.15",
+   "vrf": "default"
+  }
+ }
+}

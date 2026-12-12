@@ -1,0 +1,8 @@
+---
+# EOS commands the drain role reads (not design values): the BGP summaries of a guard peer's health (same commands as
+# lab/checks/eos_checks.py CMDS bgp_ipv4 / bgp_ipv6 / bgp_evpn) and a neighbour's routes (as the lab FAIL-2 row).
+eos_drain_bgp_commands:
+  - {command: show ip bgp summary vrf all, output: json}
+  - {command: show ipv6 bgp summary vrf all, output: json}
+  - {command: show bgp evpn summary, output: json}
+eos_drain_route_command: {command: show ip route, output: json}

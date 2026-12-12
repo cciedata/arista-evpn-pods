@@ -1,0 +1,6 @@
+{
+ "asn": "4202000005",
+ "evpnRoutes": {},
+ "routerId": "10.96.62.13",
+ "vrf": "default"
+}

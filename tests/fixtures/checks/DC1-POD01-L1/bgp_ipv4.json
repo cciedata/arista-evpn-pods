@@ -1,0 +1,30 @@
+{
+ "vrfs": {
+  "default": {
+   "routerId": "10.64.126.5",
+   "asn": "4201001001",
+   "peers": {
+    "Ethernet49/1": {
+     "peerState": "Established",
+     "asn": "4201001000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet50/1": {
+     "peerState": "Established",
+     "asn": "4201001000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet51/1": {
+     "peerState": "Established",
+     "asn": "4201001000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet52/1": {
+     "peerState": "Established",
+     "asn": "4201001000",
+     "upDownTime": 1000.0
+    }
+   }
+  }
+ }
+}

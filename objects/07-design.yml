@@ -1,0 +1,237 @@
+---
+# The single FabricDesign object; each field's decision is in its schema description (schemas/design.yml).
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: FabricDesign
+  data:
+    - name: global
+      member_of_groups: ["config-sync-targets"]
+      dc_count: 2
+      halls_per_dc: 4
+      pods_per_hall_max: 4
+      server_pods_per_dc: 13
+      super_spine_planes: 4
+      super_spine_boxes_per_plane: 2
+      super_spine_rack_count: 2
+      leaf_uplinks_per_pod_spine: 1
+      leaf_pairs_per_rack: 1
+      servers_per_rack: 32
+      server_homing: "esi_all_active"
+      bum_replication: "ingress"
+      underlay_addressing: "ipv6_link_local"
+      dci_route_types: ["type5"]
+      dc_block_prefix_length: 11
+      pod_block_prefix_length: 18
+      segment_prefix_length: 24
+      oob_block_prefix_length: 16
+      oob_subnet_prefix_length: 24
+      oob_host_offset: 10
+      central_block_index: 0
+      stretch_block_index: 127
+      loopback0_subnet_index: 62
+      vtep_subnet_index: 63
+      asn_range_first: 4200000000
+      asn_range_last: 4294967294
+      asn_dc_stride: 1000000
+      asn_pod_stride: 1000
+      l2_vni_dc_stride: 1000000
+      l2_vni_pod_stride: 10000
+      l2_vni_pod_index_max: 89
+      stretch_vni_offset: 900000
+      stretch_vlan_first: 3000
+      stretch_vlan_last: 3199
+      leaf_server_ports: ["Ethernet1", "Ethernet2", "Ethernet3", "Ethernet4", "Ethernet5", "Ethernet6", "Ethernet7", "Ethernet8", "Ethernet9", "Ethernet10", "Ethernet11", "Ethernet12", "Ethernet13", "Ethernet14", "Ethernet15", "Ethernet16", "Ethernet17", "Ethernet18", "Ethernet19", "Ethernet20", "Ethernet21", "Ethernet22", "Ethernet23", "Ethernet24", "Ethernet25", "Ethernet26", "Ethernet27", "Ethernet28", "Ethernet29", "Ethernet30", "Ethernet31", "Ethernet32"]
+      leaf_uplink_ports: ["Ethernet49/1", "Ethernet50/1", "Ethernet51/1", "Ethernet52/1"]
+      pod_spine_downlink_ports: ["Ethernet1/1", "Ethernet2/1", "Ethernet3/1", "Ethernet4/1", "Ethernet5/1", "Ethernet6/1", "Ethernet7/1", "Ethernet8/1", "Ethernet9/1", "Ethernet10/1", "Ethernet11/1", "Ethernet12/1", "Ethernet13/1", "Ethernet14/1", "Ethernet15/1", "Ethernet16/1", "Ethernet17/1", "Ethernet18/1", "Ethernet19/1", "Ethernet20/1", "Ethernet21/1", "Ethernet22/1", "Ethernet23/1", "Ethernet24/1", "Ethernet25/1", "Ethernet26/1", "Ethernet27/1", "Ethernet28/1", "Ethernet29/1", "Ethernet30/1", "Ethernet31/1", "Ethernet32/1"]
+      pod_spine_uplink_ports: ["Ethernet49/1", "Ethernet50/1", "Ethernet51/1", "Ethernet52/1", "Ethernet53/1", "Ethernet54/1", "Ethernet55/1", "Ethernet56/1"]
+      super_spine_border_ports: ["Ethernet57/1", "Ethernet58/1", "Ethernet59/1", "Ethernet60/1", "Ethernet61/1", "Ethernet62/1"]
+      border_uplink_ports: ["Ethernet25/1", "Ethernet26/1", "Ethernet27/1", "Ethernet28/1", "Ethernet29/1", "Ethernet30/1", "Ethernet31/1", "Ethernet32/1"]
+      mgmt_vrf: "MGMT"
+      oob_gateway_host_offset: 1
+      underlay_peer_group: "IPv4-UNDERLAY-PEERS"
+      overlay_peer_group: "EVPN-OVERLAY-PEERS"
+      underlay_max_routes: 12000
+      overlay_max_routes: 0
+      bgp_convergence_time: 300
+      bgp_convergence_slow_peer_time: 90
+      evpn_ebgp_multihop: 3
+      bfd_multihop_interval: 300
+      bfd_multihop_min_rx: 300
+      bfd_multihop_multiplier: 3
+      day2_session_prefix: "day2"
+      day2_commit_timer: "00:05:00"
+      day2_waves: [["role__leaf"], ["role__service-leaf", "role__border-leaf"], ["role__pod-spine"], ["role__dci", "role__edge", "role__dmz"], ["role__super-spine"]]
+      day2_canary_count: 1
+      day2_max_workers: 8
+      day2_eapi_timeout_s: 300
+      failover_max_loss_ms: 1000
+      drain_max_loss_ms: 0
+      drain_profile_name: "FABRIC-DRAIN"
+      drain_as_path_prepend_count: 2
+      onboot_maintenance_profile_name: "FABRIC-BOOT"
+      onboot_maintenance_duration_s: 2400
+      upgrade_image_name: "EOS-4.36.2F.swi"
+      upgrade_drain_timeout_s: 180
+      upgrade_traffic_timeout_s: 180
+      upgrade_reload_timeout_s: 900
+      upgrade_verify_timeout_s: 600
+      upgrade_poll_s: 10
+      upgrade_max_drained_spines: 1
+      upgrade_role_order: ["leaf", "border_leaf", "service_leaf", "dci", "edge", "dmz", "pod_spine", "super_spine"]
+      fabric_link_mtu: 9214
+      storm_control_broadcast_pps: 5000
+      storm_control_multicast_pps: 5000
+      storm_control_unknown_unicast_pps: 5000
+      evpn_gateway_peer_group: "EVPN-OVERLAY-CORE"
+      external_link_mtu: 1500
+      dci_link_mtu: 9214
+      evpn_gateway_max_routes: 26000
+      evpn_gateway_max_routes_headroom_percent: 150
+      external_multipath_relax: true
+      dci_prefix_list_local: "PL-DCI-LOCAL-LOOPBACKS"
+      dci_prefix_list_remote: "PL-DCI-REMOTE-LOOPBACKS"
+      dci_route_map_in: "RM-DCI-IN"
+      dci_route_map_out: "RM-DCI-OUT"
+      dci_evpn_rcf: "DCI_EVPN_TYPE5_ONLY"
+      pod_boundary_evpn_rcf: "POD_BOUNDARY_EVPN"
+      pod_stretched_rt_list: "ECL-POD-STRETCHED-RT"
+      border_stretched_evpn_rcf: "BORDER_NO_STRETCHED_EVPN"
+      isp_max_routes: 1500000
+      isp_max_accepted_routes: 10
+      bogon_prefixes: ["0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.0.2.0/24", "192.168.0.0/16", "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24", "224.0.0.0/4", "240.0.0.0/4", "2001:db8::/32"]
+      isp_route_map_in: "RM-ISP-IN-V4"
+      isp_route_map_out: "RM-ISP-OUT-V4"
+      edge_to_border_route_map: "RM-EDGE-TO-BORDER-V4"
+      prefix_list_aggregates: "PL-DC-AGGREGATES"
+      prefix_list_default: "PL-DEFAULT-ONLY"
+      isp_max_routes_warning_percent: 80
+      isp_as_path_list: "AL-FROM-ISP"
+      # edge default-route preference: own ISP1, then own ISP2, then the other edge over the border leaves (local-preference 100)
+      isp_local_preference: [200, 150]
+      prefix_list_aggregates_v6: "PL-DC-AGGREGATES-V6"
+      isp_max_accepted_routes_v6: 10
+      isp_route_map_in_v6: "RM-ISP-IN-V6"
+      isp_route_map_out_v6: "RM-ISP-OUT-V6"
+      edge_to_border_route_map_v6: "RM-EDGE-TO-BORDER-V6"
+      svi_mtu: 9164
+      vxlan_encap_overhead: 50
+      vxlan_udp_port: 4789
+      anycast_gateway_mac: "0200.0000.00aa"
+      anycast_gateway_host_offset: 1
+      leaf_spanning_tree_mode: "mstp"
+      leaf_spanning_tree_priority: 8192
+      spine_spanning_tree_mode: "none"
+      server_port_stp_edge: true
+      server_port_bpduguard: true
+      server_lacp_mode: "active"
+      access_lacp_rate: "fast"
+      esi_short_prefix: 2
+      evpn_hostflap_window: 180
+      evpn_hostflap_threshold: 5
+      tacacs_server_group: "TACACS"
+      tacacs_servers: []
+      ntp_servers: []
+      name_servers: []
+      syslog_servers: []
+      eapi_protocol: "https"
+      eapi_ssl_profile: "EAPI-TLS"
+      eapi_certificate: "eapi.crt"
+      eapi_certificate_key: "eapi.key"
+      eapi_certificate_min_valid_days: 14
+      gnmi_transport_name: "default"
+      gnmi_port: 6030
+      monitoring_platform: "Arista EOS"
+      telemetry_user: "telemetry"
+      telemetry_secret: {"path": "telemetry", "field": "password"}
+      monitoring_subscriptions: [{"name": "if-counters", "paths": ["/interfaces/interface/state/counters"], "mode": "sample", "interval": "10s"}, {"name": "if-oper", "paths": ["/interfaces/interface/state/oper-status"], "mode": "on-change"}, {"name": "bgp-state", "paths": ["/network-instances/network-instance[name=*]/protocols/protocol[identifier=BGP][name=BGP]/bgp/neighbors/neighbor/state/session-state"], "mode": "on-change"}, {"name": "bgp-prefixes", "paths": ["/network-instances/network-instance[name=*]/protocols/protocol[identifier=BGP][name=BGP]/bgp/neighbors/neighbor/afi-safis/afi-safi/state/prefixes"], "mode": "sample", "interval": "30s"}, {"name": "system", "paths": ["/system/cpus/cpu/state", "/system/memory/state"], "mode": "sample", "interval": "30s"}]
+      monitoring_state_codes: [{"name": "bgp-state-codes", "value_name": "session-state$", "codes": {"IDLE": 1, "CONNECT": 2, "ACTIVE": 3, "OPENSENT": 4, "OPENCONFIRM": 5, "ESTABLISHED": 6}}, {"name": "oper-status-codes", "value_name": "oper-status$", "codes": {"UP": 1, "DOWN": 2, "TESTING": 3, "UNKNOWN": 4, "DORMANT": 5, "NOT_PRESENT": 6, "LOWER_LAYER_DOWN": 7}}]
+      monitoring_target_labels: {"dc": "site.name", "hall": "hall.name", "pod": "pod.name", "role": "role"}
+      monitoring_label_renames: [{"match": "^neighbor_neighbor[-_]address$", "name": "neighbor"}, {"match": "^afi[-_]safi_afi[-_]safi[-_]name$", "name": "afi_safi"}]
+      gnmic_encoding: "json"
+      gnmic_insecure: true
+      gnmic_targets_loader: {"path": "/app/targets.yaml", "interval": "30s"}
+      gnmic_prometheus_output: {"listen_port": 9804, "path": "/metrics", "metric_prefix": "fabric", "strings_as_labels": false, "expiration": "-1s"}
+      prometheus_scrape: {"interval": "10s", "job_name": "gnmic"}
+      prometheus_listen_port: 9090
+      prometheus_retention_days: 30
+      gnmic_image: "ghcr.io/openconfig/gnmic:0.49.0"
+      prometheus_image: "prom/prometheus:v3.5.0"
+      monitoring_oob_subnet_index: 255
+      monitoring_oob_slots: {"gnmic": 0, "prometheus": 1, "grafana": 2, "blackbox": 3, "evpn_exporter": 200, "pushgateway": 201, "alertmanager": 202}
+      grafana_datasource: {"name": "fabric-prometheus", "uid": "fabric-prometheus", "access": "proxy", "editable": false, "is_default": true}
+      grafana_image: "grafana/grafana:12.1.1"      # Grafana image, admin user and listen port
+      grafana_admin_user: "admin"
+      grafana_listen_port: 3000
+      grafana_dashboard_provider: {"folder": "Fabric", "path": "/var/lib/grafana/dashboards", "disable_deletion": true, "allow_ui_updates": false}
+      monitoring_metric_paths: {"bgp_session_state": {"path": "/network-instances/network-instance[name=*]/protocols/protocol[identifier=*][name=*]/bgp/neighbors/neighbor[neighbor-address=*]/state/session-state", "up_state": "ESTABLISHED"}, "if_oper_status": {"path": "/interfaces/interface[name=*]/state/oper-status", "up_state": "UP"}, "if_in_octets": {"path": "/interfaces/interface[name=*]/state/counters/in-octets"}, "if_out_octets": {"path": "/interfaces/interface[name=*]/state/counters/out-octets"}, "if_in_errors": {"path": "/interfaces/interface[name=*]/state/counters/in-errors"}, "if_out_errors": {"path": "/interfaces/interface[name=*]/state/counters/out-errors"}, "if_in_discards": {"path": "/interfaces/interface[name=*]/state/counters/in-discards"}, "if_out_discards": {"path": "/interfaces/interface[name=*]/state/counters/out-discards"}}
+      monitoring_alerts: {"group": "fabric", "bgp_session_down": {"for": "5m", "severity": "critical"}, "fabric_link_down": {"for": "2m", "severity": "critical"}, "interface_errors": {"for": "10m", "severity": "warning", "window": "5m", "per_second": 1}, "scrape_down": {"for": "2m", "severity": "critical"}, "telemetry_stale": {"for": "5m", "severity": "warning", "window": "5m"}, "probe_failed": {"for": "2m", "severity": "critical"}, "config_drift": {"for": "5m", "severity": "warning", "max_devices": 0}, "drift_report_stale": {"for": "1h", "severity": "warning", "max_age": "26h"}}
+      monitoring_port_groups: {"role_label": "role", "fabric": {"leaf": ["leaf_uplink_ports"], "pod_spine": ["pod_spine_downlink_ports", "pod_spine_uplink_ports"], "super_spine": ["super_spine_border_ports"], "border_leaf": ["border_uplink_ports"], "service_leaf": ["border_uplink_ports"], "dci": ["border_uplink_ports"]}, "uplink": {"leaf": ["leaf_uplink_ports"], "pod_spine": ["pod_spine_uplink_ports"], "border_leaf": ["border_uplink_ports"], "service_leaf": ["border_uplink_ports"], "dci": ["border_uplink_ports"]}}
+      monitoring_dashboards: {"uid_prefix": "fabric", "title_prefix": "Fabric", "tags": ["fabric"], "refresh": "30s", "time_from": "now-6h", "top_n": 10, "pod_label": "pod", "device_variable": "device"}
+      # monitoring M6: blackbox_exporter probes of every switch management (ICMP, eAPI TCP, gNMI TCP), the blackbox
+      # slot in monitoring_oob_slots and the probe_failed alert
+      monitoring_blackbox_image: "prom/blackbox-exporter:v0.25.0"
+      # MON-6: EVPN route counts per route type from an eAPI exporter in the stack (show bgp evpn route-type ... JSON,
+      # count = number of keys of evpnRoutes); targets = the eapi probe targets; exporter at its monitoring_oob_slots slot
+      monitoring_evpn_exporter_image: "python:3.12.7-alpine"
+      # Nightly drift report: systemd timer, read-only dry-run of every device (OPS-4 path), counts per
+      # status pushed to the Pushgateway at its monitoring_oob_slots slot; alerts config_drift / drift_report_stale
+      drift_report: {"schedule": "*-*-* 02:30:00", "randomized_delay": "15m", "run_timeout": "4h", "render_timeout": "120s", "max_workers": 16, "eapi_timeout": "60s", "verify_tls": false, "unit_name": "fabric-drift", "job_name": "drift", "metric": "drift_devices", "status_label": "drift_status", "listen_port": 9091, "push_timeout": "30s"}
+      monitoring_pushgateway_image: "prom/pushgateway:v1.11.1"
+      # Alert delivery: webhook / email targets stay empty here, so the lab keeps the Alertmanager
+      # UI-only route; production sets them in Infrahub
+      monitoring_alert_delivery: {"listen_port": 9093, "group_by": ["alertname", "dc"], "group_wait": "30s", "group_interval": "5m", "repeat_interval": "4h", "send_resolved": true, "notify_severities": ["critical"], "webhook_urls": [], "email": {"to": [], "from": "", "smarthost": "", "require_tls": true}}
+      monitoring_alertmanager_image: "prom/alertmanager:v0.28.1"
+      monitoring_evpn_counts: {"listen_port": 9806, "path": "/metrics", "job_name": "evpn", "interval": "60s", "scrape_timeout": "30s", "eapi_timeout": "25s", "verify_tls": false, "probe_module": "eapi", "metric": "evpn_routes", "type_label": "route_type", "count_key": "evpnRoutes", "route_types": {"auto_discovery": "show bgp evpn route-type auto-discovery", "mac_ip": "show bgp evpn route-type mac-ip", "imet": "show bgp evpn route-type imet", "ethernet_segment": "show bgp evpn route-type ethernet-segment", "ip_prefix_ipv4": "show bgp evpn route-type ip-prefix ipv4", "ip_prefix_ipv6": "show bgp evpn route-type ip-prefix ipv6"}, "panel_title": "EVPN routes by route type"}
+      monitoring_probes: {"listen_port": 9115, "interval": "30s", "scrape_timeout": "10s", "probe_timeout": "5s", "job_prefix": "probe", "modules": {"icmp": {"prober": "icmp"}, "eapi": {"prober": "tcp", "port": 443}, "gnmi": {"prober": "tcp", "port_from": "gnmi_port"}}}
+      firewall_clusters: [{"name": "FW1", "index": 0, "units": 2, "vrfs": ["PROD"]}, {"name": "FW2", "index": 1, "units": 2, "vrfs": ["DEV"]}, {"name": "FW3", "index": 2, "units": 2, "vrfs": ["CITRIX"]}, {"name": "FW4", "index": 3, "units": 2, "vrfs": ["REPLICATION"]}, {"name": "FW5", "index": 4, "units": 2, "vrfs": ["TRANSIT"]}]
+      firewall_attach_role: "service_leaf"
+      firewall_switch_ports: ["Ethernet1/1", "Ethernet2/1", "Ethernet3/1", "Ethernet4/1", "Ethernet5/1", "Ethernet6/1", "Ethernet7/1", "Ethernet8/1", "Ethernet9/1", "Ethernet10/1"]
+      firewall_unit_ports: ["eth1", "eth2"]
+      firewall_attachment_vlan_base: 3800
+      firewall_attachment_prefix_length: 29
+      firewall_attachment_switch_hosts: [1, 2]
+      firewall_attachment_peer_host: 3
+      firewall_attachment_subnet_index: 61
+      external_link_subnet_index: 60
+      p2p_link_prefix_length: 31
+      firewall_asn_offset: 500
+      isp_asn_offset: 600
+      firewall_cluster_ports: 2
+      firewall_oob_slot_first: 100
+      isp_oob_slot_first: 140
+      vlan_id_max: 4094
+      generator_max_removed_devices: 0
+      generator_removal_allowed_pods: []
+      generator_max_concurrent_saves: 10
+      generator_read_page_size: 250
+      generator_save_errors_listed: 20
+      ipv6_vrfs: ["TRANSIT"]
+      prefix_list_default_v6: "PL-DEFAULT-ONLY-V6"
+      isp_max_routes_v6: 400000
+      p2p_link_v6_prefix_length: 127
+      v6_subnet_prefix_length: 64
+      v6_link_subnet_index: 0
+      v6_isp_link_subnet_index: 1
+      v6_attachment_subnet_index_first: 256
+      v6_dmz_subnet_index_first: 512
+      dmz_firewall_vrf: "TRANSIT"
+      dmz_switch_ports: ["Ethernet1/1", "Ethernet2/1"]
+      dmz_unit_ports: ["eth3", "eth4"]
+      dmz_vlan_base: 3900
+      dmz_vlan_count: 8
+      dmz_subnet_index_first: 48
+      dmz_gateway_host: 1
+      standin_mgmt_interface: "eth0"
+      edge_link_vrf: "TRANSIT"
+      border_edge_links: 2
+      border_edge_ports: ["Ethernet33/1", "Ethernet34/1", "Ethernet35/1", "Ethernet36/1"]
+      edge_border_ports: ["Ethernet25/1", "Ethernet26/1", "Ethernet27/1", "Ethernet28/1"]
+      isp_routers_per_edge: 2
+      isp_links_per_edge_switch: 2
+      edge_isp_ports: ["Ethernet29/1", "Ethernet30/1", "Ethernet31/1", "Ethernet32/1"]
+      isp_router_ports: ["eth1", "eth2", "eth3", "eth4"]
+      dci_circuit_ports: ["Ethernet33/1", "Ethernet34/1", "Ethernet35/1", "Ethernet36/1"]
+      dci_link_subnet_index: 59
+      super_spine_model: "DCS-7060DX5-64S"
+      platform: "Arista EOS"

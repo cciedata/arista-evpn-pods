@@ -1,0 +1,59 @@
+digraph "DC1-H1" {
+  label="DC1-H1  (DC1)\n4 pods, 8 super-spines"; labelloc=t; fontname=Helvetica; fontsize=14;
+  rankdir=BT; newrank=true; nodesep=0.25; ranksep=1.2; splines=true;
+  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=9];
+  edge [fontname=Helvetica, fontsize=7, labelfontsize=7, arrowhead=none, color="#666666"];
+  subgraph cluster_pods {
+    label="pods in DC1-H1"; fontsize=10; color="#999999";
+    "DC1-POD01" [label="DC1-POD01\nlab (lab)\n5 racks, 12 devices\nleaf: 8\npod_spine: 4", fillcolor="#eeeeee"];
+    "DC1-POD05" [label="DC1-POD05\nserver (server)\n17 racks, 36 devices\nleaf: 32\npod_spine: 4", fillcolor="#eeeeee"];
+    "DC1-POD09" [label="DC1-POD09\nserver (server)\n17 racks, 36 devices\nleaf: 32\npod_spine: 4", fillcolor="#eeeeee"];
+    "DC1-POD13" [label="DC1-POD13\nserver (server)\n17 racks, 36 devices\nleaf: 32\npod_spine: 4", fillcolor="#eeeeee"];
+  }
+  subgraph cluster_ss0 {
+    label="DC1-SS-R1 (DC1-CENTRAL)"; fontsize=9; color="#999999";
+    "DC1-SS1A" [label="DC1-SS1A\nsuper_spine\nDC1-SS-R1", fillcolor="#cfe2f3"];
+    "DC1-SS2A" [label="DC1-SS2A\nsuper_spine\nDC1-SS-R1", fillcolor="#cfe2f3"];
+    "DC1-SS3A" [label="DC1-SS3A\nsuper_spine\nDC1-SS-R1", fillcolor="#cfe2f3"];
+    "DC1-SS4A" [label="DC1-SS4A\nsuper_spine\nDC1-SS-R1", fillcolor="#cfe2f3"];
+  }
+  subgraph cluster_ss1 {
+    label="DC1-SS-R2 (DC1-CENTRAL)"; fontsize=9; color="#999999";
+    "DC1-SS1B" [label="DC1-SS1B\nsuper_spine\nDC1-SS-R2", fillcolor="#cfe2f3"];
+    "DC1-SS2B" [label="DC1-SS2B\nsuper_spine\nDC1-SS-R2", fillcolor="#cfe2f3"];
+    "DC1-SS3B" [label="DC1-SS3B\nsuper_spine\nDC1-SS-R2", fillcolor="#cfe2f3"];
+    "DC1-SS4B" [label="DC1-SS4B\nsuper_spine\nDC1-SS-R2", fillcolor="#cfe2f3"];
+  }
+  "DC1-POD01" -> "DC1-SS1A" [label="4 cables"];
+  "DC1-POD01" -> "DC1-SS1B" [label="4 cables"];
+  "DC1-POD01" -> "DC1-SS2A" [label="4 cables"];
+  "DC1-POD01" -> "DC1-SS2B" [label="4 cables"];
+  "DC1-POD01" -> "DC1-SS3A" [label="4 cables"];
+  "DC1-POD01" -> "DC1-SS3B" [label="4 cables"];
+  "DC1-POD01" -> "DC1-SS4A" [label="4 cables"];
+  "DC1-POD01" -> "DC1-SS4B" [label="4 cables"];
+  "DC1-POD05" -> "DC1-SS1A" [label="4 cables"];
+  "DC1-POD05" -> "DC1-SS1B" [label="4 cables"];
+  "DC1-POD05" -> "DC1-SS2A" [label="4 cables"];
+  "DC1-POD05" -> "DC1-SS2B" [label="4 cables"];
+  "DC1-POD05" -> "DC1-SS3A" [label="4 cables"];
+  "DC1-POD05" -> "DC1-SS3B" [label="4 cables"];
+  "DC1-POD05" -> "DC1-SS4A" [label="4 cables"];
+  "DC1-POD05" -> "DC1-SS4B" [label="4 cables"];
+  "DC1-POD09" -> "DC1-SS1A" [label="4 cables"];
+  "DC1-POD09" -> "DC1-SS1B" [label="4 cables"];
+  "DC1-POD09" -> "DC1-SS2A" [label="4 cables"];
+  "DC1-POD09" -> "DC1-SS2B" [label="4 cables"];
+  "DC1-POD09" -> "DC1-SS3A" [label="4 cables"];
+  "DC1-POD09" -> "DC1-SS3B" [label="4 cables"];
+  "DC1-POD09" -> "DC1-SS4A" [label="4 cables"];
+  "DC1-POD09" -> "DC1-SS4B" [label="4 cables"];
+  "DC1-POD13" -> "DC1-SS1A" [label="4 cables"];
+  "DC1-POD13" -> "DC1-SS1B" [label="4 cables"];
+  "DC1-POD13" -> "DC1-SS2A" [label="4 cables"];
+  "DC1-POD13" -> "DC1-SS2B" [label="4 cables"];
+  "DC1-POD13" -> "DC1-SS3A" [label="4 cables"];
+  "DC1-POD13" -> "DC1-SS3B" [label="4 cables"];
+  "DC1-POD13" -> "DC1-SS4A" [label="4 cables"];
+  "DC1-POD13" -> "DC1-SS4B" [label="4 cables"];
+}

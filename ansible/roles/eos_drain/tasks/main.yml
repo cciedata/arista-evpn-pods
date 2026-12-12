@@ -1,0 +1,8 @@
+---
+- name: Refuse an unknown action
+  ansible.builtin.assert:
+    that: eos_drain_action in ['drain', 'undrain']
+    fail_msg: "refused: eos_drain_action must be drain or undrain"
+
+- name: Drain or undrain
+  ansible.builtin.include_tasks: "{{ eos_drain_action }}.yml"

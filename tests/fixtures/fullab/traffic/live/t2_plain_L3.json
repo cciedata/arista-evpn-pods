@@ -1,0 +1,238 @@
+{
+    "vrf": "default",
+    "routerId": "10.64.126.7",
+    "asn": 4201001003,
+    "evpnRoutes": {
+        "RD: 10.64.126.5:1500 mac-ip aac1.ab86.fdb2": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "mac": "aac1.ab86.fdb2",
+                "domain": "local",
+                "rd": "10.64.126.5:1500",
+                "nlriType": "mac-ip"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.127.5",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "localPreference": 100,
+                    "weight": 0
+                },
+                {
+                    "nextHop": "10.64.127.5",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "localPreference": 100,
+                    "weight": 0
+                },
+                {
+                    "nextHop": "10.64.127.5",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "localPreference": 100,
+                    "weight": 0
+                },
+                {
+                    "nextHop": "10.64.127.5",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "localPreference": 100,
+                    "weight": 0
+                }
+            ]
+        },
+        "RD: 10.64.126.5:1500 mac-ip aac1.ab86.fdb2 10.64.104.10": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "mac": "aac1.ab86.fdb2",
+                "ipGenAddr": "10.64.104.10",
+                "domain": "local",
+                "rd": "10.64.126.5:1500",
+                "nlriType": "mac-ip"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.127.5",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "localPreference": 100,
+                    "weight": 0
+                },
+                {
+                    "nextHop": "10.64.127.5",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "localPreference": 100,
+                    "weight": 0
+                },
+                {
+                    "nextHop": "10.64.127.5",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "localPreference": 100,
+                    "weight": 0
+                },
+                {
+                    "nextHop": "10.64.127.5",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "localPreference": 100,
+                    "weight": 0
+                }
+            ]
+        }
+    }
+}

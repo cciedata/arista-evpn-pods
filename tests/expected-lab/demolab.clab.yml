@@ -1,0 +1,51 @@
+# demolab cEOS lab (containerlab). Written by lab/clab_topology.py from the lab topology input; do not edit.
+# Mapping files: intf-mapping/<model>.json.
+name: demolab
+mgmt:
+  network: demolab-mgmt
+  ipv4-subnet: 192.0.2.0/24
+  ipv4-gw: 192.0.2.1
+topology:
+  kinds:
+    arista_ceos:
+      image: ceos:9.9.9F
+      env:
+        CLAB_MGMT_VRF: MGMT
+    linux:
+      image: registry.example.test/frr:1.0.0
+  nodes:
+    N-LEAF1:
+      kind: arista_ceos
+      mgmt-ipv4: 192.0.2.10
+      startup-config: configs/N-LEAF1.cfg
+      binds:
+      - intf-mapping/MODEL-A.json:/mnt/flash/EosIntfMapping.json:ro
+      labels:
+        site: S1
+        role: leaf
+    N-SPINE1:
+      kind: arista_ceos
+      mgmt-ipv4: 192.0.2.11
+      startup-config: configs/N-SPINE1.cfg
+      binds:
+      - intf-mapping/MODEL-B.json:/mnt/flash/EosIntfMapping.json:ro
+      labels:
+        site: S1
+        role: spine
+    N-HOST1:
+      kind: linux
+      mgmt-ipv4: 192.0.2.200
+      binds:
+      - configs/N-HOST1.sh:/init.sh:ro
+      exec:
+      - sh /init.sh
+      labels:
+        site: S1
+        role: host
+  links:
+  - endpoints:
+    - N-LEAF1:eth3
+    - N-SPINE1:eth1
+  - endpoints:
+    - N-LEAF1:eth1
+    - N-HOST1:eth1

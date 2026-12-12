@@ -1,0 +1,40 @@
+{
+ "vrfs": {
+  "CITRIX": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "CITRIX"
+  },
+  "DEV": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "DEV"
+  },
+  "PROD": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "PROD"
+  },
+  "REPLICATION": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "REPLICATION"
+  },
+  "TRANSIT": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "TRANSIT"
+  },
+  "default": {
+   "asn": "4201000005",
+   "peers": {},
+   "routerId": "10.64.62.13",
+   "vrf": "default"
+  }
+ }
+}

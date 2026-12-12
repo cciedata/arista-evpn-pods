@@ -1,0 +1,34 @@
+# Lab input for the lab Day-2 operations rows OPS-1..OPS-4 (lab/fullab/ops.py, lab/fullab/ops_infrahub.py)
+# Lab knobs only. Devices, roles, configs, VLANs, subnets and VRFs come from Infrahub (renders, topology input, pools).
+# NOT here: the Day-2 session prefix and commit timer = FabricDesign day2_session_prefix / day2_commit_timer,
+# read from the design JSON (--design); a missing key fails the row.
+container_prefix: "clab-{lab_name}-"   # containerlab container name = prefix + node name
+waves:                               # OPS-1/OPS-3 push order by Infrahub device role; a node already in an earlier wave is skipped
+  canary: true                       # wave 0 = the first node (name order) of the first wave, alone
+  roles:
+    - [leaf]
+    - [service_leaf, border_leaf]
+    - [pod_spine]
+    - [dci, edge, dmz]
+    - [super_spine]
+max_workers: 8                       # parallel pushes inside a wave
+push_cli_timeout_s: 300              # one docker exec Cli call (a full-config session load is ~1500 lines)
+verify_settle_s: 20                  # verify: wait after the commit timer starts before the first read
+verify_timeout_s: 90                 # verify after the commit timer starts: the node's fabric sessions with a lab peer Established
+verify_poll_s: 10
+timer_margin_s: 30                   # verify_timeout_s + this must stay below the commit timer (else the push is refused)
+rollback_wait_s: 60                  # OPS-2: beyond the commit timer, until no session holds a timer and running = before
+fabric_timeout_s: 600                # after a row: every fabric session with a lab peer Established again
+fabric_poll_s: 20
+rollback_role: leaf                  # OPS-2: the last node (name order) of this role gets the failing change (its fabric uplinks shut)
+drift_role: leaf                     # OPS-4: the first node (name order) of this role gets the manual change
+preproof:                            # single-container check on one cEOS (ops.py preproof)
+  uplink: Ethernet1                  # the probe's data port (a docker network attached before boot): verify = line protocol up
+seed_description: "ops-1 seed change"     # OPS-1: same kind of line on the first node of every wave
+drift_description: "ops-4 manual change"   # OPS-4: the manual line = this description on the first Loopback interface of the drift node
+ops3:
+  branch_prefix: ops3                # Infrahub branch ops3-<run id>, deleted at the end
+  pool_prefix: ops3                  # CoreNumberPool names <prefix>-<run id>-vlan / -subnet-index, deleted with the branch
+  template_description: "lab OPS-3 test segment"
+  ping_count: 5
+  ping_timeout_s: 180                # until the two hosts ping with no loss (EVPN convergence after the push)

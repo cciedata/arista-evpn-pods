@@ -1,0 +1,71 @@
+{
+ "vrf": "default",
+ "routerId": "10.64.126.5",
+ "asn": 4201001001,
+ "evpnRoutes": {
+  "RD: 10.64.190.5:50022 ip-prefix 10.64.168.0/24": {
+   "routeKeyDetail": {
+    "rd": "10.64.190.5:50022",
+    "nlriType": "ip-prefix"
+   },
+   "totalPaths": 1,
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.191.5",
+     "asPathEntry": {
+      "asPathType": null,
+      "asPath": "4201001000 4200000001 4201002000 4201002001 i"
+     },
+     "routeType": {
+      "active": true,
+      "valid": true,
+      "ecmp": true,
+      "ecmpContributor": true
+     },
+     "weight": 0,
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan",
+       "EvpnRouterMac:00:1c:73:b1:00:05"
+      ],
+      "tunnelEncapType": "vxlan",
+      "label": 50022
+     }
+    }
+   ]
+  },
+  "RD: 10.64.190.7:50022 ip-prefix 10.64.168.0/24": {
+   "routeKeyDetail": {
+    "rd": "10.64.190.7:50022",
+    "nlriType": "ip-prefix"
+   },
+   "totalPaths": 1,
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.191.7",
+     "asPathEntry": {
+      "asPathType": null,
+      "asPath": "4201001000 4200000001 4201002000 4201002001 i"
+     },
+     "routeType": {
+      "active": true,
+      "valid": true,
+      "ecmp": true,
+      "ecmpContributor": true
+     },
+     "weight": 0,
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan",
+       "EvpnRouterMac:00:1c:73:b1:00:07"
+      ],
+      "tunnelEncapType": "vxlan",
+      "label": 50022
+     }
+    }
+   ]
+  }
+ }
+}

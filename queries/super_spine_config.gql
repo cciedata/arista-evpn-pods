@@ -1,0 +1,109 @@
+# super_spine_config: every value templates/super_spine_config.j2 prints for one device.
+# Loopback0 / Loopback1 are selected by the interface names of the naming scheme.
+# Cable peer role and the DC's stretched segments give the border-pod boundary.
+query super_spine_config($device: String!) {
+  DcimDevice(name__value: $device) {
+    edges {
+      node {
+        name { value }
+        role { value }
+        asn { node { asn { value } } }
+        site { node { dc_index { value } } }
+        loopback0: interfaces(name__value: "Loopback0") { edges { node { name { value } ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } } }
+        interfaces {
+          edges {
+            node {
+              __typename
+              name { value }
+              description { value }
+              status { value }
+              role { value }
+              ... on InterfacePhysical {
+                ip_addresses { edges { node { address { value } } } }
+                connector {
+                  node {
+                    ... on DcimCable {
+                      connected_endpoints {
+                        edges {
+                          node {
+                            ... on InterfacePhysical {
+                              name { value }
+                              device {
+                                node {
+                                  name { value }
+                                  ... on DcimDevice { role { value } asn { node { asn { value } } } }
+                                  loopback0: interfaces(name__value: "Loopback0") {
+                                    edges { node { ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+              ... on InterfaceVirtual {
+                ip_addresses { edges { node { address { value } } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  FabricDesign {
+    edges {
+      node {
+        mgmt_vrf { value }
+        oob_gateway_host_offset { value }
+        underlay_peer_group { value }
+        overlay_peer_group { value }
+        underlay_max_routes { value }
+        overlay_max_routes { value }
+        bgp_convergence_time { value }
+        bgp_convergence_slow_peer_time { value }
+        drain_profile_name { value }
+        drain_as_path_prepend_count { value }
+        onboot_maintenance_profile_name { value }
+        onboot_maintenance_duration_s { value }
+        evpn_ebgp_multihop { value }
+        bfd_multihop_interval { value }
+        bfd_multihop_min_rx { value }
+        bfd_multihop_multiplier { value }
+        fabric_link_mtu { value }
+        tacacs_server_group { value }
+        tacacs_servers { value }
+        ntp_servers { value }
+        name_servers { value }
+        syslog_servers { value }
+        eapi_protocol { value }
+        eapi_ssl_profile { value }
+        eapi_certificate { value }
+        eapi_certificate_key { value }
+        gnmi_transport_name { value }
+        underlay_addressing { value }
+        spine_spanning_tree_mode { value }
+        border_stretched_evpn_rcf { value }
+        pod_stretched_rt_list { value }
+        stretch_vlan_first { value }
+        stretch_vlan_last { value }
+        stretch_vni_offset { value }
+        l2_vni_dc_stride { value }
+      }
+    }
+  }
+  FabricSegment(stretched__value: true) {
+    edges {
+      node {
+        name { value }
+        vlan_id { value }
+        l2_vni { value }
+        stretched { value }
+        site { node { dc_index { value } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+digraph "DC1-CENTRAL" {
+  label="DC1-CENTRAL  (DC1)\n1 pods, 8 super-spines"; labelloc=t; fontname=Helvetica; fontsize=14;
+  rankdir=BT; newrank=true; nodesep=0.25; ranksep=1.2; splines=true;
+  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=9];
+  edge [fontname=Helvetica, fontsize=7, labelfontsize=7, arrowhead=none, color="#666666"];
+  subgraph cluster_pods {
+    label="pods in DC1-CENTRAL"; fontsize=10; color="#999999";
+    "DC1-BORDER" [label="DC1-BORDER\nborder (border)\n7 racks, 30 devices\nborder_leaf: 2\ndci: 2\ndmz: 2\nedge: 2\nfirewall: 10\nisp_router: 2\nservice_leaf: 2\nsuper_spine: 8", fillcolor="#eeeeee"];
+  }
+  subgraph cluster_ss0 {
+    label="DC1-SS-R1 (DC1-CENTRAL)"; fontsize=9; color="#999999";
+    "DC1-SS1A" [label="DC1-SS1A\nsuper_spine\nDC1-SS-R1", fillcolor="#cfe2f3"];
+    "DC1-SS2A" [label="DC1-SS2A\nsuper_spine\nDC1-SS-R1", fillcolor="#cfe2f3"];
+    "DC1-SS3A" [label="DC1-SS3A\nsuper_spine\nDC1-SS-R1", fillcolor="#cfe2f3"];
+    "DC1-SS4A" [label="DC1-SS4A\nsuper_spine\nDC1-SS-R1", fillcolor="#cfe2f3"];
+  }
+  subgraph cluster_ss1 {
+    label="DC1-SS-R2 (DC1-CENTRAL)"; fontsize=9; color="#999999";
+    "DC1-SS1B" [label="DC1-SS1B\nsuper_spine\nDC1-SS-R2", fillcolor="#cfe2f3"];
+    "DC1-SS2B" [label="DC1-SS2B\nsuper_spine\nDC1-SS-R2", fillcolor="#cfe2f3"];
+    "DC1-SS3B" [label="DC1-SS3B\nsuper_spine\nDC1-SS-R2", fillcolor="#cfe2f3"];
+    "DC1-SS4B" [label="DC1-SS4B\nsuper_spine\nDC1-SS-R2", fillcolor="#cfe2f3"];
+  }
+  "DC1-BORDER" -> "DC1-SS1A" [label="6 cables"];
+  "DC1-BORDER" -> "DC1-SS1B" [label="6 cables"];
+  "DC1-BORDER" -> "DC1-SS2A" [label="6 cables"];
+  "DC1-BORDER" -> "DC1-SS2B" [label="6 cables"];
+  "DC1-BORDER" -> "DC1-SS3A" [label="6 cables"];
+  "DC1-BORDER" -> "DC1-SS3B" [label="6 cables"];
+  "DC1-BORDER" -> "DC1-SS4A" [label="6 cables"];
+  "DC1-BORDER" -> "DC1-SS4B" [label="6 cables"];
+}

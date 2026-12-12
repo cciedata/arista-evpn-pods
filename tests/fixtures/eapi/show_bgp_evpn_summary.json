@@ -1,0 +1,10 @@
+{
+ "vrfs": {
+  "default": {
+   "peers": {
+    "10.27.0.1": {"peerState": "Established", "upDownTime": 1760000000.0},
+    "10.27.0.2": {"peerState": "Established", "upDownTime": 1760000001.0}
+   }
+  }
+ }
+}

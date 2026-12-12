@@ -1,0 +1,46 @@
+{
+ "vrfs": {
+  "MGMT": {
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notReachable",
+   "routes": {
+    "172.29.251.0/24": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Management1"
+      }
+     ]
+    }
+   },
+   "routingDisabled": true
+  },
+  "default": {
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notSet",
+   "routes": {
+    "10.64.62.17/32": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Loopback0"
+      }
+     ]
+    }
+   },
+   "routingDisabled": false
+  }
+ }
+}

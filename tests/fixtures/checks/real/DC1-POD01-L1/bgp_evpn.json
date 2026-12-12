@@ -1,0 +1,67 @@
+{
+ "vrfs": {
+  "default": {
+   "vrf": "default",
+   "routerId": "10.64.126.5",
+   "asn": "4201001001",
+   "peers": {
+    "10.64.126.1": {
+     "version": 4,
+     "msgReceived": 6,
+     "msgSent": 54,
+     "inMsgQueue": 0,
+     "outMsgQueue": 0,
+     "asn": "4201001000",
+     "prefixAccepted": 0,
+     "prefixReceived": 0,
+     "upDownTime": 1793178488.620197,
+     "underMaintenance": false,
+     "peerState": "Established",
+     "prefixAdvertised": 86
+    },
+    "10.64.126.2": {
+     "version": 4,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "inMsgQueue": 0,
+     "outMsgQueue": 0,
+     "asn": "4201001000",
+     "prefixAccepted": 0,
+     "prefixReceived": 0,
+     "upDownTime": 1793178472.726642,
+     "underMaintenance": false,
+     "peerState": "Active",
+     "prefixAdvertised": 0
+    },
+    "10.64.126.3": {
+     "version": 4,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "inMsgQueue": 0,
+     "outMsgQueue": 0,
+     "asn": "4201001000",
+     "prefixAccepted": 0,
+     "prefixReceived": 0,
+     "upDownTime": 1793178472.735659,
+     "underMaintenance": false,
+     "peerState": "Active",
+     "prefixAdvertised": 0
+    },
+    "10.64.126.4": {
+     "version": 4,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "inMsgQueue": 0,
+     "outMsgQueue": 0,
+     "asn": "4201001000",
+     "prefixAccepted": 0,
+     "prefixReceived": 0,
+     "upDownTime": 1793178472.733196,
+     "underMaintenance": false,
+     "peerState": "Active",
+     "prefixAdvertised": 0
+    }
+   }
+  }
+ }
+}

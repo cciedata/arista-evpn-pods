@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab · one switch</title><style>
+:root{--bg:#fff;--ink:#1f2933;--muted:#5f6b7a;--rule:#c9ced6;--panel:#f7f8fa;--hi:#d6006e;--btn:#315796}
+@media (prefers-color-scheme:dark){:root{--bg:#161a20;--ink:#e6e9ee;--muted:#9aa5b4;--rule:#323a46;--panel:#1d232b;--hi:#e6007e;--btn:#7d9bd6}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Lato,'Liberation Sans',Arial,sans-serif;display:flex;flex-direction:column}
+header{padding:10px 16px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header h1{font-size:17px;margin:0}header .sub{color:var(--muted);font-size:12px;flex:1 1 220px}
+.tools button,.cmd button,.close,.rowbtn{font:inherit;cursor:pointer}
+.tools button{min-width:36px;height:34px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:6px}
+main{flex:1;display:flex;min-height:0}
+#view{flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom;background:#fff}
+#view svg{display:block}
+#view svg .device,#view svg .cable{cursor:pointer}
+#view svg .device.sel rect:first-of-type{stroke:var(--hi);stroke-width:4;stroke-opacity:1}
+#view svg .cable.sel .vis{stroke:var(--hi);stroke-width:5;filter:drop-shadow(0 0 3px #fff)}
+#view svg .cable.rel .vis{stroke:var(--hi);stroke-opacity:.55}
+aside{width:380px;border-left:1px solid var(--rule);background:var(--panel);overflow:auto;padding:14px 16px}
+aside h2{font-size:16px;margin:0 0 2px;word-break:break-all}
+.k{color:var(--muted)}.hint{color:var(--muted)}
+.fact{display:flex;gap:8px;padding:2px 0}.fact b{min-width:84px;font-weight:600;color:var(--muted)}.fact span{word-break:break-all}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:14px 0 4px}
+.rowbtn{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 8px;margin:4px 0;font-size:13px;word-break:break-all}
+.cmd{margin:6px 0}.cmd .lbl{font-size:12px;color:var(--muted)}
+.cmd code{display:block;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;margin:2px 0}
+.cmd button{border:1px solid var(--rule);background:var(--bg);color:var(--btn);border-radius:6px;padding:3px 10px}
+.close{display:none;position:absolute;right:10px;top:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;height:32px;min-width:32px}
+label.dir{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+label.dir input{width:100%;font:13px ui-monospace,Menlo,Consolas,monospace;padding:5px 7px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+@media (max-width:699px){
+ aside{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:55vh;border-left:0;border-top:2px solid var(--rule);border-radius:12px 12px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.2);transform:translateY(100%);transition:transform .18s;z-index:5}
+ aside.open{transform:none}
+ .close{display:block}
+ header h1{font-size:15px}
+}
+</style></head><body>
+<header><h1>Lab · one switch</h1><div class="sub">1 switch, 1 test host, 1 cable. Tap a device or a cable.</div><div class="tools"><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="zin" aria-label="Zoom in">+</button></div></header>
+<main><div id="view">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="770" viewBox="0 0 1000 770" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Lab · one switch</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">1 switch, 1 test host, 1 cable; line weight shows the port speed</text>
+<line x1="32" y1="80" x2="968" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<text x="396.0" y="106" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">DC1</text>
+<rect x="32.0" y="134.0" width="936.0" height="188.0" rx="8" fill="#e7f2f4"/>
+<text x="48.0" y="224.5" font-size="11.5" font-weight="700" fill="#1f2933">Leaves</text>
+<text x="48.0" y="239.5" font-size="10" font-weight="400" fill="#5f6b7a">DC1: 1</text>
+<rect x="32.0" y="432.0" width="936.0" height="174.0" rx="8" fill="#eaf2ea"/>
+<text x="48.0" y="515.5" font-size="11.5" font-weight="700" fill="#1f2933">Test hosts</text>
+<text x="48.0" y="530.5" font-size="10" font-weight="400" fill="#5f6b7a">green: not in Infrahub</text>
+<rect x="277.4" y="148.0" width="237.3" height="470.0" rx="8" fill="#dfe3e8"/>
+<text x="289.4" y="596.0" font-size="11" font-weight="700" fill="#5f6b7a" text-anchor="start">DC1-POD01</text>
+<text x="289.4" y="609.0" font-size="9.5" fill="#5f6b7a" text-anchor="start">1 leaf</text>
+<g class="cable" data-cable="DC1-POD01-H1|eth1|DC1-POD01-L1|Ethernet1"><line class="vis" x1="396.0" y1="474.0" x2="396.0" y2="296.0" stroke="#2e7d32" stroke-width="1.0" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="396.0" y1="474.0" x2="396.0" y2="296.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="device" data-name="DC1-POD01-H1">
+<rect x="299.4" y="482.0" width="193.3" height="90.0" rx="3" fill="#2e7d32" filter="url(#lift)"/>
+<text x="396.0" y="510.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-H1</text>
+<text x="396.0" y="524.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">lab test host</text>
+<text x="396.0" y="538.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">eth1 to DC1-POD01-L1 Ethernet1</text>
+<text x="396.0" y="552.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt not in Infrahub</text>
+<rect x="376.0" y="474.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="396.0" y="485.5" font-size="8.5" fill="#1f2933" text-anchor="middle">eth1</text>
+</g>
+<g class="device" data-name="DC1-POD01-L1">
+<rect x="326.9" y="184.0" width="138.2" height="104.0" rx="3" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="396.0" y="212.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-L1</text>
+<text x="396.0" y="226.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaf · AS 4201001001</text>
+<text x="396.0" y="240.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.5</text>
+<text x="396.0" y="254.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VTEP 10.64.127.5</text>
+<text x="396.0" y="268.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt 10.200.1.15/24</text>
+<rect x="376.0" y="280.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="396.0" y="291.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1</text>
+</g>
+<line x1="32.0" y1="646.0" x2="968.0" y2="646.0" stroke="#c9ced6"/>
+<rect x="32.0" y="662.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="72.0" y="673.0" font-size="9.5" fill="#1f2933">leaf</text>
+<rect x="128.0" y="662.0" width="26" height="14" rx="2" fill="#2e7d32"/>
+<text x="168.0" y="673.0" font-size="9.5" fill="#1f2933">lab test host (not in Infrahub)</text>
+<rect x="365.9" y="661.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="385.9" y="672.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<text x="412.9" y="673.0" font-size="9.5" fill="#1f2933">port (Ethernet prefix dropped)</text>
+<line x1="612.1" y1="669.0" x2="638.1" y2="669.0" stroke="#5e5e5e" stroke-width="1.0" stroke-linecap="round"/>
+<text x="652.1" y="673.0" font-size="9.5" fill="#1f2933">25G cable</text>
+<line x1="735.7" y1="669.0" x2="761.7" y2="669.0" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round"/>
+<text x="775.7" y="673.0" font-size="9.5" fill="#1f2933">server / host link</text>
+<rect x="32.0" y="686.0" width="26" height="14" rx="3" fill="#dfe3e8"/>
+<text x="72.0" y="697.0" font-size="9.5" fill="#1f2933">pod</text>
+<line x1="32" y1="734" x2="968" y2="734" stroke="#c9ced6"/>
+<text x="32" y="754" font-size="9.5" fill="#5f6b7a">Generated from Infrahub: devices, cables, autonomous systems and IP addresses as stored there; the test hosts and their cables come from the lab option, the ISP routers are FRR containers. Only cables between the devices shown are drawn.</text>
+</svg>
+</div><aside id="panel"></aside></main>
+<script type="application/json" id="data">{"cables": {"DC1-POD01-H1|eth1|DC1-POD01-L1|Ethernet1": {"a": "DC1-POD01-H1", "a_port": "eth1", "b": "DC1-POD01-L1", "b_port": "Ethernet1", "gbps": 25, "role": "lab host"}}, "devices": {"DC1-POD01-H1": {"asn": null, "away": "", "cables": [{"gbps": 25, "id": "DC1-POD01-H1|eth1|DC1-POD01-L1|Ethernet1", "local": "eth1", "peer": "DC1-POD01-L1", "peer_port": "Ethernet1", "role": "lab host"}], "cmds": [{"label": "Open a shell", "text": "docker exec -it clab-one-switch-DC1-POD01-H1 sh"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/one-switch.clab.yml --node DC1-POD01-H1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/one-switch.clab.yml --node DC1-POD01-H1"}], "container": "clab-one-switch-DC1-POD01-H1", "kind": "host", "lo0": [], "mgmt": [], "name": "DC1-POD01-H1", "pod": "DC1-POD01", "role": "lab test host", "site": "DC1", "vtep": []}, "DC1-POD01-L1": {"asn": 4201001001, "away": "", "cables": [{"gbps": 25, "id": "DC1-POD01-H1|eth1|DC1-POD01-L1|Ethernet1", "local": "Ethernet1", "peer": "DC1-POD01-H1", "peer_port": "eth1", "role": "lab host"}], "cmds": [{"label": "Open the CLI", "text": "docker exec -it clab-one-switch-DC1-POD01-L1 Cli"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/one-switch.clab.yml --node DC1-POD01-L1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/one-switch.clab.yml --node DC1-POD01-L1"}], "container": "clab-one-switch-DC1-POD01-L1", "kind": "switch", "lo0": ["10.64.126.5"], "mgmt": ["10.200.1.15/24"], "name": "DC1-POD01-L1", "pod": "DC1-POD01", "role": "leaf", "site": "DC1", "vtep": ["10.64.127.5"]}}, "lab": "one-switch"}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var view=document.getElementById('view'),svg=view.querySelector('svg'),panel=document.getElementById('panel');
+var W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),zoom=1;
+function setZoom(z){zoom=Math.max(.1,Math.min(3,z));svg.setAttribute('width',W*zoom);svg.setAttribute('height',H*zoom);}
+function fit(){setZoom(Math.min(1,(view.clientWidth-8)/W));}
+document.getElementById('zin').onclick=function(){setZoom(zoom*1.25)};
+document.getElementById('zout').onclick=function(){setZoom(zoom/1.25)};
+document.getElementById('zfit').onclick=fit;
+fit();
+var labdir='';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function fact(k,v){var d=el('div','fact');d.appendChild(el('b','',k));d.appendChild(el('span','',v&&v.length?v:'not in Infrahub'));return d;}
+function speed(g){return g?g+'G':'speed not in Infrahub';}
+function clear(){[].forEach.call(svg.querySelectorAll('.sel,.rel'),function(e){e.classList.remove('sel');e.classList.remove('rel');});}
+function cableEl(id){return svg.querySelector('.cable[data-cable="'+id.replace(/"/g,'\\"')+'"]');}
+function devEl(n){return svg.querySelector('.device[data-name="'+n+'"]');}
+function openPanel(){panel.classList.add('open');}
+function closePanel(){panel.classList.remove('open');clear();showHint();}
+function showHint(){panel.textContent='';panel.appendChild(el('p','hint','Tap a device to see its facts and commands, or a cable to see both ends.'));addDir();}
+function addDir(){var l=el('label','dir','Lab directory (fills the commands)');var i=document.createElement('input');i.value=labdir;i.placeholder='<lab dir>';i.oninput=function(){labdir=i.value;};l.appendChild(i);panel.appendChild(l);}
+function sub(t,dir){return t.split('<lab dir>').join(dir||'<lab dir>');}
+function cmd(label,text){var d=el('div','cmd');d.appendChild(el('div','lbl',label));var c=el('code','',sub(text,labdir));d.appendChild(c);
+ var b=el('button','','Copy');b.onclick=function(){var t=sub(text,labdir);if(navigator.clipboard)navigator.clipboard.writeText(t);else{var r=document.createRange();r.selectNode(c);getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy')}catch(e){}}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200);};
+ d.appendChild(b);return d;}
+function selectDevice(n){
+ var d=D.devices[n];if(!d)return;clear();var e=devEl(n);if(e)e.classList.add('sel');
+ d.cables.forEach(function(c){var ce=cableEl(c.id);if(ce)ce.classList.add('rel');});
+ panel.textContent='';panel.appendChild(el('button','close','×')).onclick=closePanel;
+ panel.appendChild(el('h2','',d.name));panel.appendChild(el('div','k',d.role+' · '+d.site+(d.pod?' · '+d.pod:'')));
+ var f=el('div');f.style.marginTop='8px';
+ if(d.kind!=='host'){f.appendChild(fact('AS',d.asn?String(d.asn):''));f.appendChild(fact('Loopback0',d.lo0.join(', ')));f.appendChild(fact('VTEP',d.vtep.join(', ')));}
+ f.appendChild(fact('Mgmt',d.mgmt.join(', ')));f.appendChild(fact('Container',d.container));panel.appendChild(f);
+ panel.appendChild(el('h3','','Cables ('+d.cables.length+')'));
+
+ d.cables.forEach(function(c){var b=el('button','rowbtn',c.local+' → '+c.peer+' '+c.peer_port+' · '+speed(c.gbps));b.onclick=function(){selectCable(c.id)};panel.appendChild(b);});
+ panel.appendChild(el('h3','','Commands'));
+ d.cmds.forEach(function(c){panel.appendChild(cmd(c.label,c.text));});
+ addDir();openPanel();
+}
+function selectCable(id){
+ var c=D.cables[id];if(!c)return;clear();var e=cableEl(id);if(e)e.classList.add('sel');
+ [c.a,c.b].forEach(function(n){var d=devEl(n);if(d)d.classList.add('sel');});
+ panel.textContent='';panel.appendChild(el('button','close','×')).onclick=closePanel;
+ panel.appendChild(el('h2','','Cable'));panel.appendChild(el('div','k',c.role+' · '+speed(c.gbps)));
+ [[c.a,c.a_port],[c.b,c.b_port]].forEach(function(p,i){panel.appendChild(el('h3','',i?'End B':'End A'));
+  var b=el('button','rowbtn',p[0]+' · '+p[1]);b.onclick=function(){selectDevice(p[0])};panel.appendChild(b);});
+ addDir();openPanel();
+}
+svg.addEventListener('click',function(ev){
+ var t=ev.target.closest?ev.target.closest('.device,.cable'):null;
+ if(!t){return;}
+ if(t.classList.contains('device'))selectDevice(t.getAttribute('data-name'));
+ else selectCable(t.getAttribute('data-cable'));
+});
+showHint();
+})();
+</script>
+</body></html>

@@ -1,0 +1,66 @@
+# monitoring_design: every monitoring value of the FabricDesign object (gNMIc, Prometheus, blackbox_exporter, Grafana provisioning).
+query monitoring_design($design: String!) {
+  FabricDesign(name__value: $design) {
+    edges {
+      node {
+        name { value }
+        mgmt_vrf { value }
+        gnmi_transport_name { value }
+        gnmi_port { value }
+        monitoring_platform { value }
+        telemetry_user { value }
+        telemetry_secret { value }
+        monitoring_subscriptions { value }
+        monitoring_state_codes { value }
+        monitoring_target_labels { value }
+        monitoring_label_renames { value }
+        gnmic_encoding { value }
+        gnmic_insecure { value }
+        gnmic_targets_loader { value }
+        gnmic_prometheus_output { value }
+        prometheus_scrape { value }
+        prometheus_listen_port { value }
+        prometheus_retention_days { value }
+        gnmic_image { value }
+        prometheus_image { value }
+        monitoring_oob_subnet_index { value }
+        monitoring_oob_slots { value }
+        oob_block_prefix_length { value }
+        oob_subnet_prefix_length { value }
+        oob_host_offset { value }
+        dc_block_prefix_length { value }
+        pod_block_prefix_length { value }
+        central_block_index { value }
+        stretch_block_index { value }
+        grafana_datasource { value }
+        grafana_dashboard_provider { value }
+        grafana_image { value }
+        grafana_admin_user { value }
+        grafana_listen_port { value }
+        monitoring_metric_paths { value }
+        monitoring_alerts { value }
+        monitoring_port_groups { value }
+        monitoring_dashboards { value }
+        monitoring_blackbox_image { value }
+        monitoring_probes { value }
+        eapi_protocol { value }
+        monitoring_evpn_counts { value }
+        monitoring_evpn_exporter_image { value }
+        drift_report { value }
+        monitoring_pushgateway_image { value }
+        monitoring_alert_delivery { value }
+        monitoring_alertmanager_image { value }
+        day2_session_prefix { value }
+        day2_commit_timer { value }
+        leaf_uplink_ports { value }
+        pod_spine_downlink_ports { value }
+        pod_spine_uplink_ports { value }
+        super_spine_border_ports { value }
+        border_uplink_ports { value }
+      }
+    }
+  }
+  LocationSite {
+    edges { node { name { value } oob_block { node { prefix { value } } } } }
+  }
+}

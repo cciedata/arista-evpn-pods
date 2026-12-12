@@ -1,0 +1,212 @@
+# pod_site: every value the pod generator reads for one pod (generators/pod_plan.py).
+query pod_site($pod: String!) {
+  FabricPod(name__value: $pod) {
+    edges {
+      node {
+        id
+        name { value }
+        pod_index { value }
+        site {
+          node {
+            id
+            name { value }
+            dc_index { value }
+            internet_aggregates { value }
+            fabric_block { node { id prefix { value } ip_namespace { node { id } } } }
+            oob_block { node { id prefix { value } } }
+            pods {
+              edges {
+                node {
+                  name { value }
+                  pod_index { value }
+                  pod_type { node { uplink_pattern { value } links_per_super_spine { value } } }
+                }
+              }
+            }
+          }
+        }
+        hall { node { id name { value } } }
+        pod_type {
+          node {
+            name { value }
+            pod_class { value }
+            uplink_pattern { value }
+            pod_spine_count { value }
+            leaf_pair_count { value }
+            border_pair_count { value }
+            service_pair_count { value }
+            dci_pair_count { value }
+            edge_pair_count { value }
+            dmz_pair_count { value }
+            pair_role_order { value }
+            super_spine_attached_roles { value }
+            links_per_super_spine { value }
+            server_rack_count { value }
+            network_rack_count { value }
+            pod_spine_model { node { ...model } }
+            leaf_model { node { ...model } }
+            border_model { node { ...model } }
+          }
+        }
+      }
+    }
+  }
+  FabricDesign {
+    edges {
+      node {
+        name { value }
+        super_spine_planes { value }
+        super_spine_boxes_per_plane { value }
+        super_spine_rack_count { value }
+        leaf_uplinks_per_pod_spine { value }
+        leaf_pairs_per_rack { value }
+        servers_per_rack { value }
+        dc_block_prefix_length { value }
+        pod_block_prefix_length { value }
+        segment_prefix_length { value }
+        oob_block_prefix_length { value }
+        oob_subnet_prefix_length { value }
+        oob_host_offset { value }
+        central_block_index { value }
+        stretch_block_index { value }
+        loopback0_subnet_index { value }
+        vtep_subnet_index { value }
+        asn_range_first { value }
+        asn_range_last { value }
+        asn_dc_stride { value }
+        asn_pod_stride { value }
+        l2_vni_dc_stride { value }
+        l2_vni_pod_stride { value }
+        l2_vni_pod_index_max { value }
+        stretch_vni_offset { value }
+        stretch_vlan_first { value }
+        stretch_vlan_last { value }
+        leaf_server_ports { value }
+        leaf_uplink_ports { value }
+        pod_spine_downlink_ports { value }
+        pod_spine_uplink_ports { value }
+        super_spine_border_ports { value }
+        border_uplink_ports { value }
+        firewall_clusters { value }
+        firewall_attach_role { value }
+        firewall_switch_ports { value }
+        firewall_unit_ports { value }
+        firewall_attachment_vlan_base { value }
+        firewall_attachment_prefix_length { value }
+        firewall_attachment_switch_hosts { value }
+        firewall_attachment_peer_host { value }
+        firewall_attachment_subnet_index { value }
+        external_link_subnet_index { value }
+        p2p_link_prefix_length { value }
+        firewall_asn_offset { value }
+        isp_asn_offset { value }
+        firewall_cluster_ports { value }
+        firewall_oob_slot_first { value }
+        isp_oob_slot_first { value }
+        vlan_id_max { value }
+        generator_max_removed_devices { value }
+        generator_removal_allowed_pods { value }
+        generator_max_concurrent_saves { value }
+        generator_read_page_size { value }
+        generator_save_errors_listed { value }
+        ipv6_vrfs { value }
+        p2p_link_v6_prefix_length { value }
+        v6_subnet_prefix_length { value }
+        v6_link_subnet_index { value }
+        v6_isp_link_subnet_index { value }
+        v6_attachment_subnet_index_first { value }
+        v6_dmz_subnet_index_first { value }
+        dmz_firewall_vrf { value }
+        dmz_switch_ports { value }
+        dmz_unit_ports { value }
+        dmz_vlan_base { value }
+        dmz_vlan_count { value }
+        dmz_subnet_index_first { value }
+        dmz_gateway_host { value }
+        standin_mgmt_interface { value }
+        edge_link_vrf { value }
+        border_edge_links { value }
+        border_edge_ports { value }
+        edge_border_ports { value }
+        isp_routers_per_edge { value }
+        isp_links_per_edge_switch { value }
+        edge_isp_ports { value }
+        isp_router_ports { value }
+        dci_circuit_ports { value }
+        dci_link_subnet_index { value }
+        super_spine_model { node { ...model } }
+        platform { node { id } }
+      }
+    }
+  }
+  FabricSegmentTemplate {
+    edges {
+      node {
+        id
+        name { value }
+        vlan_id { value }
+        subnet_index { value }
+        vrf { node { id name { value } } }
+      }
+    }
+  }
+  # Border runs: VRF ids for the firewall attachments; every DC with its border pod for the DCI peer
+  FabricVRF {
+    edges {
+      node {
+        id
+        name { value }
+        attachment_index { value }
+        vrf_role { value }
+      }
+    }
+  }
+  LocationSite {
+    edges {
+      node {
+        name { value }
+        dc_index { value }
+        pods {
+          edges {
+            node {
+              name { value }
+              pod_type { node { pod_class { value } dci_pair_count { value } border_model { node { ...model } } } }
+            }
+          }
+        }
+      }
+    }
+  }
+  # Approved stretched segments; the border run of each DC plans those of its DC
+  FabricStretchApproval {
+    edges {
+      node {
+        id
+        name { value }
+        vlan_id { value }
+        subnet_index { value }
+        vrf { node { id name { value } } }
+        site { node { name { value } } }
+        pods {
+          edges {
+            node {
+              id
+              name { value }
+              site { node { name { value } } }
+              pod_type { node { pod_class { value } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+fragment model on DcimDeviceType {
+  id
+  name { value }
+  height { value }
+  management_interface { value }
+  front_panel_port_count { value }
+  port_groups { value }
+}

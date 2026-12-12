@@ -1,0 +1,172 @@
+{
+ "vrfs": {
+  "default": {
+   "ipv4Neighbors": {
+    "10.64.126.1": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.190.1": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.62.9": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.62.10": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.62.11": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.62.12": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.62.13": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.62.14": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    }
+   },
+   "ipv6Neighbors": {
+    "fe80::1%Et1/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::2%Et2/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::3%Et3/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::4%Et4/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::5%Et5/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::6%Et6/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::7%Et7/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::8%Et8/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::9%Et57/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::a%Et58/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::b%Et59/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::c%Et60/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::d%Et61/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::e%Et62/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    }
+   }
+  }
+ }
+}

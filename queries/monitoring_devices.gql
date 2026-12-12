@@ -1,0 +1,17 @@
+# monitoring_devices: one page of devices with the fields a gNMIc target needs (name, role, site, hall, pod, management address).
+query monitoring_devices($limit: Int!, $offset: Int!) {
+  DcimDevice(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        name { value }
+        role { value }
+        site { node { name { value } } }
+        hall { node { name { value } } }
+        pod { node { name { value } } }
+        platform { node { name { value } } }
+        primary_address { node { address { value } } }
+      }
+    }
+  }
+}

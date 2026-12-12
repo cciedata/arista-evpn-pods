@@ -1,0 +1,176 @@
+{
+ "_note": "Expected eAPI JSON shape (show ip bgp summary, show ip route 0.0.0.0/0, show logging lines), not yet recorded from cEOS 4.36.2F; replace with the live phases.json once the lab run has passed.",
+ "pass": {
+  "summary": {
+   "vrfs": {
+    "default": {
+     "routerId": "10.64.62.15",
+     "asn": "4201000007",
+     "peers": {
+      "172.29.251.21": {
+       "peerState": "Established",
+       "prefixReceived": 151,
+       "prefixAccepted": 1,
+       "asn": "4201000600"
+      },
+      "172.29.251.22": {
+       "peerState": "Established",
+       "prefixReceived": 1,
+       "prefixAccepted": 1,
+       "asn": "4201000601"
+      }
+     }
+    }
+   }
+  },
+  "new_log": [
+   "Oct 31 10:00:00 PROBE-0 Bgp: %BGP-5-ADJCHANGE: peer 172.29.251.21 (VRF default AS 4201000600) old state OpenConfirm event Established new state Established",
+   "Oct 31 10:00:01 PROBE-0 Bgp: %BGP-4-MAXIMUM_ROUTES_WARNING: peer 172.29.251.21 (VRF default AFI/SAFI ipv4/unicast) received routes exceeded the warning limit of 100 (50% of 200)"
+  ],
+  "base_hits": []
+ },
+ "negatives": {
+  "b no warning below the warning count": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 151,
+        "prefixAccepted": 1,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "new_log": [
+    "Oct 31 10:00:01 PROBE-0 Bgp: %BGP-4-MAXIMUM_ROUTES_WARNING: peer 172.29.251.21 (VRF default AFI/SAFI ipv4/unicast) received routes exceeded the warning limit of 100 (50% of 200)"
+   ],
+   "base_hits": [
+    "Oct 31 10:00:01 PROBE-0 Bgp: %BGP-4-MAXIMUM_ROUTES_WARNING: peer 172.29.251.21 (VRF default AFI/SAFI ipv4/unicast) received routes exceeded the warning limit of 100 (50% of 200)"
+   ]
+  },
+  "b received above warning, below maximum": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "new_log": [
+    "Oct 31 10:00:01 PROBE-0 Bgp: %BGP-4-MAXIMUM_ROUTES_WARNING: peer 172.29.251.21 (VRF default AFI/SAFI ipv4/unicast) received routes exceeded the warning limit of 100 (50% of 200)"
+   ],
+   "base_hits": []
+  },
+  "b warning logged": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 151,
+        "prefixAccepted": 1,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "new_log": [
+    "Oct 31 10:00:00 PROBE-0 Bgp: %BGP-5-ADJCHANGE: peer 172.29.251.21 (VRF default AS 4201000600) old state OpenConfirm event Established new state Established"
+   ],
+   "base_hits": []
+  },
+  "b session up": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Idle",
+        "prefixReceived": 0,
+        "prefixAccepted": 0,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "new_log": [
+    "Oct 31 10:00:01 PROBE-0 Bgp: %BGP-4-MAXIMUM_ROUTES_WARNING: peer 172.29.251.21 (VRF default AFI/SAFI ipv4/unicast) received routes exceeded the warning limit of 100 (50% of 200)"
+   ],
+   "base_hits": []
+  },
+  "b only the default accepted": {
+   "summary": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 151,
+        "prefixAccepted": 151,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "new_log": [
+    "Oct 31 10:00:01 PROBE-0 Bgp: %BGP-4-MAXIMUM_ROUTES_WARNING: peer 172.29.251.21 (VRF default AFI/SAFI ipv4/unicast) received routes exceeded the warning limit of 100 (50% of 200)"
+   ],
+   "base_hits": []
+  }
+ }
+}

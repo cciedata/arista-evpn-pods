@@ -1,0 +1,22 @@
+# diagrams_attachments: one page of every firewall VRF attachment (pair, VRF, VLAN, prefixes, firewall units, address, ASN).
+query diagrams_attachments($limit: Int!, $offset: Int!) {
+  FabricAttachment(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        vlan_id { value }
+        switch_pair { node { __typename name { value } } }
+        vrf { node { __typename name { value } } }
+        prefix { node { __typename prefix { value } } }
+        prefix_v6 { node { __typename prefix { value } } }
+        peer_devices { edges { node { __typename name { value } } } }
+        peer_address { node { __typename address { value } } }
+        peer_address_v6 { node { __typename address { value } } }
+        peer_asn { node { __typename asn { value } } }
+        pod { node { __typename name { value } } }
+      }
+    }
+  }
+}

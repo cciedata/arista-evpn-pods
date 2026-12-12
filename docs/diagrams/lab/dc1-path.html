@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab · DC1 path</title><style>
+:root{--bg:#fff;--ink:#1f2933;--muted:#5f6b7a;--rule:#c9ced6;--panel:#f7f8fa;--hi:#d6006e;--btn:#315796}
+@media (prefers-color-scheme:dark){:root{--bg:#161a20;--ink:#e6e9ee;--muted:#9aa5b4;--rule:#323a46;--panel:#1d232b;--hi:#e6007e;--btn:#7d9bd6}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Lato,'Liberation Sans',Arial,sans-serif;display:flex;flex-direction:column}
+header{padding:10px 16px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header h1{font-size:17px;margin:0}header .sub{color:var(--muted);font-size:12px;flex:1 1 220px}
+.tools button,.cmd button,.close,.rowbtn{font:inherit;cursor:pointer}
+.tools button{min-width:36px;height:34px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:6px}
+main{flex:1;display:flex;min-height:0}
+#view{flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom;background:#fff}
+#view svg{display:block}
+#view svg .device,#view svg .cable{cursor:pointer}
+#view svg .device.sel rect:first-of-type{stroke:var(--hi);stroke-width:4;stroke-opacity:1}
+#view svg .cable.sel .vis{stroke:var(--hi);stroke-width:5;filter:drop-shadow(0 0 3px #fff)}
+#view svg .cable.rel .vis{stroke:var(--hi);stroke-opacity:.55}
+aside{width:380px;border-left:1px solid var(--rule);background:var(--panel);overflow:auto;padding:14px 16px}
+aside h2{font-size:16px;margin:0 0 2px;word-break:break-all}
+.k{color:var(--muted)}.hint{color:var(--muted)}
+.fact{display:flex;gap:8px;padding:2px 0}.fact b{min-width:84px;font-weight:600;color:var(--muted)}.fact span{word-break:break-all}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:14px 0 4px}
+.rowbtn{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 8px;margin:4px 0;font-size:13px;word-break:break-all}
+.cmd{margin:6px 0}.cmd .lbl{font-size:12px;color:var(--muted)}
+.cmd code{display:block;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;margin:2px 0}
+.cmd button{border:1px solid var(--rule);background:var(--bg);color:var(--btn);border-radius:6px;padding:3px 10px}
+.close{display:none;position:absolute;right:10px;top:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;height:32px;min-width:32px}
+label.dir{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+label.dir input{width:100%;font:13px ui-monospace,Menlo,Consolas,monospace;padding:5px 7px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+@media (max-width:699px){
+ aside{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:55vh;border-left:0;border-top:2px solid var(--rule);border-radius:12px 12px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.2);transform:translateY(100%);transition:transform .18s;z-index:5}
+ aside.open{transform:none}
+ .close{display:block}
+ header h1{font-size:15px}
+}
+</style></head><body>
+<header><h1>Lab · DC1 path</h1><div class="sub">6 switches, 1 ISP router, 1 test host, 12 cables. Tap a device or a cable.</div><div class="tools"><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="zin" aria-label="Zoom in">+</button></div></header>
+<main><div id="view">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2232" viewBox="0 0 1000 2232" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Lab · DC1 path</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">6 switches, 1 ISP router, 1 test host, 12 cables; line weight shows the port speed</text>
+<line x1="32" y1="80" x2="968" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<text x="454.3" y="106" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">DC1</text>
+<rect x="32.0" y="134.0" width="936.0" height="160.0" rx="8" fill="#eeeff1"/>
+<text x="48.0" y="210.5" font-size="11.5" font-weight="700" fill="#1f2933">ISP routers</text>
+<text x="48.0" y="225.5" font-size="10" font-weight="400" fill="#5f6b7a">DC1: 1</text>
+<rect x="32.0" y="404.0" width="936.0" height="174.0" rx="8" fill="#f8eee8"/>
+<text x="48.0" y="487.5" font-size="11.5" font-weight="700" fill="#1f2933">Edge switches</text>
+<text x="48.0" y="502.5" font-size="10" font-weight="400" fill="#5f6b7a">DC1: 1</text>
+<rect x="32.0" y="688.0" width="936.0" height="188.0" rx="8" fill="#efecf6"/>
+<text x="48.0" y="763.5" font-size="11.5" font-weight="700" fill="#1f2933">Border pod</text>
+<text x="48.0" y="778.5" font-size="10" font-weight="400" fill="#5f6b7a">DC1: 2</text>
+<text x="48.0" y="793.5" font-size="10" font-weight="400" fill="#5f6b7a">border leaves, service</text>
+<text x="48.0" y="808.5" font-size="10" font-weight="400" fill="#5f6b7a">leaves</text>
+<rect x="32.0" y="986.0" width="936.0" height="174.0" rx="8" fill="#e9ebf0"/>
+<text x="48.0" y="1069.5" font-size="11.5" font-weight="700" fill="#1f2933">Super-spines</text>
+<text x="48.0" y="1084.5" font-size="10" font-weight="400" fill="#5f6b7a">DC1: 1</text>
+<rect x="32.0" y="1270.0" width="936.0" height="174.0" rx="8" fill="#eaeef4"/>
+<text x="48.0" y="1353.5" font-size="11.5" font-weight="700" fill="#1f2933">Pod spines</text>
+<text x="48.0" y="1368.5" font-size="10" font-weight="400" fill="#5f6b7a">DC1: 1</text>
+<rect x="32.0" y="1554.0" width="936.0" height="188.0" rx="8" fill="#e7f2f4"/>
+<text x="48.0" y="1644.5" font-size="11.5" font-weight="700" fill="#1f2933">Leaves</text>
+<text x="48.0" y="1659.5" font-size="10" font-weight="400" fill="#5f6b7a">DC1: 1</text>
+<rect x="32.0" y="1852.0" width="936.0" height="174.0" rx="8" fill="#eaf2ea"/>
+<text x="48.0" y="1935.5" font-size="11.5" font-weight="700" fill="#1f2933">Test hosts</text>
+<text x="48.0" y="1950.5" font-size="10" font-weight="400" fill="#5f6b7a">green: not in Infrahub</text>
+<rect x="335.6" y="1284.0" width="237.3" height="754.0" rx="8" fill="#dfe3e8"/>
+<text x="347.6" y="2016.0" font-size="11" font-weight="700" fill="#5f6b7a" text-anchor="start">DC1-POD01</text>
+<text x="347.6" y="2029.0" font-size="9.5" fill="#5f6b7a" text-anchor="start">1 pod spine, 1 leaf</text>
+<g class="cable" data-cable="DC1-BORDER-BL1|Ethernet25/1|DC1-SS1A|Ethernet57/1"><line class="vis" x1="350.1" y1="850.0" x2="434.3" y2="1028.0" stroke="#5e5e5e" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="350.1" y1="850.0" x2="434.3" y2="1028.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-BORDER-EDGE1|Ethernet25/1|DC1-BORDER-BL1|Ethernet33/1"><line class="vis" x1="434.3" y1="552.0" x2="330.1" y2="730.0" stroke="#7b4fb8" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="434.3" y1="552.0" x2="330.1" y2="730.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-BORDER-EDGE1|Ethernet26/1|DC1-BORDER-BL1|Ethernet34/1"><line class="vis" x1="474.3" y1="552.0" x2="370.1" y2="730.0" stroke="#7b4fb8" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="474.3" y1="552.0" x2="370.1" y2="730.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-BORDER-ISP1|eth1|DC1-BORDER-EDGE1|Ethernet29/1"><line class="vis" x1="434.3" y1="268.0" x2="434.3" y2="446.0" stroke="#b4561a" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="434.3" y1="268.0" x2="434.3" y2="446.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-BORDER-ISP1|eth2|DC1-BORDER-EDGE1|Ethernet30/1"><line class="vis" x1="474.3" y1="268.0" x2="474.3" y2="446.0" stroke="#b4561a" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="474.3" y1="268.0" x2="474.3" y2="446.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-BORDER-SL1|Ethernet25/1|DC1-SS1A|Ethernet59/1"><line class="vis" x1="558.4" y1="850.0" x2="474.3" y2="1028.0" stroke="#5e5e5e" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="558.4" y1="850.0" x2="474.3" y2="1028.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-POD01-H1|eth1|DC1-POD01-L1|Ethernet1"><line class="vis" x1="454.3" y1="1894.0" x2="454.3" y2="1716.0" stroke="#2e7d32" stroke-width="1.0" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="454.3" y1="1894.0" x2="454.3" y2="1716.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-POD01-L1|Ethernet49/1|DC1-POD01-S1|Ethernet1/1"><line class="vis" x1="454.3" y1="1596.0" x2="454.3" y2="1418.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="454.3" y1="1596.0" x2="454.3" y2="1418.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-POD01-S1|Ethernet49/1|DC1-SS1A|Ethernet1/1"><line class="vis" x1="394.3" y1="1312.0" x2="394.3" y2="1134.0" stroke="#5e5e5e" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="394.3" y1="1312.0" x2="394.3" y2="1134.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-POD01-S1|Ethernet50/1|DC1-SS1A|Ethernet2/1"><line class="vis" x1="434.3" y1="1312.0" x2="434.3" y2="1134.0" stroke="#5e5e5e" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="434.3" y1="1312.0" x2="434.3" y2="1134.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-POD01-S1|Ethernet51/1|DC1-SS1A|Ethernet3/1"><line class="vis" x1="474.3" y1="1312.0" x2="474.3" y2="1134.0" stroke="#5e5e5e" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="474.3" y1="1312.0" x2="474.3" y2="1134.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="cable" data-cable="DC1-POD01-S1|Ethernet52/1|DC1-SS1A|Ethernet4/1"><line class="vis" x1="514.3" y1="1312.0" x2="514.3" y2="1134.0" stroke="#5e5e5e" stroke-width="3.6" stroke-linecap="round"/><line class="hit" stroke-opacity="0" x1="514.3" y1="1312.0" x2="514.3" y2="1134.0" stroke="#000000" stroke-width="14" stroke-linecap="round"/></g>
+<g class="device" data-name="DC1-BORDER-BL1">
+<rect x="261.8" y="738.0" width="176.8" height="104.0" rx="3" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="350.1" y="766.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-BORDER-BL1</text>
+<text x="350.1" y="780.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">border leaf · AS 4201000001</text>
+<text x="350.1" y="794.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.62.9</text>
+<text x="350.1" y="808.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VTEP 10.64.63.9</text>
+<text x="350.1" y="822.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt 10.200.0.19/24</text>
+<rect x="310.1" y="730.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="330.1" y="741.5" font-size="8.5" fill="#1f2933" text-anchor="middle">33/1</text>
+<rect x="350.1" y="730.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="370.1" y="741.5" font-size="8.5" fill="#1f2933" text-anchor="middle">34/1</text>
+<rect x="330.1" y="834.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="350.1" y="845.5" font-size="8.5" fill="#1f2933" text-anchor="middle">25/1</text>
+</g>
+<g class="device" data-name="DC1-BORDER-EDGE1">
+<rect x="384.6" y="454.0" width="139.4" height="90.0" rx="3" fill="#b4561a" filter="url(#lift)"/>
+<text x="454.3" y="482.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-BORDER-EDGE1</text>
+<text x="454.3" y="496.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">edge · AS 4201000007</text>
+<text x="454.3" y="510.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.62.15</text>
+<text x="454.3" y="524.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt 10.200.0.25/24</text>
+<rect x="414.3" y="446.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="434.3" y="457.5" font-size="8.5" fill="#1f2933" text-anchor="middle">29/1</text>
+<rect x="454.3" y="446.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="474.3" y="457.5" font-size="8.5" fill="#1f2933" text-anchor="middle">30/1</text>
+<rect x="414.3" y="536.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="434.3" y="547.5" font-size="8.5" fill="#1f2933" text-anchor="middle">25/1</text>
+<rect x="454.3" y="536.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="474.3" y="547.5" font-size="8.5" fill="#1f2933" text-anchor="middle">26/1</text>
+</g>
+<g class="device" data-name="DC1-BORDER-ISP1">
+<rect x="321.8" y="184.0" width="264.9" height="76.0" rx="3" fill="#546170" filter="url(#lift)"/>
+<text x="454.3" y="212.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-BORDER-ISP1</text>
+<text x="454.3" y="226.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">ISP router (FRR in the lab) · AS 4201000600</text>
+<text x="454.3" y="240.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt not in Infrahub</text>
+<rect x="414.3" y="252.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="434.3" y="263.5" font-size="8.5" fill="#1f2933" text-anchor="middle">eth1</text>
+<rect x="454.3" y="252.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="474.3" y="263.5" font-size="8.5" fill="#1f2933" text-anchor="middle">eth2</text>
+</g>
+<g class="device" data-name="DC1-BORDER-SL1">
+<rect x="467.3" y="738.0" width="182.3" height="104.0" rx="3" fill="#7b4fb8" filter="url(#lift)"/>
+<text x="558.4" y="766.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-BORDER-SL1</text>
+<text x="558.4" y="780.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">service leaf · AS 4201000003</text>
+<text x="558.4" y="794.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.62.11</text>
+<text x="558.4" y="808.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VTEP 10.64.63.11</text>
+<text x="558.4" y="822.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt 10.200.0.21/24</text>
+<rect x="538.4" y="834.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="558.4" y="845.5" font-size="8.5" fill="#1f2933" text-anchor="middle">25/1</text>
+</g>
+<g class="device" data-name="DC1-POD01-H1">
+<rect x="357.6" y="1902.0" width="193.3" height="90.0" rx="3" fill="#2e7d32" filter="url(#lift)"/>
+<text x="454.3" y="1930.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-H1</text>
+<text x="454.3" y="1944.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">lab test host</text>
+<text x="454.3" y="1958.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">eth1 to DC1-POD01-L1 Ethernet1</text>
+<text x="454.3" y="1972.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt not in Infrahub</text>
+<rect x="434.3" y="1894.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="454.3" y="1905.5" font-size="8.5" fill="#1f2933" text-anchor="middle">eth1</text>
+</g>
+<g class="device" data-name="DC1-POD01-L1">
+<rect x="385.2" y="1604.0" width="138.2" height="104.0" rx="3" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="454.3" y="1632.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-L1</text>
+<text x="454.3" y="1646.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">leaf · AS 4201001001</text>
+<text x="454.3" y="1660.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.5</text>
+<text x="454.3" y="1674.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">VTEP 10.64.127.5</text>
+<text x="454.3" y="1688.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt 10.200.1.15/24</text>
+<rect x="434.3" y="1596.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="454.3" y="1607.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<rect x="434.3" y="1700.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="454.3" y="1711.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1</text>
+</g>
+<g class="device" data-name="DC1-POD01-S1">
+<rect x="366.3" y="1320.0" width="176.0" height="90.0" rx="3" fill="#315796" filter="url(#lift)"/>
+<text x="454.3" y="1348.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-POD01-S1</text>
+<text x="454.3" y="1362.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">pod spine · AS 4201001000</text>
+<text x="454.3" y="1376.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.126.1</text>
+<text x="454.3" y="1390.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt 10.200.1.11/24</text>
+<rect x="374.3" y="1312.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="394.3" y="1323.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<rect x="414.3" y="1312.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="434.3" y="1323.5" font-size="8.5" fill="#1f2933" text-anchor="middle">50/1</text>
+<rect x="454.3" y="1312.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="474.3" y="1323.5" font-size="8.5" fill="#1f2933" text-anchor="middle">51/1</text>
+<rect x="494.3" y="1312.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="514.3" y="1323.5" font-size="8.5" fill="#1f2933" text-anchor="middle">52/1</text>
+<rect x="434.3" y="1402.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="454.3" y="1413.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1/1</text>
+</g>
+<g class="device" data-name="DC1-SS1A">
+<rect x="365.9" y="1036.0" width="176.8" height="90.0" rx="3" fill="#1f3a68" filter="url(#lift)"/>
+<text x="454.3" y="1064.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DC1-SS1A</text>
+<text x="454.3" y="1078.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">super spine · AS 4201000000</text>
+<text x="454.3" y="1092.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Lo0 10.64.62.1</text>
+<text x="454.3" y="1106.0" font-size="9.5" font-weight="400" fill="#ffffff" text-anchor="middle">Mgmt 10.200.0.11/24</text>
+<rect x="414.3" y="1028.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="434.3" y="1039.5" font-size="8.5" fill="#1f2933" text-anchor="middle">57/1</text>
+<rect x="454.3" y="1028.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="474.3" y="1039.5" font-size="8.5" fill="#1f2933" text-anchor="middle">59/1</text>
+<rect x="374.3" y="1118.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="394.3" y="1129.5" font-size="8.5" fill="#1f2933" text-anchor="middle">1/1</text>
+<rect x="414.3" y="1118.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="434.3" y="1129.5" font-size="8.5" fill="#1f2933" text-anchor="middle">2/1</text>
+<rect x="454.3" y="1118.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="474.3" y="1129.5" font-size="8.5" fill="#1f2933" text-anchor="middle">3/1</text>
+<rect x="494.3" y="1118.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="514.3" y="1129.5" font-size="8.5" fill="#1f2933" text-anchor="middle">4/1</text>
+</g>
+<line x1="32.0" y1="2066.0" x2="968.0" y2="2066.0" stroke="#c9ced6"/>
+<rect x="32.0" y="2082.0" width="26" height="14" rx="2" fill="#1f3a68"/>
+<text x="72.0" y="2093.0" font-size="9.5" fill="#1f2933">super spine</text>
+<rect x="166.6" y="2082.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="206.6" y="2093.0" font-size="9.5" fill="#1f2933">pod spine</text>
+<rect x="290.2" y="2082.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="330.2" y="2093.0" font-size="9.5" fill="#1f2933">leaf</text>
+<rect x="386.2" y="2082.0" width="26" height="14" rx="2" fill="#5b3fa0"/>
+<text x="426.2" y="2093.0" font-size="9.5" fill="#1f2933">border leaf</text>
+<rect x="520.9" y="2082.0" width="26" height="14" rx="2" fill="#7b4fb8"/>
+<text x="560.9" y="2093.0" font-size="9.5" fill="#1f2933">service leaf</text>
+<rect x="661.0" y="2082.0" width="26" height="14" rx="2" fill="#b4561a"/>
+<text x="701.0" y="2093.0" font-size="9.5" fill="#1f2933">edge router</text>
+<rect x="32.0" y="2106.0" width="26" height="14" rx="2" fill="#546170"/>
+<text x="72.0" y="2117.0" font-size="9.5" fill="#1f2933">ISP router (FRR in the lab)</text>
+<rect x="254.8" y="2106.0" width="26" height="14" rx="2" fill="#2e7d32"/>
+<text x="294.8" y="2117.0" font-size="9.5" fill="#1f2933">lab test host (not in Infrahub)</text>
+<rect x="492.6" y="2105.0" width="40" height="16" fill="#ffffff" stroke="#5e5e5e" stroke-width="0.8"/>
+<text x="512.6" y="2116.5" font-size="8.5" fill="#1f2933" text-anchor="middle">49/1</text>
+<text x="539.6" y="2117.0" font-size="9.5" fill="#1f2933">port (Ethernet prefix dropped)</text>
+<line x1="738.9" y1="2113.0" x2="764.9" y2="2113.0" stroke="#5e5e5e" stroke-width="3.6" stroke-linecap="round"/>
+<text x="778.9" y="2117.0" font-size="9.5" fill="#1f2933">400G cable</text>
+<line x1="32.0" y1="2137.0" x2="58.0" y2="2137.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<text x="72.0" y="2141.0" font-size="9.5" fill="#1f2933">100G cable</text>
+<line x1="161.1" y1="2137.0" x2="187.1" y2="2137.0" stroke="#5e5e5e" stroke-width="1.0" stroke-linecap="round"/>
+<text x="201.1" y="2141.0" font-size="9.5" fill="#1f2933">25G cable</text>
+<line x1="284.7" y1="2137.0" x2="310.7" y2="2137.0" stroke="#5e5e5e" stroke-width="2.4" stroke-linecap="round"/>
+<text x="324.7" y="2141.0" font-size="9.5" fill="#1f2933">fabric cable</text>
+<line x1="424.8" y1="2137.0" x2="450.8" y2="2137.0" stroke="#b4561a" stroke-width="2.4" stroke-linecap="round"/>
+<text x="464.8" y="2141.0" font-size="9.5" fill="#1f2933">upstream to ISP</text>
+<line x1="581.5" y1="2137.0" x2="607.5" y2="2137.0" stroke="#7b4fb8" stroke-width="2.4" stroke-linecap="round"/>
+<text x="621.5" y="2141.0" font-size="9.5" fill="#1f2933">peering</text>
+<line x1="694.0" y1="2137.0" x2="720.0" y2="2137.0" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round"/>
+<text x="734.0" y="2141.0" font-size="9.5" fill="#1f2933">server / host link</text>
+<rect x="867.2" y="2130.0" width="26" height="14" rx="3" fill="#dfe3e8"/>
+<text x="907.2" y="2141.0" font-size="9.5" fill="#1f2933">pod</text>
+<text x="32.0" y="2162.0" font-size="9.5" fill="#5f6b7a">Not yet verified on the switch: the port map, and so the speeds, of DCS-7050CX4M-48D8 (pod spine); DCS-7280CR3A-24D12 (border leaf, edge, service leaf).</text>
+<line x1="32" y1="2196" x2="968" y2="2196" stroke="#c9ced6"/>
+<text x="32" y="2216" font-size="9.5" fill="#5f6b7a">Generated from Infrahub: devices, cables, autonomous systems and IP addresses as stored there; the test hosts and their cables come from the lab option, the ISP routers are FRR containers. Only cables between the devices shown are drawn.</text>
+</svg>
+</div><aside id="panel"></aside></main>
+<script type="application/json" id="data">{"cables": {"DC1-BORDER-BL1|Ethernet25/1|DC1-SS1A|Ethernet57/1": {"a": "DC1-BORDER-BL1", "a_port": "Ethernet25/1", "b": "DC1-SS1A", "b_port": "Ethernet57/1", "gbps": 400, "role": "fabric"}, "DC1-BORDER-EDGE1|Ethernet25/1|DC1-BORDER-BL1|Ethernet33/1": {"a": "DC1-BORDER-EDGE1", "a_port": "Ethernet25/1", "b": "DC1-BORDER-BL1", "b_port": "Ethernet33/1", "gbps": 400, "role": "peering"}, "DC1-BORDER-EDGE1|Ethernet26/1|DC1-BORDER-BL1|Ethernet34/1": {"a": "DC1-BORDER-EDGE1", "a_port": "Ethernet26/1", "b": "DC1-BORDER-BL1", "b_port": "Ethernet34/1", "gbps": 400, "role": "peering"}, "DC1-BORDER-ISP1|eth1|DC1-BORDER-EDGE1|Ethernet29/1": {"a": "DC1-BORDER-ISP1", "a_port": "eth1", "b": "DC1-BORDER-EDGE1", "b_port": "Ethernet29/1", "gbps": 400, "role": "upstream"}, "DC1-BORDER-ISP1|eth2|DC1-BORDER-EDGE1|Ethernet30/1": {"a": "DC1-BORDER-ISP1", "a_port": "eth2", "b": "DC1-BORDER-EDGE1", "b_port": "Ethernet30/1", "gbps": 400, "role": "upstream"}, "DC1-BORDER-SL1|Ethernet25/1|DC1-SS1A|Ethernet59/1": {"a": "DC1-BORDER-SL1", "a_port": "Ethernet25/1", "b": "DC1-SS1A", "b_port": "Ethernet59/1", "gbps": 400, "role": "fabric"}, "DC1-POD01-H1|eth1|DC1-POD01-L1|Ethernet1": {"a": "DC1-POD01-H1", "a_port": "eth1", "b": "DC1-POD01-L1", "b_port": "Ethernet1", "gbps": 25, "role": "lab host"}, "DC1-POD01-L1|Ethernet49/1|DC1-POD01-S1|Ethernet1/1": {"a": "DC1-POD01-L1", "a_port": "Ethernet49/1", "b": "DC1-POD01-S1", "b_port": "Ethernet1/1", "gbps": 100, "role": "fabric"}, "DC1-POD01-S1|Ethernet49/1|DC1-SS1A|Ethernet1/1": {"a": "DC1-POD01-S1", "a_port": "Ethernet49/1", "b": "DC1-SS1A", "b_port": "Ethernet1/1", "gbps": 400, "role": "fabric"}, "DC1-POD01-S1|Ethernet50/1|DC1-SS1A|Ethernet2/1": {"a": "DC1-POD01-S1", "a_port": "Ethernet50/1", "b": "DC1-SS1A", "b_port": "Ethernet2/1", "gbps": 400, "role": "fabric"}, "DC1-POD01-S1|Ethernet51/1|DC1-SS1A|Ethernet3/1": {"a": "DC1-POD01-S1", "a_port": "Ethernet51/1", "b": "DC1-SS1A", "b_port": "Ethernet3/1", "gbps": 400, "role": "fabric"}, "DC1-POD01-S1|Ethernet52/1|DC1-SS1A|Ethernet4/1": {"a": "DC1-POD01-S1", "a_port": "Ethernet52/1", "b": "DC1-SS1A", "b_port": "Ethernet4/1", "gbps": 400, "role": "fabric"}}, "devices": {"DC1-BORDER-BL1": {"asn": 4201000001, "away": "", "cables": [{"gbps": 400, "id": "DC1-BORDER-BL1|Ethernet25/1|DC1-SS1A|Ethernet57/1", "local": "Ethernet25/1", "peer": "DC1-SS1A", "peer_port": "Ethernet57/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-BORDER-EDGE1|Ethernet25/1|DC1-BORDER-BL1|Ethernet33/1", "local": "Ethernet33/1", "peer": "DC1-BORDER-EDGE1", "peer_port": "Ethernet25/1", "role": "peering"}, {"gbps": 400, "id": "DC1-BORDER-EDGE1|Ethernet26/1|DC1-BORDER-BL1|Ethernet34/1", "local": "Ethernet34/1", "peer": "DC1-BORDER-EDGE1", "peer_port": "Ethernet26/1", "role": "peering"}], "cmds": [{"label": "Open the CLI", "text": "docker exec -it clab-dc1-path-DC1-BORDER-BL1 Cli"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/dc1-path.clab.yml --node DC1-BORDER-BL1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/dc1-path.clab.yml --node DC1-BORDER-BL1"}], "container": "clab-dc1-path-DC1-BORDER-BL1", "kind": "switch", "lo0": ["10.64.62.9"], "mgmt": ["10.200.0.19/24"], "name": "DC1-BORDER-BL1", "pod": "DC1-BORDER", "role": "border leaf", "site": "DC1", "vtep": ["10.64.63.9"]}, "DC1-BORDER-EDGE1": {"asn": 4201000007, "away": "", "cables": [{"gbps": 400, "id": "DC1-BORDER-EDGE1|Ethernet25/1|DC1-BORDER-BL1|Ethernet33/1", "local": "Ethernet25/1", "peer": "DC1-BORDER-BL1", "peer_port": "Ethernet33/1", "role": "peering"}, {"gbps": 400, "id": "DC1-BORDER-EDGE1|Ethernet26/1|DC1-BORDER-BL1|Ethernet34/1", "local": "Ethernet26/1", "peer": "DC1-BORDER-BL1", "peer_port": "Ethernet34/1", "role": "peering"}, {"gbps": 400, "id": "DC1-BORDER-ISP1|eth1|DC1-BORDER-EDGE1|Ethernet29/1", "local": "Ethernet29/1", "peer": "DC1-BORDER-ISP1", "peer_port": "eth1", "role": "upstream"}, {"gbps": 400, "id": "DC1-BORDER-ISP1|eth2|DC1-BORDER-EDGE1|Ethernet30/1", "local": "Ethernet30/1", "peer": "DC1-BORDER-ISP1", "peer_port": "eth2", "role": "upstream"}], "cmds": [{"label": "Open the CLI", "text": "docker exec -it clab-dc1-path-DC1-BORDER-EDGE1 Cli"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/dc1-path.clab.yml --node DC1-BORDER-EDGE1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/dc1-path.clab.yml --node DC1-BORDER-EDGE1"}], "container": "clab-dc1-path-DC1-BORDER-EDGE1", "kind": "switch", "lo0": ["10.64.62.15"], "mgmt": ["10.200.0.25/24"], "name": "DC1-BORDER-EDGE1", "pod": "DC1-BORDER", "role": "edge", "site": "DC1", "vtep": []}, "DC1-BORDER-ISP1": {"asn": 4201000600, "away": "", "cables": [{"gbps": 400, "id": "DC1-BORDER-ISP1|eth1|DC1-BORDER-EDGE1|Ethernet29/1", "local": "eth1", "peer": "DC1-BORDER-EDGE1", "peer_port": "Ethernet29/1", "role": "upstream"}, {"gbps": 400, "id": "DC1-BORDER-ISP1|eth2|DC1-BORDER-EDGE1|Ethernet30/1", "local": "eth2", "peer": "DC1-BORDER-EDGE1", "peer_port": "Ethernet30/1", "role": "upstream"}], "cmds": [{"label": "Open the CLI", "text": "docker exec -it clab-dc1-path-DC1-BORDER-ISP1 vtysh"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/dc1-path.clab.yml --node DC1-BORDER-ISP1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/dc1-path.clab.yml --node DC1-BORDER-ISP1"}], "container": "clab-dc1-path-DC1-BORDER-ISP1", "kind": "isp", "lo0": [], "mgmt": [], "name": "DC1-BORDER-ISP1", "pod": "DC1-BORDER", "role": "ISP router (FRR in the lab)", "site": "DC1", "vtep": []}, "DC1-BORDER-SL1": {"asn": 4201000003, "away": "", "cables": [{"gbps": 400, "id": "DC1-BORDER-SL1|Ethernet25/1|DC1-SS1A|Ethernet59/1", "local": "Ethernet25/1", "peer": "DC1-SS1A", "peer_port": "Ethernet59/1", "role": "fabric"}], "cmds": [{"label": "Open the CLI", "text": "docker exec -it clab-dc1-path-DC1-BORDER-SL1 Cli"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/dc1-path.clab.yml --node DC1-BORDER-SL1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/dc1-path.clab.yml --node DC1-BORDER-SL1"}], "container": "clab-dc1-path-DC1-BORDER-SL1", "kind": "switch", "lo0": ["10.64.62.11"], "mgmt": ["10.200.0.21/24"], "name": "DC1-BORDER-SL1", "pod": "DC1-BORDER", "role": "service leaf", "site": "DC1", "vtep": ["10.64.63.11"]}, "DC1-POD01-H1": {"asn": null, "away": "", "cables": [{"gbps": 25, "id": "DC1-POD01-H1|eth1|DC1-POD01-L1|Ethernet1", "local": "eth1", "peer": "DC1-POD01-L1", "peer_port": "Ethernet1", "role": "lab host"}], "cmds": [{"label": "Open a shell", "text": "docker exec -it clab-dc1-path-DC1-POD01-H1 sh"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/dc1-path.clab.yml --node DC1-POD01-H1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/dc1-path.clab.yml --node DC1-POD01-H1"}], "container": "clab-dc1-path-DC1-POD01-H1", "kind": "host", "lo0": [], "mgmt": [], "name": "DC1-POD01-H1", "pod": "DC1-POD01", "role": "lab test host", "site": "DC1", "vtep": []}, "DC1-POD01-L1": {"asn": 4201001001, "away": "", "cables": [{"gbps": 25, "id": "DC1-POD01-H1|eth1|DC1-POD01-L1|Ethernet1", "local": "Ethernet1", "peer": "DC1-POD01-H1", "peer_port": "eth1", "role": "lab host"}, {"gbps": 100, "id": "DC1-POD01-L1|Ethernet49/1|DC1-POD01-S1|Ethernet1/1", "local": "Ethernet49/1", "peer": "DC1-POD01-S1", "peer_port": "Ethernet1/1", "role": "fabric"}], "cmds": [{"label": "Open the CLI", "text": "docker exec -it clab-dc1-path-DC1-POD01-L1 Cli"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/dc1-path.clab.yml --node DC1-POD01-L1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/dc1-path.clab.yml --node DC1-POD01-L1"}], "container": "clab-dc1-path-DC1-POD01-L1", "kind": "switch", "lo0": ["10.64.126.5"], "mgmt": ["10.200.1.15/24"], "name": "DC1-POD01-L1", "pod": "DC1-POD01", "role": "leaf", "site": "DC1", "vtep": ["10.64.127.5"]}, "DC1-POD01-S1": {"asn": 4201001000, "away": "", "cables": [{"gbps": 100, "id": "DC1-POD01-L1|Ethernet49/1|DC1-POD01-S1|Ethernet1/1", "local": "Ethernet1/1", "peer": "DC1-POD01-L1", "peer_port": "Ethernet49/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-POD01-S1|Ethernet49/1|DC1-SS1A|Ethernet1/1", "local": "Ethernet49/1", "peer": "DC1-SS1A", "peer_port": "Ethernet1/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-POD01-S1|Ethernet50/1|DC1-SS1A|Ethernet2/1", "local": "Ethernet50/1", "peer": "DC1-SS1A", "peer_port": "Ethernet2/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-POD01-S1|Ethernet51/1|DC1-SS1A|Ethernet3/1", "local": "Ethernet51/1", "peer": "DC1-SS1A", "peer_port": "Ethernet3/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-POD01-S1|Ethernet52/1|DC1-SS1A|Ethernet4/1", "local": "Ethernet52/1", "peer": "DC1-SS1A", "peer_port": "Ethernet4/1", "role": "fabric"}], "cmds": [{"label": "Open the CLI", "text": "docker exec -it clab-dc1-path-DC1-POD01-S1 Cli"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/dc1-path.clab.yml --node DC1-POD01-S1"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/dc1-path.clab.yml --node DC1-POD01-S1"}], "container": "clab-dc1-path-DC1-POD01-S1", "kind": "switch", "lo0": ["10.64.126.1"], "mgmt": ["10.200.1.11/24"], "name": "DC1-POD01-S1", "pod": "DC1-POD01", "role": "pod spine", "site": "DC1", "vtep": []}, "DC1-SS1A": {"asn": 4201000000, "away": "", "cables": [{"gbps": 400, "id": "DC1-BORDER-BL1|Ethernet25/1|DC1-SS1A|Ethernet57/1", "local": "Ethernet57/1", "peer": "DC1-BORDER-BL1", "peer_port": "Ethernet25/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-BORDER-SL1|Ethernet25/1|DC1-SS1A|Ethernet59/1", "local": "Ethernet59/1", "peer": "DC1-BORDER-SL1", "peer_port": "Ethernet25/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-POD01-S1|Ethernet49/1|DC1-SS1A|Ethernet1/1", "local": "Ethernet1/1", "peer": "DC1-POD01-S1", "peer_port": "Ethernet49/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-POD01-S1|Ethernet50/1|DC1-SS1A|Ethernet2/1", "local": "Ethernet2/1", "peer": "DC1-POD01-S1", "peer_port": "Ethernet50/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-POD01-S1|Ethernet51/1|DC1-SS1A|Ethernet3/1", "local": "Ethernet3/1", "peer": "DC1-POD01-S1", "peer_port": "Ethernet51/1", "role": "fabric"}, {"gbps": 400, "id": "DC1-POD01-S1|Ethernet52/1|DC1-SS1A|Ethernet4/1", "local": "Ethernet4/1", "peer": "DC1-POD01-S1", "peer_port": "Ethernet52/1", "role": "fabric"}], "cmds": [{"label": "Open the CLI", "text": "docker exec -it clab-dc1-path-DC1-SS1A Cli"}, {"label": "Stop this device", "text": "containerlab stop -t <lab dir>/dc1-path.clab.yml --node DC1-SS1A"}, {"label": "Start this device", "text": "containerlab start -t <lab dir>/dc1-path.clab.yml --node DC1-SS1A"}], "container": "clab-dc1-path-DC1-SS1A", "kind": "switch", "lo0": ["10.64.62.1"], "mgmt": ["10.200.0.11/24"], "name": "DC1-SS1A", "pod": "DC1-BORDER", "role": "super spine", "site": "DC1", "vtep": []}}, "lab": "dc1-path"}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var view=document.getElementById('view'),svg=view.querySelector('svg'),panel=document.getElementById('panel');
+var W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),zoom=1;
+function setZoom(z){zoom=Math.max(.1,Math.min(3,z));svg.setAttribute('width',W*zoom);svg.setAttribute('height',H*zoom);}
+function fit(){setZoom(Math.min(1,(view.clientWidth-8)/W));}
+document.getElementById('zin').onclick=function(){setZoom(zoom*1.25)};
+document.getElementById('zout').onclick=function(){setZoom(zoom/1.25)};
+document.getElementById('zfit').onclick=fit;
+fit();
+var labdir='';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function fact(k,v){var d=el('div','fact');d.appendChild(el('b','',k));d.appendChild(el('span','',v&&v.length?v:'not in Infrahub'));return d;}
+function speed(g){return g?g+'G':'speed not in Infrahub';}
+function clear(){[].forEach.call(svg.querySelectorAll('.sel,.rel'),function(e){e.classList.remove('sel');e.classList.remove('rel');});}
+function cableEl(id){return svg.querySelector('.cable[data-cable="'+id.replace(/"/g,'\\"')+'"]');}
+function devEl(n){return svg.querySelector('.device[data-name="'+n+'"]');}
+function openPanel(){panel.classList.add('open');}
+function closePanel(){panel.classList.remove('open');clear();showHint();}
+function showHint(){panel.textContent='';panel.appendChild(el('p','hint','Tap a device to see its facts and commands, or a cable to see both ends.'));addDir();}
+function addDir(){var l=el('label','dir','Lab directory (fills the commands)');var i=document.createElement('input');i.value=labdir;i.placeholder='<lab dir>';i.oninput=function(){labdir=i.value;};l.appendChild(i);panel.appendChild(l);}
+function sub(t,dir){return t.split('<lab dir>').join(dir||'<lab dir>');}
+function cmd(label,text){var d=el('div','cmd');d.appendChild(el('div','lbl',label));var c=el('code','',sub(text,labdir));d.appendChild(c);
+ var b=el('button','','Copy');b.onclick=function(){var t=sub(text,labdir);if(navigator.clipboard)navigator.clipboard.writeText(t);else{var r=document.createRange();r.selectNode(c);getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy')}catch(e){}}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200);};
+ d.appendChild(b);return d;}
+function selectDevice(n){
+ var d=D.devices[n];if(!d)return;clear();var e=devEl(n);if(e)e.classList.add('sel');
+ d.cables.forEach(function(c){var ce=cableEl(c.id);if(ce)ce.classList.add('rel');});
+ panel.textContent='';panel.appendChild(el('button','close','×')).onclick=closePanel;
+ panel.appendChild(el('h2','',d.name));panel.appendChild(el('div','k',d.role+' · '+d.site+(d.pod?' · '+d.pod:'')));
+ var f=el('div');f.style.marginTop='8px';
+ if(d.kind!=='host'){f.appendChild(fact('AS',d.asn?String(d.asn):''));f.appendChild(fact('Loopback0',d.lo0.join(', ')));f.appendChild(fact('VTEP',d.vtep.join(', ')));}
+ f.appendChild(fact('Mgmt',d.mgmt.join(', ')));f.appendChild(fact('Container',d.container));panel.appendChild(f);
+ panel.appendChild(el('h3','','Cables ('+d.cables.length+')'));
+
+ d.cables.forEach(function(c){var b=el('button','rowbtn',c.local+' → '+c.peer+' '+c.peer_port+' · '+speed(c.gbps));b.onclick=function(){selectCable(c.id)};panel.appendChild(b);});
+ panel.appendChild(el('h3','','Commands'));
+ d.cmds.forEach(function(c){panel.appendChild(cmd(c.label,c.text));});
+ addDir();openPanel();
+}
+function selectCable(id){
+ var c=D.cables[id];if(!c)return;clear();var e=cableEl(id);if(e)e.classList.add('sel');
+ [c.a,c.b].forEach(function(n){var d=devEl(n);if(d)d.classList.add('sel');});
+ panel.textContent='';panel.appendChild(el('button','close','×')).onclick=closePanel;
+ panel.appendChild(el('h2','','Cable'));panel.appendChild(el('div','k',c.role+' · '+speed(c.gbps)));
+ [[c.a,c.a_port],[c.b,c.b_port]].forEach(function(p,i){panel.appendChild(el('h3','',i?'End B':'End A'));
+  var b=el('button','rowbtn',p[0]+' · '+p[1]);b.onclick=function(){selectDevice(p[0])};panel.appendChild(b);});
+ addDir();openPanel();
+}
+svg.addEventListener('click',function(ev){
+ var t=ev.target.closest?ev.target.closest('.device,.cable'):null;
+ if(!t){return;}
+ if(t.classList.contains('device'))selectDevice(t.getAttribute('data-name'));
+ else selectCable(t.getAttribute('data-cable'));
+});
+showHint();
+})();
+</script>
+</body></html>

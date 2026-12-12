@@ -1,0 +1,4651 @@
+{
+ "lab_name": "fullab",
+ "mgmt": {
+  "network": "fullab-mgmt",
+  "ipv4_subnet": "10.200.255.0/24",
+  "ipv4_gateway": "10.200.255.1"
+ },
+ "kinds": {
+  "arista_ceos": {
+   "image": "ceos:4.36.2F",
+   "env": {
+    "CLAB_MGMT_VRF": "MGMT"
+   }
+  },
+  "linux": {
+   "image": "quay.io/frrouting/frr:10.2.1"
+  }
+ },
+ "models": {
+  "DCS-7050CX4M-48D8": {
+   "interfaces": [
+    "Ethernet1/1",
+    "Ethernet2/1",
+    "Ethernet3/1",
+    "Ethernet4/1",
+    "Ethernet5/1",
+    "Ethernet6/1",
+    "Ethernet7/1",
+    "Ethernet8/1",
+    "Ethernet9/1",
+    "Ethernet10/1",
+    "Ethernet11/1",
+    "Ethernet12/1",
+    "Ethernet13/1",
+    "Ethernet14/1",
+    "Ethernet15/1",
+    "Ethernet16/1",
+    "Ethernet17/1",
+    "Ethernet18/1",
+    "Ethernet19/1",
+    "Ethernet20/1",
+    "Ethernet21/1",
+    "Ethernet22/1",
+    "Ethernet23/1",
+    "Ethernet24/1",
+    "Ethernet25/1",
+    "Ethernet26/1",
+    "Ethernet27/1",
+    "Ethernet28/1",
+    "Ethernet29/1",
+    "Ethernet30/1",
+    "Ethernet31/1",
+    "Ethernet32/1",
+    "Ethernet33/1",
+    "Ethernet34/1",
+    "Ethernet35/1",
+    "Ethernet36/1",
+    "Ethernet37/1",
+    "Ethernet38/1",
+    "Ethernet39/1",
+    "Ethernet40/1",
+    "Ethernet41/1",
+    "Ethernet42/1",
+    "Ethernet43/1",
+    "Ethernet44/1",
+    "Ethernet45/1",
+    "Ethernet46/1",
+    "Ethernet47/1",
+    "Ethernet48/1",
+    "Ethernet49/1",
+    "Ethernet50/1",
+    "Ethernet51/1",
+    "Ethernet52/1",
+    "Ethernet53/1",
+    "Ethernet54/1",
+    "Ethernet55/1",
+    "Ethernet56/1"
+   ]
+  },
+  "DCS-7050SX3-48YC8": {
+   "interfaces": [
+    "Ethernet1",
+    "Ethernet2",
+    "Ethernet3",
+    "Ethernet4",
+    "Ethernet5",
+    "Ethernet6",
+    "Ethernet7",
+    "Ethernet8",
+    "Ethernet9",
+    "Ethernet10",
+    "Ethernet11",
+    "Ethernet12",
+    "Ethernet13",
+    "Ethernet14",
+    "Ethernet15",
+    "Ethernet16",
+    "Ethernet17",
+    "Ethernet18",
+    "Ethernet19",
+    "Ethernet20",
+    "Ethernet21",
+    "Ethernet22",
+    "Ethernet23",
+    "Ethernet24",
+    "Ethernet25",
+    "Ethernet26",
+    "Ethernet27",
+    "Ethernet28",
+    "Ethernet29",
+    "Ethernet30",
+    "Ethernet31",
+    "Ethernet32",
+    "Ethernet33",
+    "Ethernet34",
+    "Ethernet35",
+    "Ethernet36",
+    "Ethernet37",
+    "Ethernet38",
+    "Ethernet39",
+    "Ethernet40",
+    "Ethernet41",
+    "Ethernet42",
+    "Ethernet43",
+    "Ethernet44",
+    "Ethernet45",
+    "Ethernet46",
+    "Ethernet47",
+    "Ethernet48",
+    "Ethernet49/1",
+    "Ethernet50/1",
+    "Ethernet51/1",
+    "Ethernet52/1",
+    "Ethernet53/1",
+    "Ethernet54/1",
+    "Ethernet55/1",
+    "Ethernet56/1"
+   ]
+  },
+  "DCS-7060DX5-64S": {
+   "interfaces": [
+    "Ethernet1/1",
+    "Ethernet2/1",
+    "Ethernet3/1",
+    "Ethernet4/1",
+    "Ethernet5/1",
+    "Ethernet6/1",
+    "Ethernet7/1",
+    "Ethernet8/1",
+    "Ethernet9/1",
+    "Ethernet10/1",
+    "Ethernet11/1",
+    "Ethernet12/1",
+    "Ethernet13/1",
+    "Ethernet14/1",
+    "Ethernet15/1",
+    "Ethernet16/1",
+    "Ethernet17/1",
+    "Ethernet18/1",
+    "Ethernet19/1",
+    "Ethernet20/1",
+    "Ethernet21/1",
+    "Ethernet22/1",
+    "Ethernet23/1",
+    "Ethernet24/1",
+    "Ethernet25/1",
+    "Ethernet26/1",
+    "Ethernet27/1",
+    "Ethernet28/1",
+    "Ethernet29/1",
+    "Ethernet30/1",
+    "Ethernet31/1",
+    "Ethernet32/1",
+    "Ethernet33/1",
+    "Ethernet34/1",
+    "Ethernet35/1",
+    "Ethernet36/1",
+    "Ethernet37/1",
+    "Ethernet38/1",
+    "Ethernet39/1",
+    "Ethernet40/1",
+    "Ethernet41/1",
+    "Ethernet42/1",
+    "Ethernet43/1",
+    "Ethernet44/1",
+    "Ethernet45/1",
+    "Ethernet46/1",
+    "Ethernet47/1",
+    "Ethernet48/1",
+    "Ethernet49/1",
+    "Ethernet50/1",
+    "Ethernet51/1",
+    "Ethernet52/1",
+    "Ethernet53/1",
+    "Ethernet54/1",
+    "Ethernet55/1",
+    "Ethernet56/1",
+    "Ethernet57/1",
+    "Ethernet58/1",
+    "Ethernet59/1",
+    "Ethernet60/1",
+    "Ethernet61/1",
+    "Ethernet62/1",
+    "Ethernet63/1",
+    "Ethernet64/1"
+   ]
+  },
+  "DCS-7280CR3A-24D12": {
+   "interfaces": [
+    "Ethernet1/1",
+    "Ethernet2/1",
+    "Ethernet3/1",
+    "Ethernet4/1",
+    "Ethernet5/1",
+    "Ethernet6/1",
+    "Ethernet7/1",
+    "Ethernet8/1",
+    "Ethernet9/1",
+    "Ethernet10/1",
+    "Ethernet11/1",
+    "Ethernet12/1",
+    "Ethernet13/1",
+    "Ethernet14/1",
+    "Ethernet15/1",
+    "Ethernet16/1",
+    "Ethernet17/1",
+    "Ethernet18/1",
+    "Ethernet19/1",
+    "Ethernet20/1",
+    "Ethernet21/1",
+    "Ethernet22/1",
+    "Ethernet23/1",
+    "Ethernet24/1",
+    "Ethernet25/1",
+    "Ethernet26/1",
+    "Ethernet27/1",
+    "Ethernet28/1",
+    "Ethernet29/1",
+    "Ethernet30/1",
+    "Ethernet31/1",
+    "Ethernet32/1",
+    "Ethernet33/1",
+    "Ethernet34/1",
+    "Ethernet35/1",
+    "Ethernet36/1"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "name": "DC1-BORDER-BL1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.14",
+   "startup_config": "configs/DC1-BORDER-BL1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "border_leaf"
+   }
+  },
+  {
+   "name": "DC1-BORDER-BL2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.15",
+   "startup_config": "configs/DC1-BORDER-BL2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "border_leaf"
+   }
+  },
+  {
+   "name": "DC1-BORDER-DCI1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.16",
+   "startup_config": "configs/DC1-BORDER-DCI1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "dci"
+   }
+  },
+  {
+   "name": "DC1-BORDER-DCI2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.17",
+   "startup_config": "configs/DC1-BORDER-DCI2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "dci"
+   }
+  },
+  {
+   "name": "DC1-BORDER-DMZ1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.18",
+   "startup_config": "configs/DC1-BORDER-DMZ1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "dmz"
+   }
+  },
+  {
+   "name": "DC1-BORDER-DMZ2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.19",
+   "startup_config": "configs/DC1-BORDER-DMZ2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "dmz"
+   }
+  },
+  {
+   "name": "DC1-BORDER-EDGE1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.20",
+   "startup_config": "configs/DC1-BORDER-EDGE1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "edge"
+   }
+  },
+  {
+   "name": "DC1-BORDER-EDGE2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.21",
+   "startup_config": "configs/DC1-BORDER-EDGE2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "edge"
+   }
+  },
+  {
+   "name": "DC1-BORDER-SL1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.22",
+   "startup_config": "configs/DC1-BORDER-SL1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "service_leaf"
+   }
+  },
+  {
+   "name": "DC1-BORDER-SL2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.23",
+   "startup_config": "configs/DC1-BORDER-SL2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "service_leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-L1",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.24",
+   "startup_config": "configs/DC1-POD01-L1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-L2",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.25",
+   "startup_config": "configs/DC1-POD01-L2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-L3",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.26",
+   "startup_config": "configs/DC1-POD01-L3.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-L4",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.27",
+   "startup_config": "configs/DC1-POD01-L4.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-L5",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.28",
+   "startup_config": "configs/DC1-POD01-L5.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-L6",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.29",
+   "startup_config": "configs/DC1-POD01-L6.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-L7",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.30",
+   "startup_config": "configs/DC1-POD01-L7.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-L8",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.31",
+   "startup_config": "configs/DC1-POD01-L8.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD01-S1",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.32",
+   "startup_config": "configs/DC1-POD01-S1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC1-POD01-S2",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.33",
+   "startup_config": "configs/DC1-POD01-S2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC1-POD01-S3",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.34",
+   "startup_config": "configs/DC1-POD01-S3.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC1-POD01-S4",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.35",
+   "startup_config": "configs/DC1-POD01-S4.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H1",
+    "pod": "DC1-POD01",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC1-POD02-L1",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.36",
+   "startup_config": "configs/DC1-POD02-L1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD02-L2",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.37",
+   "startup_config": "configs/DC1-POD02-L2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD02-L3",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.38",
+   "startup_config": "configs/DC1-POD02-L3.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD02-L4",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.39",
+   "startup_config": "configs/DC1-POD02-L4.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD02-L5",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.40",
+   "startup_config": "configs/DC1-POD02-L5.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD02-L6",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.41",
+   "startup_config": "configs/DC1-POD02-L6.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD02-L7",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.42",
+   "startup_config": "configs/DC1-POD02-L7.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD02-L8",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.43",
+   "startup_config": "configs/DC1-POD02-L8.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC1-POD02-S1",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.44",
+   "startup_config": "configs/DC1-POD02-S1.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC1-POD02-S2",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.45",
+   "startup_config": "configs/DC1-POD02-S2.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC1-POD02-S3",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.46",
+   "startup_config": "configs/DC1-POD02-S3.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC1-POD02-S4",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.47",
+   "startup_config": "configs/DC1-POD02-S4.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-H2",
+    "pod": "DC1-POD02",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC1-SS1A",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.48",
+   "startup_config": "configs/DC1-SS1A.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC1-SS1B",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.49",
+   "startup_config": "configs/DC1-SS1B.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC1-SS2A",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.50",
+   "startup_config": "configs/DC1-SS2A.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC1-SS2B",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.51",
+   "startup_config": "configs/DC1-SS2B.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC1-SS3A",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.52",
+   "startup_config": "configs/DC1-SS3A.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC1-SS3B",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.53",
+   "startup_config": "configs/DC1-SS3B.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC1-SS4A",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.54",
+   "startup_config": "configs/DC1-SS4A.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC1-SS4B",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.55",
+   "startup_config": "configs/DC1-SS4B.cfg",
+   "groups": {
+    "dc": "DC1",
+    "hall": "DC1-CENTRAL",
+    "pod": "DC1-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC2-BORDER-BL1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.56",
+   "startup_config": "configs/DC2-BORDER-BL1.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "border_leaf"
+   }
+  },
+  {
+   "name": "DC2-BORDER-BL2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.57",
+   "startup_config": "configs/DC2-BORDER-BL2.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "border_leaf"
+   }
+  },
+  {
+   "name": "DC2-BORDER-DCI1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.58",
+   "startup_config": "configs/DC2-BORDER-DCI1.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "dci"
+   }
+  },
+  {
+   "name": "DC2-BORDER-DCI2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.59",
+   "startup_config": "configs/DC2-BORDER-DCI2.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "dci"
+   }
+  },
+  {
+   "name": "DC2-BORDER-DMZ1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.60",
+   "startup_config": "configs/DC2-BORDER-DMZ1.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "dmz"
+   }
+  },
+  {
+   "name": "DC2-BORDER-DMZ2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.61",
+   "startup_config": "configs/DC2-BORDER-DMZ2.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "dmz"
+   }
+  },
+  {
+   "name": "DC2-BORDER-EDGE1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.62",
+   "startup_config": "configs/DC2-BORDER-EDGE1.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "edge"
+   }
+  },
+  {
+   "name": "DC2-BORDER-EDGE2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.63",
+   "startup_config": "configs/DC2-BORDER-EDGE2.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "edge"
+   }
+  },
+  {
+   "name": "DC2-BORDER-SL1",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.64",
+   "startup_config": "configs/DC2-BORDER-SL1.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "service_leaf"
+   }
+  },
+  {
+   "name": "DC2-BORDER-SL2",
+   "kind": "arista_ceos",
+   "model": "DCS-7280CR3A-24D12",
+   "mgmt_ipv4": "10.200.255.65",
+   "startup_config": "configs/DC2-BORDER-SL2.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "service_leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-L1",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.66",
+   "startup_config": "configs/DC2-POD01-L1.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-L2",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.67",
+   "startup_config": "configs/DC2-POD01-L2.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-L3",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.68",
+   "startup_config": "configs/DC2-POD01-L3.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-L4",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.69",
+   "startup_config": "configs/DC2-POD01-L4.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-L5",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.70",
+   "startup_config": "configs/DC2-POD01-L5.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-L6",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.71",
+   "startup_config": "configs/DC2-POD01-L6.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-L7",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.72",
+   "startup_config": "configs/DC2-POD01-L7.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-L8",
+   "kind": "arista_ceos",
+   "model": "DCS-7050SX3-48YC8",
+   "mgmt_ipv4": "10.200.255.73",
+   "startup_config": "configs/DC2-POD01-L8.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "leaf"
+   }
+  },
+  {
+   "name": "DC2-POD01-S1",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.74",
+   "startup_config": "configs/DC2-POD01-S1.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC2-POD01-S2",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.75",
+   "startup_config": "configs/DC2-POD01-S2.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC2-POD01-S3",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.76",
+   "startup_config": "configs/DC2-POD01-S3.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC2-POD01-S4",
+   "kind": "arista_ceos",
+   "model": "DCS-7050CX4M-48D8",
+   "mgmt_ipv4": "10.200.255.77",
+   "startup_config": "configs/DC2-POD01-S4.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-H1",
+    "pod": "DC2-POD01",
+    "role": "pod_spine"
+   }
+  },
+  {
+   "name": "DC2-SS1A",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.78",
+   "startup_config": "configs/DC2-SS1A.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC2-SS1B",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.79",
+   "startup_config": "configs/DC2-SS1B.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC2-SS2A",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.80",
+   "startup_config": "configs/DC2-SS2A.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC2-SS2B",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.81",
+   "startup_config": "configs/DC2-SS2B.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC2-SS3A",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.82",
+   "startup_config": "configs/DC2-SS3A.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC2-SS3B",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.83",
+   "startup_config": "configs/DC2-SS3B.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC2-SS4A",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.84",
+   "startup_config": "configs/DC2-SS4A.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC2-SS4B",
+   "kind": "arista_ceos",
+   "model": "DCS-7060DX5-64S",
+   "mgmt_ipv4": "10.200.255.85",
+   "startup_config": "configs/DC2-SS4B.cfg",
+   "groups": {
+    "dc": "DC2",
+    "hall": "DC2-CENTRAL",
+    "pod": "DC2-BORDER",
+    "role": "super_spine"
+   }
+  },
+  {
+   "name": "DC1-BORDER-ISP1",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.86",
+   "binds": [
+    "isp/frr/DC1-BORDER-ISP1/daemons:/etc/frr/daemons"
+   ],
+   "groups": {
+    "dc": "DC1",
+    "pod": "DC1-BORDER",
+    "role": "isp"
+   }
+  },
+  {
+   "name": "DC1-BORDER-ISP2",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.87",
+   "binds": [
+    "isp/frr/DC1-BORDER-ISP2/daemons:/etc/frr/daemons"
+   ],
+   "groups": {
+    "dc": "DC1",
+    "pod": "DC1-BORDER",
+    "role": "isp"
+   }
+  },
+  {
+   "name": "DC2-BORDER-ISP1",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.88",
+   "binds": [
+    "isp/frr/DC2-BORDER-ISP1/daemons:/etc/frr/daemons"
+   ],
+   "groups": {
+    "dc": "DC2",
+    "pod": "DC2-BORDER",
+    "role": "isp"
+   }
+  },
+  {
+   "name": "DC2-BORDER-ISP2",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.89",
+   "binds": [
+    "isp/frr/DC2-BORDER-ISP2/daemons:/etc/frr/daemons"
+   ],
+   "groups": {
+    "dc": "DC2",
+    "pod": "DC2-BORDER",
+    "role": "isp"
+   }
+  },
+  {
+   "name": "DC1-POD01-H1",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.90",
+   "groups": {
+    "dc": "DC1",
+    "pod": "DC1-POD01",
+    "role": "test-host"
+   }
+  },
+  {
+   "name": "DC1-POD02-H1",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.91",
+   "groups": {
+    "dc": "DC1",
+    "pod": "DC1-POD02",
+    "role": "test-host"
+   }
+  },
+  {
+   "name": "DC1-POD01-H2",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.254",
+   "groups": {
+    "dc": "DC1",
+    "pod": "DC1-POD01",
+    "role": "traffic-host"
+   }
+  },
+  {
+   "name": "DC1-POD01-H3",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.253",
+   "groups": {
+    "dc": "DC1",
+    "pod": "DC1-POD01",
+    "role": "traffic-host"
+   }
+  },
+  {
+   "name": "DC1-POD01-H4",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.252",
+   "groups": {
+    "dc": "DC1",
+    "pod": "DC1-POD01",
+    "role": "traffic-host"
+   }
+  },
+  {
+   "name": "DC2-POD01-H1",
+   "kind": "linux",
+   "mgmt_ipv4": "10.200.255.251",
+   "groups": {
+    "dc": "DC2",
+    "pod": "DC2-POD01",
+    "role": "traffic-host"
+   }
+  }
+ ],
+ "links": [
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet33/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet34/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet35/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE2",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet36/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE2",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet33/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet34/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet35/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE2",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet36/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE2",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet29/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP1",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet30/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP1",
+    "interface": "eth2"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet31/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP2",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet32/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP2",
+    "interface": "eth2"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE2",
+    "interface": "Ethernet29/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP1",
+    "interface": "eth3"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE2",
+    "interface": "Ethernet30/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP1",
+    "interface": "eth4"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE2",
+    "interface": "Ethernet31/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP2",
+    "interface": "eth3"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE2",
+    "interface": "Ethernet32/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP2",
+    "interface": "eth4"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L1",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L2",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L3",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L4",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L5",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L6",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L7",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S1",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L8",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L1",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L2",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L3",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L4",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L5",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L6",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L7",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S2",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L8",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L1",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L2",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L3",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L4",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L5",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L6",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L7",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S3",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L8",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L1",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L2",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L3",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L4",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L5",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L6",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L7",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-S4",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC1-POD01-L8",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L1",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L2",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L3",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L4",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet5/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L5",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet6/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet7/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet8/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet5/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet6/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet7/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet8/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L6",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L7",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S1",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L8",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L1",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L2",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L3",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L4",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet5/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L5",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet6/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet7/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet8/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet5/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet6/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet7/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet8/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L6",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L7",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S2",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L8",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L1",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L2",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L3",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L4",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet5/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L5",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet6/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet7/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet8/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet5/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet6/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet7/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet8/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L6",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L7",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S3",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L8",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L1",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L2",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L3",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L4",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet5/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L5",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet6/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet7/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet8/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet5/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet6/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet7/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet8/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L6",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L7",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-S4",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC1-POD02-L8",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL2",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL2",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL2",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL2",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL2",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL2",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL2",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-BL2",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-SL2",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet33/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-EDGE1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet34/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-EDGE1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet35/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-EDGE2",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet36/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-EDGE2",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet33/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-EDGE1",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet34/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-EDGE1",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet35/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-EDGE2",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet36/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-EDGE2",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet33/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet33/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet34/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet34/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet35/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet35/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet36/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet36/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet33/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet33/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet34/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet34/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet35/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet35/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet36/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-DCI2",
+    "interface": "Ethernet36/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-EDGE1",
+    "interface": "Ethernet29/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-ISP1",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-EDGE1",
+    "interface": "Ethernet30/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-ISP1",
+    "interface": "eth2"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-EDGE1",
+    "interface": "Ethernet31/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-ISP2",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-EDGE1",
+    "interface": "Ethernet32/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-ISP2",
+    "interface": "eth2"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-EDGE2",
+    "interface": "Ethernet29/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-ISP1",
+    "interface": "eth3"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-EDGE2",
+    "interface": "Ethernet30/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-ISP1",
+    "interface": "eth4"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-EDGE2",
+    "interface": "Ethernet31/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-ISP2",
+    "interface": "eth3"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-BORDER-EDGE2",
+    "interface": "Ethernet32/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-ISP2",
+    "interface": "eth4"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L1",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L2",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L3",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L4",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L5",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L6",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L7",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S1",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L8",
+    "interface": "Ethernet49/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L1",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L2",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L3",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L4",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L5",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L6",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L7",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S2",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L8",
+    "interface": "Ethernet50/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L1",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L2",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L3",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L4",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L5",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L6",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L7",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S3",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L8",
+    "interface": "Ethernet51/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet1/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L1",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet2/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L2",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet3/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L3",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet4/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L4",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet49/1"
+   },
+   "b": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet5/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L5",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet50/1"
+   },
+   "b": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet51/1"
+   },
+   "b": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet52/1"
+   },
+   "b": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet53/1"
+   },
+   "b": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet1/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet54/1"
+   },
+   "b": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet2/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet55/1"
+   },
+   "b": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet3/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet56/1"
+   },
+   "b": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet4/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet6/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L6",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet7/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L7",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-S4",
+    "interface": "Ethernet8/1"
+   },
+   "b": {
+    "node": "DC2-POD01-L8",
+    "interface": "Ethernet52/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL2",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1A",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL2",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS1B",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL1",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL2",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2A",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet27/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL1",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL2",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS2B",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet28/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL1",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL2",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3A",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet29/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL1",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL2",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS3B",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet30/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL1",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL2",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4A",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet31/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet57/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL1",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet58/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-BL2",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet59/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL1",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet60/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-SL2",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet61/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-SS4B",
+    "interface": "Ethernet62/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI2",
+    "interface": "Ethernet32/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-L1",
+    "interface": "Ethernet1"
+   },
+   "b": {
+    "node": "DC1-POD01-H1",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD02-L1",
+    "interface": "Ethernet1"
+   },
+   "b": {
+    "node": "DC1-POD02-H1",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-L3",
+    "interface": "Ethernet1"
+   },
+   "b": {
+    "node": "DC1-POD01-H2",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-L4",
+    "interface": "Ethernet1"
+   },
+   "b": {
+    "node": "DC1-POD01-H2",
+    "interface": "eth2"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-L5",
+    "interface": "Ethernet1"
+   },
+   "b": {
+    "node": "DC1-POD01-H3",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-POD01-L5",
+    "interface": "Ethernet2"
+   },
+   "b": {
+    "node": "DC1-POD01-H4",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC2-POD01-L1",
+    "interface": "Ethernet1"
+   },
+   "b": {
+    "node": "DC2-POD01-H1",
+    "interface": "eth1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="592" viewBox="0 0 800 592" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Build and deploy</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">From objects in Infrahub to a push on the switches</text>
+<line x1="32" y1="80" x2="768" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<rect x="40.0" y="104.0" width="720.0" height="150.0" rx="8" fill="#dfe3e8"/>
+<text x="52.0" y="122.0" font-size="11" font-weight="700" fill="#5f6b7a" text-anchor="start">Build in Infrahub</text>
+<g class="block" data-name="Objects / sites, pods, VRFs, FabricDesign"><rect x="60.0" y="144.0" width="150.0" height="84.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="135.0" y="175.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Objects</text>
+<text x="135.0" y="190.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">sites, pods, VRFs,</text>
+<text x="135.0" y="205.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">FabricDesign</text>
+</g>
+<g class="block" data-name="Generators"><rect x="240.0" y="144.0" width="150.0" height="84.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="315.0" y="190.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Generators</text>
+</g>
+<g class="block" data-name="Proposed-change checks"><rect x="420.0" y="144.0" width="150.0" height="84.0" rx="4" fill="#b4561a" filter="url(#lift)"/>
+<text x="495.0" y="183.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Proposed-change</text>
+<text x="495.0" y="198.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">checks</text>
+</g>
+<g class="block" data-name="8 role templates / to artifacts"><rect x="600.0" y="144.0" width="150.0" height="84.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="675.0" y="183.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8 role templates</text>
+<text x="675.0" y="198.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">to artifacts</text>
+</g>
+<line x1="210.0" y1="186.0" x2="232.8" y2="186.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="240.0,186.0 231.6,189.3 231.6,182.7" fill="#5e5e5e"/>
+<line x1="390.0" y1="186.0" x2="412.8" y2="186.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="420.0,186.0 411.6,189.3 411.6,182.7" fill="#5e5e5e"/>
+<line x1="570.0" y1="186.0" x2="592.8" y2="186.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="600.0,186.0 591.6,189.3 591.6,182.7" fill="#5e5e5e"/>
+<rect x="40.0" y="324.0" width="720.0" height="150.0" rx="8" fill="#dfe3e8"/>
+<text x="52.0" y="342.0" font-size="11" font-weight="700" fill="#5f6b7a" text-anchor="start">Deploy</text>
+<g class="block" data-name="Day-2 plan / waves, canary, SHA-256"><rect x="60.0" y="364.0" width="150.0" height="84.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="135.0" y="395.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Day-2 plan</text>
+<text x="135.0" y="410.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">waves, canary,</text>
+<text x="135.0" y="425.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">SHA-256</text>
+</g>
+<g class="block" data-name="Approver starts with the SHA-256"><rect x="240.0" y="364.0" width="150.0" height="84.0" rx="4" fill="#8a6d1d" filter="url(#lift)"/>
+<text x="315.0" y="403.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Approver starts</text>
+<text x="315.0" y="418.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">with the SHA-256</text>
+</g>
+<g class="block" data-name="Push wave by wave"><rect x="420.0" y="364.0" width="150.0" height="84.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="495.0" y="410.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Push wave by wave</text>
+</g>
+<line x1="210.0" y1="406.0" x2="232.8" y2="406.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="240.0,406.0 231.6,409.3 231.6,402.7" fill="#5e5e5e"/>
+<line x1="390.0" y1="406.0" x2="412.8" y2="406.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="420.0,406.0 411.6,409.3 411.6,402.7" fill="#5e5e5e"/>
+<line x1="675.0" y1="254.0" x2="675.0" y2="316.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="675.0,324.0 671.7,315.6 678.3,315.6" fill="#5e5e5e"/>
+<line x1="40.0" y1="500.0" x2="760.0" y2="500.0" stroke="#c9ced6"/>
+<rect x="40.0" y="516.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="80.0" y="527.0" font-size="9.5" fill="#1f2933">data or push</text>
+<rect x="180.1" y="516.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="220.1" y="527.0" font-size="9.5" fill="#1f2933">generated</text>
+<rect x="303.7" y="516.0" width="26" height="14" rx="2" fill="#b4561a"/>
+<text x="343.7" y="527.0" font-size="9.5" fill="#1f2933">check</text>
+<rect x="405.3" y="516.0" width="26" height="14" rx="2" fill="#5b3fa0"/>
+<text x="445.3" y="527.0" font-size="9.5" fill="#1f2933">artifact</text>
+<rect x="523.3" y="516.0" width="26" height="14" rx="2" fill="#8a6d1d"/>
+<text x="563.3" y="527.0" font-size="9.5" fill="#1f2933">decision</text>
+<line x1="32" y1="556" x2="768" y2="556" stroke="#c9ced6"/>
+<text x="32" y="576" font-size="9.5" fill="#5f6b7a">Olive: a person decides.</text>
+</svg>

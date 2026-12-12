@@ -1,0 +1,87 @@
+# cEOS 4.36.2F, `show running-config section maintenance` around the end of a maintenance with
+# `maintenance / unit System / quiesce` + `no quiesce`. Raw replies of one lab run
+# (run-ceos-onboot-cleanup.d, CR stripped; a lab bring-up saw the same stanza on 68 of 72 switches):
+#   rendered        shapes.txt [boot1] section maintenance: the rendered lines after a boot (no unit System stanza)
+#   after-pair      diffs-B.txt, after try B (quiesce + no quiesce): an empty `   unit System` stanza is left
+#   after-no-unit   diffs-D.txt, after try D (`maintenance / no unit System`): the stanza is gone
+#   after-default   diffs-E.txt, after try E (`maintenance / default unit System`): the stanza is gone too
+#   after-e-units   after.json, `show maintenance units System | json` at the end of the run: state active,
+#                   onBootMaintenance false
+# summary lines of that run: try B/D/E -> errors 0; unit System line after B 1, after D 0, after E 0.
+### [rendered] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+### [after-pair] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+   !
+   unit System
+### [after-no-unit] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+### [after-default] show running-config section maintenance
+maintenance
+   profile bgp FABRIC-BOOT
+      initiator route-map FABRIC-BOOT inout
+   profile bgp FABRIC-BOOT default
+   profile unit FABRIC-BOOT default
+   !
+   profile unit FABRIC-BOOT
+      on-boot duration 2400
+### [after-e-units] show maintenance units System | json
+{
+    "maintenanceUnits": {
+        "System": {
+            "origin": "builtin",
+            "state": "active",
+            "adminState": "active",
+            "bgpGroups": [
+                "AllBgpNeighborVrf-default"
+            ],
+            "interfaceGroups": [
+                "AllEthernetInterface"
+            ],
+            "timeOfStateChange": 1793594312.5327184,
+            "unitProfile": "FABRIC-BOOT",
+            "onBootMaintenance": false,
+            "history": [
+                {
+                    "eventInfo": "old state: 'maintenanceModeExit' to new state: 'active'",
+                    "timeStamp": 1793594312.5327191
+                },
+                {
+                    "eventInfo": "old state: 'underMaintenance' to new state: 'maintenanceModeExit'",
+                    "timeStamp": 1793594312.5243542
+                },
+                {
+                    "eventInfo": "old state: 'maintenanceModeEnter' to new state: 'underMaintenance'",
+                    "timeStamp": 1793594293.1972675
+                },
+                {
+                    "eventInfo": "old state: 'active' to new state: 'maintenanceModeEnter'",
+                    "timeStamp": 1793594291.4254246
+                }
+            ],
+            "intfsViolatingTrafficThreshold": [],
+            "totalIntfTrafficViolations": 0
+        }
+    }
+}

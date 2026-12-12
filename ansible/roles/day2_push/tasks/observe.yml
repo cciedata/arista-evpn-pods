@@ -1,0 +1,24 @@
+---
+# Read the session table and set day2_obs_readable, day2_obs_names, day2_obs_pending (mirrors push.py _sessions/_has_timer).
+- name: Read the session table
+  arista.eos.eos_command:
+    commands:
+      - command: show configuration sessions
+        output: json
+  register: day2_obs
+  ignore_errors: true
+
+- name: Check the shape of the session table reply
+  ansible.builtin.set_fact:
+    day2_obs_readable: >-
+      {{ not (day2_obs.failed | default(false))
+         and (day2_obs.stdout | default([])) | length > 0
+         and day2_obs.stdout[0] is mapping
+         and day2_obs.stdout[0].sessions is defined
+         and day2_obs.stdout[0].sessions is mapping }}
+
+- name: List sessions, uncommitted sessions and the session holding a commit timer
+  ansible.builtin.set_fact:
+    day2_obs_names: "{{ day2_obs.stdout[0].sessions.keys() | list if day2_obs_readable | bool else [] }}"
+    day2_obs_uncommitted: "{{ (day2_obs.stdout[0].sessions | dict2items | selectattr('value', 'mapping') | selectattr('value.state', 'defined') | selectattr('value.state', 'equalto', 'pending') | map(attribute='key') | list) if day2_obs_readable | bool else [] }}"
+    day2_obs_pending: "{{ [day2_obs.stdout[0].commitTimerSessionName] if (day2_obs_readable | bool and day2_obs.stdout[0].commitTimerSessionName is defined and day2_obs.stdout[0].commitTimerSessionName not in [none, '']) else [] }}"

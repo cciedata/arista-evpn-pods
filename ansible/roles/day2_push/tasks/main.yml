@@ -1,0 +1,302 @@
+---
+# Refusals come first, before anything is loaded: a refused host never creates or aborts a session.
+- name: Refuse when a required input is missing or invalid
+  ansible.builtin.assert:
+    that:
+      - day2_intended_config is defined
+      - day2_session_prefix is defined
+      - day2_commit_timer is defined
+      - day2_session_prefix is match('^[A-Za-z0-9_-]+$')
+      - day2_commit_timer is match('^\d{1,2}:[0-5]\d:[0-5]\d$')
+      - day2_commit_timer is not match('^0{1,2}:00:00$')
+    fail_msg: "refused: bad or missing day2_intended_config / day2_session_prefix / day2_commit_timer (timer must be hh:mm:ss and not 00:00:00)"
+
+- name: Read the intended config on the controller
+  no_log: true
+  ansible.builtin.set_fact:
+    day2_lines: "{{ lookup('ansible.builtin.file', day2_intended_config).splitlines() | map('regex_replace', '\\s+$', '') | reject('equalto', '') | list }}"
+
+- name: Drop the config file's final 'end' terminator (the session adds its own)
+  no_log: true
+  ansible.builtin.set_fact:
+    day2_lines: "{{ day2_lines[:-1] if (day2_lines | length > 0 and (day2_lines | last) | lower == 'end') else day2_lines }}"
+
+#
+- name: Turn each RCF code block into one command with multi-line input
+  no_log: true
+  ansible.builtin.set_fact:
+    day2_cmds: "{{ day2_lines | day2_load_commands }}"
+
+- name: Check the intended config
+  no_log: true
+  ansible.builtin.set_fact:
+    day2_cfg_nonempty: "{{ day2_lines | length > 0 }}"
+    day2_cfg_breakers: "{{ day2_cmds | reject('mapping') | map('trim') | map('lower') | select('in', ['end', 'abort', 'commit', 'exit']) | list }}"
+    day2_cfg_has_mgmt: "{{ day2_lines | map('trim') | select('match', '(?i)^management api http-commands\\s*$') | list | length > 0 }}"
+
+- name: Name the session and reset the state flags
+  ansible.builtin.set_fact:
+    day2_session: "{{ day2_session_prefix }}-{{ now(utc=true).strftime('%Y%m%d%H%M%S') }}-{{ '%04x' | format(65536 | random) }}"
+    day2_loaded: false
+    day2_timer_started: false
+    day2_handled: false
+    day2_msg: ""
+
+- name: Refuse an intended config that is empty or has session-control lines
+  ansible.builtin.assert:
+    that:
+      - day2_cfg_nonempty | bool
+      - day2_cfg_breakers | length == 0
+    fail_msg: "refused: intended config is empty or has session-control lines {{ day2_cfg_breakers }}"
+
+- name: Refuse an intended config without a management api http-commands block
+  ansible.builtin.assert:
+    that: day2_cfg_has_mgmt | bool
+    fail_msg: "refused: intended config has no 'management api http-commands' block; full replace would cut eAPI"
+
+- name: Read the session table before loading anything
+  ansible.builtin.include_tasks: observe.yml
+
+- name: Refuse when the session table is unreadable or has an unexpected shape
+  ansible.builtin.assert:
+    that: day2_obs_readable | bool
+    fail_msg: "refused: cannot read 'show configuration sessions' or unexpected reply shape; nothing loaded"
+
+- name: Refuse when a session on the switch has a pending commit timer
+  ansible.builtin.assert:
+    that: day2_obs_pending | length == 0
+    fail_msg: "refused: sessions with a pending commit timer on the switch: {{ day2_obs_pending }}"
+
+# A full replace drops the drain lines: a switch left drained (failed upgrade or drain, on-boot window) would be
+# silently undrained, so it is refused and nothing is loaded.
+- name: Read the maintenance state before loading anything
+  ansible.builtin.include_tasks: maintenance.yml
+
+- name: Refuse when a maintenance unit is not active
+  ansible.builtin.assert:
+    that: day2_maint_blockers | length == 0
+    fail_msg: "refused: not out of maintenance: {{ day2_maint_blockers }}; nothing pushed (a full replace would undrain it), end the maintenance first"
+
+# The SSL profile names certificate files that this play does not deliver; loading it on a switch without them makes
+# the profile invalid and eAPI stops answering.
+- name: Read the eAPI certificate files on the switch before loading anything
+  ansible.builtin.include_tasks: tls_files.yml
+
+- name: Refuse when the config names eAPI certificate files the switch does not have
+  ansible.builtin.assert:
+    that: day2_tls_absent | length == 0
+    fail_msg: >-
+      refused: the intended config names eAPI certificate files missing on the switch: {{ day2_tls_absent }};
+      nothing loaded. Deliver them first with the Python push (lab/day2/nornir_run.py with --vault-addr), or with
+      --bootstrap-tls for a switch that still serves its self-signed certificate.
+
+- name: Push through a configure session
+  block:
+    - name: Remember that a session is being created
+      ansible.builtin.set_fact:
+        day2_loaded: true
+
+    # eos_command sends command strings only; an RCF code block needs one eAPI command with "input" (arista.eos
+    # passes input only for banners), so this one call posts to eAPI directly with the same host and login.
+    - name: Load the intended config into a new session (full replace)
+      no_log: true
+      connection: local
+      ansible.builtin.uri:
+        url: "https://{{ ansible_host }}:{{ ansible_httpapi_port | default(443) }}/command-api"
+        method: POST
+        url_username: "{{ ansible_user }}"
+        url_password: "{{ ansible_password }}"
+        force_basic_auth: true
+        validate_certs: "{{ ansible_httpapi_validate_certs }}"
+        body_format: json
+        body:
+          jsonrpc: "2.0"
+          method: runCmds
+          id: "{{ day2_session }}"
+          params:
+            version: 1
+            format: json
+            cmds: "{{ ['enable', 'configure session ' ~ day2_session, 'rollback clean-config'] + day2_cmds + ['end'] }}"
+      register: day2_load
+      failed_when: false  # eAPI can answer a refused command with a non-200 status; the next task reports its error
+
+    - name: Fail when eAPI refused a command of the load
+      ansible.builtin.fail:
+        msg: >-
+          load failed: HTTP {{ day2_load.status | default('none') }} {{ day2_load.msg | default('') }};
+          eAPI error {{ day2_load.json.error.code | default('none') }}: {{ day2_load.json.error.message | default('') }}
+      when: day2_load.status | default(0) != 200 or day2_load.json is not defined or day2_load.json.error is defined
+
+    - name: Read the session diff
+      arista.eos.eos_command:
+        commands:
+          - command: "show session-config named {{ day2_session }} diffs"
+            output: text
+      register: day2_diff
+
+    - name: Abort when there is no diff
+      arista.eos.eos_command:
+        commands: ["configure session {{ day2_session }} abort"]
+      when: day2_diff.stdout[0] | trim == ''
+
+    - name: Report no change
+      ansible.builtin.debug:
+        msg: "no-change: session {{ day2_session }} aborted"
+      when: day2_diff.stdout[0] | trim == ''
+
+    - name: Stop this host when there is no diff
+      ansible.builtin.meta: end_host
+      when: day2_diff.stdout[0] | trim == ''
+
+    - name: Abort on dry run
+      arista.eos.eos_command:
+        commands: ["configure session {{ day2_session }} abort"]
+      when: day2_dry_run | bool
+
+    - name: Show the diff on dry run
+      ansible.builtin.debug:
+        msg: "dry-run: session {{ day2_session }} aborted; diff:\n{{ day2_diff.stdout[0] }}"
+      when: day2_dry_run | bool
+
+    - name: Stop this host on dry run
+      ansible.builtin.meta: end_host
+      when: day2_dry_run | bool
+
+    - name: Commit with a timer
+      block:
+        - name: Commit timer call
+          arista.eos.eos_command:
+            commands:
+              - "configure session {{ day2_session }}"
+              - "commit timer {{ day2_commit_timer }}"
+        - name: Remember that the timer is running
+          ansible.builtin.set_fact:
+            day2_timer_started: true
+            day2_verify_ok: false
+      rescue:
+        - name: Keep the error of the commit timer call
+          ansible.builtin.set_fact:
+            day2_err: "{{ ansible_failed_result.msg | default('no message') }}"
+            day2_handled: true
+        - name: Observe the session after the failed commit timer call
+          ansible.builtin.include_tasks: observe.yml
+        - name: Abort only a session observed uncommitted
+          arista.eos.eos_command:
+            commands: ["configure session {{ day2_session }} abort"]
+          register: day2_abort_t
+          ignore_errors: true
+          when:
+            - day2_obs_readable | bool
+            - day2_session in day2_obs_uncommitted
+        - name: Fail with the observed outcome of the commit timer call
+          ansible.builtin.fail:
+            msg: >-
+              commit timer call failed: {{ day2_err }};
+              {% if not (day2_obs_readable | bool) %}unknown-check-session: session state could not be read, session {{ day2_session }} not aborted, check the switch
+              {% elif day2_session in day2_obs_pending %}unknown-check-session: session {{ day2_session }} shows a pending timer (timer pending), not aborted, check the switch
+              {% elif day2_session not in day2_obs_names %}unknown-check-session: session {{ day2_session }} not listed, check the switch
+              {% elif day2_session not in day2_obs_uncommitted %}unknown-check-session: session {{ day2_session }} is neither pending nor holding the timer, check the switch
+              {% elif day2_abort_t is failed %}session observed uncommitted, ABORT FAILED, session {{ day2_session }} may still be pending
+              {% else %}session observed uncommitted, session {{ day2_session }} aborted{% endif %}
+
+    - name: Verify the switch
+      block:
+        - name: Verify eAPI reaches the switch
+          arista.eos.eos_command:
+            commands: ["show version"]
+        - name: Run the verify commands from inventory
+          arista.eos.eos_command:
+            commands: "{{ day2_verify_commands }}"
+          when: day2_verify_commands | length > 0
+        - name: Mark verify passed
+          ansible.builtin.set_fact:
+            day2_verify_ok: true
+      rescue:
+        - name: Mark verify failed
+          ansible.builtin.set_fact:
+            day2_verify_ok: false
+
+    - name: Fail the host when verify did not pass
+      ansible.builtin.fail:
+        msg: "verify failed; session {{ day2_session }} not confirmed, commit timer {{ day2_commit_timer }} was started and rollback has not been observed, check the switch"
+      when: not (day2_verify_ok | bool)
+
+    - name: Confirm the session
+      block:
+        - name: Confirm call
+          arista.eos.eos_command:
+            commands: ["configure session {{ day2_session }} commit"]
+          when: day2_verify_ok | bool
+      rescue:
+        - name: Keep the error of the confirm call
+          ansible.builtin.set_fact:
+            day2_err: "{{ ansible_failed_result.msg | default('no message') }}"
+            day2_handled: true
+        - name: Observe the session after the failed confirm call
+          ansible.builtin.include_tasks: observe.yml
+        - name: Report confirmed when the switch shows the session committed
+          ansible.builtin.debug:
+            msg: "confirmed: confirm call reported {{ day2_err }} but session {{ day2_session }} is listed with no pending timer"
+          when:
+            - day2_obs_readable | bool
+            - day2_session in day2_obs_names
+            - day2_session not in day2_obs_pending
+        - name: Fail unless the switch shows the session committed
+          ansible.builtin.fail:
+            msg: >-
+              confirm call failed: {{ day2_err }};
+              {% if not (day2_obs_readable | bool) %}unknown-check-session: session state could not be read, check the switch
+              {% elif day2_session in day2_obs_pending %}failed: session {{ day2_session }} still shows a pending timer, not confirmed
+              {% else %}unknown-check-session: session {{ day2_session }} not listed, check the switch{% endif %}
+          when: >-
+            not (day2_obs_readable | bool) or day2_session in day2_obs_pending or day2_session not in day2_obs_names
+
+    # A session commit changes running-config only; without a save a reload brings the old config back (lab: DC2-POD01-L8
+    # rebooted with its old storm-control). Same as lab/day2/push.py: save, then startup must equal running.
+    - name: Save and check startup-config
+      block:
+        - name: Save the running-config to startup-config
+          arista.eos.eos_command:
+            commands: ["copy running-config startup-config"]
+          when: day2_verify_ok | bool
+        - name: Read the startup-config diff against running-config
+          arista.eos.eos_command:
+            commands:
+              - command: "show running-config diffs"
+                output: text
+          register: day2_startup_diff
+        - name: Fail when startup-config differs from running-config
+          ansible.builtin.fail:
+            msg: "startup-config differs from running-config after the save:\n{{ day2_startup_diff.stdout[0] | trim }}"
+          when: day2_startup_diff.stdout[0] | trim != ''
+        - name: Report pushed
+          ansible.builtin.debug:
+            msg: "pushed: session {{ day2_session }} confirmed, saved to startup-config, startup equals running"
+      rescue:
+        - name: Keep the error of the save or the startup check
+          ansible.builtin.set_fact:
+            day2_err: "{{ ansible_failed_result.msg | default('no message') }}"
+            day2_handled: true
+        - name: Fail with the outcome of the save or the startup check
+          ansible.builtin.fail:
+            msg: "failed: session {{ day2_session }} confirmed and running, but the startup-config save or check failed: {{ day2_err }}; a reload may load the old config, check the switch"
+  rescue:
+    - name: Abort the session when it failed before the timer started
+      arista.eos.eos_command:
+        commands: ["configure session {{ day2_session }} abort"]
+      register: day2_abort
+      ignore_errors: true
+      when:
+        - day2_loaded | bool
+        - not (day2_timer_started | bool)
+        - not (day2_handled | bool)
+
+    - name: Fail the host with the real outcome
+      ansible.builtin.fail:
+        msg: >-
+          {% if day2_handled | bool %}push failed on session {{ day2_session }}, see the preceding message
+          {% else %}push failed on session {{ day2_session }}: {{ ansible_failed_result.msg | default('no message') }};
+          {% if day2_timer_started | bool %}commit timer {{ day2_commit_timer }} was started, not confirmed, check the switch
+          {% elif day2_abort is skipped %}no abort run
+          {% elif day2_abort is failed %}ABORT FAILED, session may still be pending
+          {% else %}session aborted{% endif %}{% endif %}

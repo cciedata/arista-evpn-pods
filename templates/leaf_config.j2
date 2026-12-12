@@ -1,0 +1,367 @@
+{# Leaf (server leaf of an ESI pair) EOS startup-config, rendered from queries/leaf_config.gql.
+   Strict: every value comes from the query; a missing, null or empty value stops the render.
+   Underlay: unnumbered eBGP over IPv6 link-local, IPv4 routes with IPv6 next hops (RFC 5549).
+   Overlay: EVPN to the Loopback0 of every cabled neighbor; VXLAN with ingress replication; server ports in ESI all-active port-channels.
+   Secrets are never rendered: __VAULT_INCLUDE_AAA_SECRETS__ is replaced by the Day-2 push from the vault.
+   Lines marked "not yet confirmed on cEOS" have not been checked on a booted cEOS. #}
+{# ---------------------------------------------------------------- strict helpers #}
+{% macro req(v) %}{% if v is none or (v is string and v == "") %}{{ missing_value_in_infrahub }}{% else %}{{ v }}{% endif %}{% endmacro %}
+{% macro touch(v) %}{% if v is undefined %}{{ v }}{% endif %}{% endmacro %}
+{% macro flag(v) %}{% if v is none %}{{ missing_value_in_infrahub }}{% elif v %}1{% endif %}{% endmacro %}
+{% macro fail(why) %}{{ why ~ render_stopped }}{% endmacro %}
+{% macro one(edges, why) %}{% if edges | length != 1 %}{{ fail(why) }}{% endif %}{% endmacro %}
+{# ---------------------------------------------------------------- IPv4 arithmetic without filters #}
+{% macro ip_int(a) %}{% set o = a.split("/")[0].split(".") %}{{ ((o[0] | int * 256 + o[1] | int) * 256 + o[2] | int) * 256 + o[3] | int }}{% endmacro %}
+{% macro int_ip(n) %}{% set n = n | int %}{{ n // 256 ** 3 }}.{{ n // 256 ** 2 % 256 }}.{{ n // 256 % 256 }}.{{ n % 256 }}{% endmacro %}
+{% macro host(prefix, offset) %}{% set size = 2 ** (32 - prefix.split("/")[1] | int) %}{% set off = req(offset) | int %}{% if off < 1 or off >= size - 1 %}{{ fail("host offset outside the subnet") }}{% endif %}{{ int_ip((ip_int(prefix) | int // size) * size + off) }}{% endmacro %}
+{% macro nat_key(s) %}{% set ns = namespace(out="", num="") %}{% for ch in s %}{% if ch.isdigit() %}{% set ns.num = ns.num ~ ch %}{% else %}{% if ns.num %}{% set ns.out = ns.out ~ ("%06d" % (ns.num | int)) %}{% set ns.num = "" %}{% endif %}{% set ns.out = ns.out ~ ch %}{% endif %}{% endfor %}{% if ns.num %}{% set ns.out = ns.out ~ ("%06d" % (ns.num | int)) %}{% endif %}{{ ns.out }}{% endmacro %}
+{% macro addr(intf) %}{{ one(intf.ip_addresses.edges, "one address expected") }}{{ req(intf.ip_addresses.edges[0].node.address.value) }}{% endmacro %}
+{# Cable peer of a fabric port: "<device>|<port>|<ASN>|<Loopback0 IP>"; both cable ends are checked #}
+{% macro peer(intf, me) %}{% set ns = namespace(rows=[]) %}{% if intf.connector.node is none %}{{ fail("no cable on fabric port " ~ intf.name.value) }}{% endif %}{% for e in intf.connector.node.connected_endpoints.edges | map(attribute="node") %}{% set dn = e.device.node %}{{ one(dn.loopback0.edges, "Loopback0 of " ~ dn.name.value) }}{% set lo = addr(dn.loopback0.edges[0].node).split("/")[0] %}{% set row = [req(dn.name.value), req(e.name.value), req(dn.asn.node.asn.value), lo] %}{% if row[0] == me %}{% if row[1] != intf.name.value %}{{ fail("cable end mismatch") }}{% endif %}{% else %}{% set ns.rows = ns.rows + [row | join("|")] %}{% endif %}{% endfor %}{{ one(ns.rows, "one cable peer expected on " ~ intf.name.value) }}{{ ns.rows[0] }}{% endmacro %}
+{# ---------------------------------------------------------------- values from the query #}
+{% set dev = data.DcimDevice.edges[0].node %}
+{% set chk = one(data.DcimDevice.edges, "one device expected") %}
+{% set d = data.FabricDesign.edges[0].node %}
+{% set chk = one(data.FabricDesign.edges, "one FabricDesign expected") %}
+{% set me = req(dev.name.value) %}
+{% if req(dev.role.value) != "leaf" %}{{ fail("leaf template on a " ~ dev.role.value) }}{% endif %}
+{% if req(d.bum_replication.value) != "ingress" %}{{ fail("only ingress replication is implemented") }}{% endif %}
+{% if req(d.server_homing.value) != "esi_all_active" %}{{ fail("only ESI all-active homing is implemented") }}{% endif %}
+{% if req(d.underlay_addressing.value) != "ipv6_link_local" %}{{ fail("only the unnumbered underlay is implemented") }}{% endif %}
+{% set mgmt_vrf = req(d.mgmt_vrf.value) %}
+{% set pg_u = req(d.underlay_peer_group.value) %}
+{% set pg_o = req(d.overlay_peer_group.value) %}
+{% set asn = req(dev.asn.node.asn.value) | int %}
+{% set dc_index = req(dev.site.node.dc_index.value) | int %}
+{% set pod_index = req(dev.pod.node.pod_index.value) | int %}
+{% set chk = one(dev.loopback0.edges, "Loopback0 expected") %}
+{% set chk = one(dev.vtep.edges, "Loopback1 (VTEP) expected") %}
+{% set lo0 = dev.loopback0.edges[0].node %}
+{% set vtep = dev.vtep.edges[0].node %}
+{% set router_id = addr(lo0).split("/")[0] %}
+{% set lo0_name = req(lo0.name.value) %}
+{% set vtep_name = req(vtep.name.value) %}
+{% set vtep_addr = addr(vtep) %}
+{# ESI pair index from the ASN offset n (pair q = (n - 1) div 2) #}
+{% set n = asn - (req(d.asn_range_first.value) | int + dc_index * req(d.asn_dc_stride.value) | int + pod_index * req(d.asn_pod_stride.value) | int) %}
+{% if n < 1 %}{{ fail("leaf ASN offset below 1") }}{% endif %}
+{% set pair_index = (n - 1) // 2 %}
+{% set server_ports = d.leaf_server_ports.value %}
+{% if server_ports | length < 1 %}{{ fail("leaf_server_ports is empty") }}{% endif %}
+{# Interfaces, sorted by name in natural order #}
+{% set ns = namespace(keyed=[]) %}
+{% for i in dev.interfaces.edges | map(attribute="node") %}{% set ns.keyed = ns.keyed + [[nat_key(req(i.name.value)), i]] %}{% endfor %}
+{% set interfaces = ns.keyed | sort(attribute="0") | map(attribute="1") | list %}
+{% set physical = interfaces | selectattr("__typename", "equalto", "InterfacePhysical") | list %}
+{% set virtual = interfaces | selectattr("__typename", "equalto", "InterfaceVirtual") | list %}
+{% if physical | length + virtual | length != interfaces | length %}{{ fail("unknown interface kind") }}{% endif %}
+{% set mgmt = physical | selectattr("role.value", "equalto", "management") | list %}
+{% set chk = one(mgmt, "one management port expected") %}
+{# Segments of the pod and their VRFs #}
+{% set sg = namespace(keyed=[], vrfs=[]) %}
+{% for s in dev.pod.node.segments.edges | map(attribute="node") %}{% set sg.keyed = sg.keyed + [["%06d" % (req(s.vlan_id.value) | int), s]] %}{% set row = [req(s.vrf.node.name.value), req(s.vrf.node.l3_vni.value) | int] %}{% if row not in sg.vrfs %}{% set sg.vrfs = sg.vrfs + [row] %}{% endif %}{% endfor %}
+{# Stretched segments spanning the pod: flag, DC, range and L2 VNI scheme re-checked here #}
+{% set st_first = req(d.stretch_vlan_first.value) | int %}
+{% set st_last = req(d.stretch_vlan_last.value) | int %}
+{% set st_base = dc_index * req(d.l2_vni_dc_stride.value) | int + req(d.stretch_vni_offset.value) | int %}
+{% for s in dev.pod.node.stretched_segments.edges | map(attribute="node") %}
+{% set vlan = req(s.vlan_id.value) | int %}
+{% if not flag(s.stretched.value) %}{{ fail("segment spanning pods without the stretched flag: " ~ s.name.value) }}{% endif %}
+{% if req(s.site.node.dc_index.value) | int != dc_index %}{{ fail("stretched segment of another DC: " ~ s.name.value) }}{% endif %}
+{% if vlan < st_first or vlan > st_last %}{{ fail("stretched segment outside the stretch range: " ~ s.name.value) }}{% endif %}
+{% if req(s.l2_vni.value) | int != st_base + vlan %}{{ fail("stretched L2 VNI off the scheme: " ~ s.name.value) }}{% endif %}
+{% set sg.keyed = sg.keyed + [["%06d" % vlan, s]] %}{% set row = [req(s.vrf.node.name.value), req(s.vrf.node.l3_vni.value) | int] %}{% if row not in sg.vrfs %}{% set sg.vrfs = sg.vrfs + [row] %}{% endif %}
+{% endfor %}
+{% if sg.keyed | map(attribute="0") | unique | list | length != sg.keyed | length %}{{ fail("a VLAN twice in the pod") }}{% endif %}
+{% set segments = sg.keyed | sort(attribute="0") | map(attribute="1") | list %}
+{% if segments | length < 1 %}{{ fail("no segments in the pod") }}{% endif %}
+{% set vrfs = sg.vrfs | sort(attribute="0") %}
+{% if vrfs | map(attribute="0") | unique | list | length != vrfs | length %}{{ fail("a VRF with two L3 VNIs") }}{% endif %}
+{% set vlan_list = segments | map(attribute="vlan_id.value") | map("string") | join(",") %}
+hostname {{ me }}
+!
+service routing protocols model multi-agent
+!
+spanning-tree mode {{ req(d.leaf_spanning_tree_mode.value) }}
+spanning-tree mst 0 priority {{ req(d.leaf_spanning_tree_priority.value) }}
+!
+{# TACACS+ for logins, local break-glass account. Hosts are rendered without a key:
+   the vault lines that replace __VAULT_INCLUDE_AAA_SECRETS__ carry `tacacs-server key 0 <key>` and the break-glass
+   user. With no server in Infrahub nothing TACACS-related is rendered and logins are local. #}
+{% set tacacs_group = req(d.tacacs_server_group.value) %}
+{% set tacacs = d.tacacs_servers.value | list %}
+{% if tacacs | unique | list | length != tacacs | length %}{{ fail("duplicate TACACS+ server") }}{% endif %}
+{% if tacacs | length > 0 %}
+ip tacacs vrf {{ mgmt_vrf }} source-interface {{ req(mgmt[0].name.value) }}
+!
+{% for s in tacacs %}
+tacacs-server host {{ req(s) }} vrf {{ mgmt_vrf }}
+{% endfor %}
+!
+aaa group server tacacs+ {{ tacacs_group }}
+{% for s in tacacs %}
+   server {{ s }} vrf {{ mgmt_vrf }}
+{% endfor %}
+!
+aaa authentication login default group {{ tacacs_group }} local
+aaa authorization exec default group {{ tacacs_group }} local
+{% else %}
+aaa authentication login default local
+aaa authorization exec default local
+{% endif %}
+!
+__VAULT_INCLUDE_AAA_SECRETS__
+!
+{% if (d.ntp_servers.value | length) + (d.name_servers.value | length) + (d.syslog_servers.value | length) > 0 %}
+{% for s in d.ntp_servers.value %}
+ntp server vrf {{ mgmt_vrf }} {{ req(s) }}
+{% endfor %}
+{% for s in d.name_servers.value %}
+ip name-server vrf {{ mgmt_vrf }} {{ req(s) }}
+{% endfor %}
+{% for s in d.syslog_servers.value %}
+logging vrf {{ mgmt_vrf }} host {{ req(s) }}
+{% endfor %}
+!
+{% endif %}
+{% for s in segments %}
+vlan {{ s.vlan_id.value }}
+   name {{ req(s.name.value) }}
+!
+{% endfor %}
+vrf instance {{ mgmt_vrf }}
+!
+{% for v in vrfs %}
+vrf instance {{ v[0] }}
+!
+{% endfor %}
+{# Server port-channels: ESI all-active, LACP, trunk of the pod VLANs #}
+{% set esi_prefix = req(d.esi_short_prefix.value) | int %}
+{# LACP rate of the access members: EOS member command `lacp timer fast|normal` #}
+{% set lacp_rate = req(d.access_lacp_rate.value) %}
+{% if lacp_rate not in ["fast", "normal"] %}{{ fail("access_lacp_rate must be fast or normal (EOS lacp timer), got " ~ lacp_rate) }}{% endif %}
+{% for i in physical if i.role.value == "access" %}
+{% if i.name.value not in server_ports %}{{ fail(i.name.value ~ " is not a leaf server port") }}{% endif %}
+{% set j = server_ports.index(i.name.value) + 1 %}
+{% set b = [esi_prefix, dc_index, pod_index // 256, pod_index % 256, pair_index, j] %}
+{% if b | max >= 256 %}{{ fail("ESI field above one byte") }}{% endif %}
+{% set hn = namespace(hx=[]) %}
+{% for x in b %}{% set hn.hx = hn.hx + ["%02x" % x] %}{% endfor %}
+{% set hx = hn.hx %}
+{% set zero = "%04x" % 0 %}
+interface Port-Channel{{ j }}
+   description {{ req(i.description.value) }}
+   switchport mode trunk
+   switchport trunk allowed vlan {{ vlan_list }}
+{% if flag(d.server_port_stp_edge.value) %}
+   spanning-tree portfast
+{% endif %}
+{% if flag(d.server_port_bpduguard.value) %}
+   spanning-tree bpduguard enable
+{% endif %}
+   evpn ethernet-segment
+      identifier {{ zero }}:{{ zero }}:{{ hx[0] }}{{ hx[1] }}:{{ hx[2] }}{{ hx[3] }}:{{ hx[4] }}{{ hx[5] }}
+      route-target import {{ hx | join(":") }}
+   lacp system-id {{ hx[0] }}{{ hx[1] }}.{{ hx[2] }}{{ hx[3] }}.{{ hx[4] }}{{ hx[5] }}
+!
+{% endfor %}
+{% for i in physical %}
+{% set status = req(i.status.value) %}
+{% set chk = touch(i.role.value) ~ touch(i.description.value) ~ touch(i.connector) ~ touch(i.storm_control_multicast_pps) %}
+{% if i.role.value != "access" and i.storm_control_multicast_pps.value is not none %}{{ fail("storm-control override on a non-server port " ~ i.name.value) }}{% endif %}
+{% if i.storm_control_multicast_pps.value is not none and i.storm_control_multicast_pps.value | int < 1 %}{{ fail("storm-control override below 1 pps on " ~ i.name.value) }}{% endif %}
+{% if i.role.value != "management" and i.ip_addresses.edges | length != 0 %}{{ fail("address on unnumbered port " ~ i.name.value) }}{% endif %}
+{% if status == "free" %}
+{% if i.role.value is not none or i.connector.node is not none %}{{ fail("free port in use: " ~ i.name.value) }}{% endif %}
+interface {{ i.name.value }}
+   shutdown
+!
+{% elif i.role.value == "fabric" %}
+{% set p = peer(i, me).split("|") %}
+interface {{ i.name.value }}
+   description {{ req(i.description.value) }}
+   no shutdown
+   mtu {{ req(d.fabric_link_mtu.value) }}
+   no switchport
+   ipv6 enable
+!
+{% elif i.role.value == "access" %}
+{% if i.connector.node is not none %}{{ fail("cable on server port " ~ i.name.value) }}{% endif %}
+interface {{ i.name.value }}
+   description {{ req(i.description.value) }}
+   no shutdown
+   channel-group {{ server_ports.index(i.name.value) + 1 }} mode {{ req(d.server_lacp_mode.value) }}
+   lacp timer {{ lacp_rate }}
+{# storm control; a per-port multicast override for heavy-multicast servers #}
+   storm-control broadcast level pps {{ req(d.storm_control_broadcast_pps.value) }}
+   storm-control multicast level pps {{ req(d.storm_control_multicast_pps.value) if i.storm_control_multicast_pps.value is none else i.storm_control_multicast_pps.value }}
+   storm-control unknown-unicast level pps {{ req(d.storm_control_unknown_unicast_pps.value) }}
+!
+{% elif i.role.value != "management" %}
+{{ fail("unknown port role on " ~ i.name.value) }}
+{% endif %}
+{% endfor %}
+{% for i in virtual %}
+{% set chk = touch(i.status.value) ~ touch(i.role.value) %}
+interface {{ i.name.value }}
+   description {{ req(i.description.value) }}
+   ip address {{ addr(i) }}
+!
+{% endfor %}
+{% set m = mgmt[0] %}
+{% if m.connector.node is not none %}{{ fail("management port in a fabric cable") }}{% endif %}
+interface {{ m.name.value }}
+   description {{ req(m.description.value) }}
+   vrf {{ mgmt_vrf }}
+   ip address {{ addr(m) }}
+!
+{# routed packets must fit the fabric after VXLAN encapsulation #}
+{% if req(d.svi_mtu.value) | int + req(d.vxlan_encap_overhead.value) | int > req(d.fabric_link_mtu.value) | int %}{{ fail("svi_mtu + VXLAN overhead exceeds fabric_link_mtu") }}{% endif %}
+{% for s in segments %}
+{% set pfx = req(s.prefix.node.prefix.value) %}
+interface Vlan{{ s.vlan_id.value }}
+   description {{ s.name.value }}
+   no shutdown
+   mtu {{ req(d.svi_mtu.value) }}
+   vrf {{ s.vrf.node.name.value }}
+   ip address virtual {{ host(pfx, d.anycast_gateway_host_offset.value) }}/{{ pfx.split("/")[1] }}
+!
+{% endfor %}
+interface Vxlan1
+   vxlan source-interface {{ vtep_name }}
+   vxlan udp-port {{ req(d.vxlan_udp_port.value) }}
+{% for s in segments %}
+   vxlan vlan {{ s.vlan_id.value }} vni {{ req(s.l2_vni.value) }}
+{% endfor %}
+{% for v in vrfs %}
+   vxlan vrf {{ v[0] }} vni {{ v[1] }}
+{% endfor %}
+!
+ip virtual-router mac-address {{ req(d.anycast_gateway_mac.value) }}
+!
+ip routing
+{# not yet confirmed on cEOS: needed for IPv4 forwarding over IPv6 next hops on addressless ports #}
+ip routing ipv6 interfaces
+no ip routing vrf {{ mgmt_vrf }}
+{% for v in vrfs %}
+ip routing vrf {{ v[0] }}
+{% endfor %}
+!
+ipv6 unicast-routing
+!
+ip route vrf {{ mgmt_vrf }} 0.0.0.0/0 {{ host(addr(m), d.oob_gateway_host_offset.value) }}
+!
+router bfd
+   multihop interval {{ req(d.bfd_multihop_interval.value) }} min-rx {{ req(d.bfd_multihop_min_rx.value) }} multiplier {{ req(d.bfd_multihop_multiplier.value) }}
+!
+{# ECMP = the most fabric links that share one peer ASN (the equal eBGP paths toward one next tier) #}
+{% set en = namespace(asns=[], best=0) %}
+{% for i in physical if i.status.value != "free" and i.role.value == "fabric" %}{% set en.asns = en.asns + [peer(i, me).split("|")[2]] %}{% endfor %}
+{% for a in en.asns | unique %}{% set c = en.asns | select("equalto", a) | list | length %}{% if c > en.best %}{% set en.best = c %}{% endif %}{% endfor %}
+{% if en.best < 1 %}{{ fail("no fabric links for ECMP") }}{% endif %}
+router bgp {{ asn }}
+   router-id {{ router_id }}
+{# startup isolation: no advertisement and no hardware programming until BGP has converged after a reload or a BGP start,
+   then a route is advertised only once it is installed in hardware (lab finding 1) #}
+{% for t in [d.bgp_convergence_time.value, d.bgp_convergence_slow_peer_time.value] %}{% if t is not integer or t < 1 %}{{ fail("BGP convergence timers must be whole seconds, got " ~ t) }}{% endif %}{% endfor %}
+   bgp convergence time {{ d.bgp_convergence_time.value }}
+   bgp convergence slow-peer time {{ d.bgp_convergence_slow_peer_time.value }}
+   update wait-for-convergence
+   update wait-install
+   no bgp default ipv4-unicast
+   maximum-paths {{ en.best }} ecmp {{ en.best }}
+   neighbor {{ pg_u }} peer group
+   neighbor {{ pg_u }} bfd
+   neighbor {{ pg_u }} maximum-routes {{ req(d.underlay_max_routes.value) }}
+   neighbor {{ pg_o }} peer group
+   neighbor {{ pg_o }} update-source {{ lo0_name }}
+   neighbor {{ pg_o }} bfd
+   neighbor {{ pg_o }} ebgp-multihop {{ req(d.evpn_ebgp_multihop.value) }}
+   neighbor {{ pg_o }} send-community
+   neighbor {{ pg_o }} maximum-routes {{ req(d.overlay_max_routes.value) }}
+{% set ns = namespace(overlay=[]) %}
+{% for i in physical if i.status.value != "free" and i.role.value == "fabric" %}
+{% set p = peer(i, me).split("|") %}
+   neighbor interface {{ i.name.value }} peer-group {{ pg_u }} remote-as {{ p[2] }}
+{% if [p[3], p[2]] not in ns.overlay %}{% set ns.overlay = ns.overlay + [[p[3], p[2]]] %}{% endif %}
+{% endfor %}
+{% if ns.overlay | length < 1 %}{{ fail("no fabric neighbors") }}{% endif %}
+{% for row in ns.overlay %}
+   neighbor {{ row[0] }} peer group {{ pg_o }}
+   neighbor {{ row[0] }} remote-as {{ row[1] }}
+{% endfor %}
+{% for s in segments %}
+   !
+   vlan {{ s.vlan_id.value }}
+      rd {{ router_id }}:{{ s.vlan_id.value }}
+      route-target both {{ s.vlan_id.value }}:{{ s.l2_vni.value }}
+      redistribute learned
+{% endfor %}
+   !
+   address-family evpn
+{# line form not yet confirmed on cEOS (AVD evpn_hostflap_detection) #}
+      host-flap detection window {{ req(d.evpn_hostflap_window.value) }} threshold {{ req(d.evpn_hostflap_threshold.value) }}
+      neighbor {{ pg_o }} activate
+   !
+   address-family ipv4
+      neighbor {{ pg_u }} activate
+      neighbor {{ pg_u }} next-hop address-family ipv6 originate
+      network {{ router_id }}/32
+      network {{ vtep_addr.split("/")[0] }}/32
+{% for v in vrfs %}
+   !
+   vrf {{ v[0] }}
+      rd {{ router_id }}:{{ v[1] }}
+      route-target import evpn {{ v[1] }}:{{ v[1] }}
+      route-target export evpn {{ v[1] }}:{{ v[1] }}
+      router-id {{ router_id }}
+      redistribute connected
+{% endfor %}
+!
+{# ---------------------------------------------------------------- on-boot maintenance
+   After a reload or boot EOS puts unit System into maintenance for onboot_maintenance_duration_s (on-boot duration of
+   the default unit profile) and takes it out by itself; while it is in maintenance every BGP peer
+   gets the default BGP profile, the drain shape of lab row FAIL-2 (own ASN prepended drain_as_path_prepend_count
+   times, inbound and outbound). Default profiles, no unit and no group attachment: the drain
+   playbook's explicit profile on System's BGP group overrides them and its undrain leaves these lines alone. The startup-isolation lines stay. Arista EOS manual, Maintenance Mode
+   (on-boot profile; BGP profile under maintenance): https://www.arista.com/en/um-eos/eos-maintenance-mode #}
+{% set ob_p = req(d.onboot_maintenance_profile_name.value) %}
+{% set ob_drain = req(d.drain_profile_name.value) %}
+{% set ob_t = d.onboot_maintenance_duration_s.value %}
+{% set ob_n = d.drain_as_path_prepend_count.value %}
+{% set ob = namespace(ok=ob_p[0].isalpha()) %}
+{% for ch in ob_p %}{% if not (ch.isalnum() or ch in "-_") %}{% set ob.ok = false %}{% endif %}{% endfor %}
+{% if not ob.ok %}{{ fail("on-boot maintenance profile name is not a plain name: " ~ ob_p) }}{% endif %}
+{% if ob_drain in ob_p or ob_p in ob_drain %}{{ fail("on-boot maintenance profile name overlaps the drain profile name") }}{% endif %}
+{% if ob_t is not integer or ob_t < d.bgp_convergence_time.value %}{{ fail("on-boot maintenance duration must be whole seconds, at least the BGP convergence time, got " ~ ob_t) }}{% endif %}
+{% if ob_n is not integer or ob_n < 1 %}{{ fail("AS-path prepend count must be a whole number of at least one, got " ~ ob_n) }}{% endif %}
+route-map {{ ob_p }} permit 1
+   set as-path prepend {{ ([asn] * ob_n) | join(" ") }}
+!
+maintenance
+   profile bgp {{ ob_p }}
+      initiator route-map {{ ob_p }} inout
+   !
+   profile unit {{ ob_p }}
+      on-boot duration {{ ob_t }}
+   !
+   profile bgp {{ ob_p }} default
+   profile unit {{ ob_p }} default
+!
+management api http-commands
+   protocol {{ req(d.eapi_protocol.value) }} ssl profile {{ req(d.eapi_ssl_profile.value) }}
+   no shutdown
+   !
+   vrf {{ mgmt_vrf }}
+      no shutdown
+!
+{# not yet confirmed on cEOS: gNMI transport form #}
+management api gnmi
+   transport grpc {{ req(d.gnmi_transport_name.value) }}
+      vrf {{ mgmt_vrf }}
+!
+management security
+   ssl profile {{ req(d.eapi_ssl_profile.value) }}
+      certificate {{ req(d.eapi_certificate.value) }} key {{ req(d.eapi_certificate_key.value) }}
+!
+end

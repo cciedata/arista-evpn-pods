@@ -1,0 +1,107 @@
+---
+# Undrain: the lab lab removal lines in one committed configure session; an active on-boot maintenance (after a reload)
+# is ended with quiesce + no quiesce only when eos_drain_end_onboot is set (the upgrade, after its verify), else
+# refused with its exit time; wait for Not Under maintenance, and no drain line (marker) left.
+- name: Check the drain inputs
+  ansible.builtin.include_tasks: inputs.yml
+
+- name: Undrain through a configure session
+  connection: local
+  ansible.builtin.uri:
+    url: "https://{{ ansible_host }}:{{ ansible_httpapi_port | default(443) }}/command-api"
+    method: POST
+    url_username: "{{ ansible_user }}"
+    url_password: "{{ ansible_password }}"
+    force_basic_auth: true
+    validate_certs: "{{ ansible_httpapi_validate_certs }}"
+    body_format: json
+    body:
+      jsonrpc: "2.0"
+      method: runCmds
+      id: undrain
+      params:
+        version: 1
+        format: json
+        cmds: "{{ ['enable', 'configure session ' ~ eos_drain_session_prefix ~ '-undrain-' ~ now(utc=true).strftime('%Y%m%d%H%M%S')] + ('undrain' | eos_drain_lines(eos_drain_asn, eos_drain_profile_name, eos_drain_prepend_count)) + ['commit'] }}"
+  register: eos_undrain_push
+  failed_when: >-
+    eos_undrain_push.status | default(0) != 200 or eos_undrain_push.json is not defined or eos_undrain_push.json.error is defined
+
+- name: Read on-boot maintenance of unit System
+  arista.eos.eos_command:
+    commands:
+      - command: show maintenance units System
+        output: json
+  register: eos_undrain_units
+
+- name: Refuse to end an on-boot maintenance unless asked (a stand-alone undrain)
+  ansible.builtin.fail:
+    msg: >-
+      {{ inventory_hostname }}: unit System is in on-boot maintenance (rendered on-boot duration after a boot), not an
+      operator drain; it ends by itself at {{ (eos_undrain_units.stdout[0] | eos_onboot_info).exit_utc }}. To end it now,
+      re-run with -e eos_drain_end_onboot=true.
+  when:
+    - (eos_undrain_units.stdout[0] | eos_onboot_info).state == 'onboot'
+    - not (eos_drain_end_onboot | bool)
+
+- name: Refuse when the on-boot maintenance state is unreadable
+  ansible.builtin.fail:
+    msg: "{{ inventory_hostname }}: on-boot maintenance state of unit System unreadable: {{ eos_undrain_units.stdout[0] | string | truncate(200) }}"
+  when: (eos_undrain_units.stdout[0] | eos_onboot_info).state == 'unknown'
+
+#
+- name: End the on-boot maintenance (the filter's end lines, plain configure)
+  ansible.builtin.uri:
+    url: "https://{{ ansible_host }}:{{ ansible_httpapi_port | default(443) }}/command-api"
+    method: POST
+    url_username: "{{ ansible_user }}"
+    url_password: "{{ ansible_password }}"
+    force_basic_auth: true
+    validate_certs: "{{ ansible_httpapi_validate_certs }}"
+    body_format: json
+    body:
+      jsonrpc: "2.0"
+      method: runCmds
+      id: onboot-end
+      params:
+        version: 1
+        format: json
+        cmds: "{{ ['enable', 'configure'] + ('end' | eos_onboot_end_lines) + ['end'] }}"
+  connection: local
+  register: eos_undrain_onboot_end
+  failed_when: >-
+    eos_undrain_onboot_end.status | default(0) != 200 or eos_undrain_onboot_end.json is not defined
+    or eos_undrain_onboot_end.json.error is defined
+  when:
+    - (eos_undrain_units.stdout[0] | eos_onboot_info).state == 'onboot'
+    - eos_drain_end_onboot | bool
+
+- name: Wait until unit System is Not Under maintenance
+  arista.eos.eos_command:
+    commands:
+      - command: show maintenance
+        output: json
+  register: eos_undrain_show
+  until: (eos_undrain_show.stdout | default([{}])) | first | eos_maintenance_state == 'active'
+  retries: "{{ ((eos_drain_timeout_s | int) / (eos_drain_poll_s | int)) | round(0, 'ceil') | int }}"
+  delay: "{{ eos_drain_poll_s | int }}"
+
+- name: Read the running config
+  arista.eos.eos_command:
+    commands:
+      - command: show running-config
+        output: text
+  register: eos_undrain_running
+
+- name: Fail when a drain line is left in the running config
+  ansible.builtin.fail:
+    msg: "drain line left on {{ inventory_hostname }}: {{ eos_undrain_running.stdout[0].splitlines() | select('search', eos_drain_marker_text) | list | first }}"
+  when: eos_undrain_running.stdout[0] is search(eos_drain_marker_text)
+  vars:
+    eos_drain_marker_text: "{{ eos_drain_profile_name }}"
+
+#
+- name: Fail when a unit System stanza is left under maintenance (running would differ from the render)
+  ansible.builtin.fail:
+    msg: "unit System stanza left under maintenance on {{ inventory_hostname }}: {{ eos_undrain_running.stdout[0] | eos_unit_system_left }}"
+  when: (eos_undrain_running.stdout[0] | eos_unit_system_left) | length > 0

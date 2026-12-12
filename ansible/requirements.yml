@@ -1,0 +1,9 @@
+# Versions taken from the GitHub release pages (galaxy.ansible.com was not reachable from the build host):
+#   https://github.com/ansible-collections/arista.eos/releases        -> 12.1.2 (17 Jun) and 12.2.0 (17 Jul)
+#   https://github.com/ansible-collections/ansible.netcommon/releases -> 8.5.3 (17 Jun) and 8.6.0 (16 Jul)
+# Pinned to releases at least two weeks old.
+collections:
+  - name: arista.eos
+    version: "12.1.2"
+  - name: ansible.netcommon
+    version: "8.5.3"

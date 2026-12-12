@@ -1,0 +1,24 @@
+---
+# Placeholders only. File inputs come from python3 -m monitoring (render, targets, env); the image pins from
+# FabricDesign.gnmic_image / prometheus_image / monitoring_blackbox_image / grafana_image in Infrahub; the Grafana admin password from the environment or a vault.
+all:
+  children:
+    monitoring:
+      vars:
+        monitoring_stack_dir: "/srv/fabric-monitoring"
+        monitoring_stack_network: "<docker network on the monitoring OOB subnet>"
+        monitoring_stack_gnmic_image: "<FabricDesign.gnmic_image>"
+        monitoring_stack_prometheus_image: "<FabricDesign.prometheus_image>"
+        monitoring_stack_blackbox_image: "<FabricDesign.monitoring_blackbox_image>"
+        monitoring_stack_grafana_image: "<FabricDesign.grafana_image>"
+        monitoring_stack_evpn_exporter_image: "<FabricDesign.monitoring_evpn_exporter_image>"
+        monitoring_stack_alertmanager_image: "<FabricDesign.monitoring_alertmanager_image>"
+        monitoring_stack_pushgateway_image: "<FabricDesign.monitoring_pushgateway_image>"
+        monitoring_stack_grafana_admin_password: "{{ lookup('ansible.builtin.env', 'GRAFANA_ADMIN_PASSWORD') }}"
+      hosts:
+        monitoring-site-a:
+          ansible_host: 192.0.2.30
+          monitoring_stack_rendered_dir: "<render --out-dir of site A>"
+          monitoring_stack_targets_file: "<targets --site A --out file>"
+          monitoring_stack_probe_targets_file: "<targets --site A --configs-dir <renders> --probe-out file>"
+          monitoring_stack_env_file: "<env --out-dir of site A, outside the repo>/gnmic.env"

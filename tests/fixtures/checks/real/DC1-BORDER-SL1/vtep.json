@@ -1,0 +1,9 @@
+{
+ "interfaces": {
+  "Vxlan1": {
+   "vteps": []
+  }
+ },
+ "vtepTunnelTypes": {},
+ "vteps": {}
+}

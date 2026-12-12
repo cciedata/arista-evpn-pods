@@ -1,0 +1,20 @@
+# Lab values for the single-box recording of the border pod's eAPI replies.
+# Lab-only addressing and names: nothing here is a fabric design value (those come from the rendered configs).
+lab:
+  ceos_image: ceos:4.36.2F
+  container: ap-ceos-border
+  network_prefix: ap-bdr            # <prefix>-00 = management, <prefix>-01.. = one internal bridge per wired routed port
+  mgmt_subnet: 172.29.251.0/24
+  mgmt_ip: 172.29.251.10
+  wire_pool: 172.30.251.0/24        # cut into /29 per wired port (docker needs a subnet; EOS addresses come from the config)
+  wire_prefix_len: 29
+  ceos_input_accept: true           # cEOS kernel INPUT policy DROP on the lab host: set ACCEPT after boot
+  drop_kernel_default_route: true   # docker installs a kernel default route via the management bridge: removed after boot
+  eapi_up_timeout_s: 600             # informational eAPI probe only (curl -f --max-time eapi_try_timeout_s); not the access path
+  eapi_try_timeout_s: 10
+  cli_up_timeout_s: 900             # readiness: docker exec Cli 'show version | json' answers (eAPI on the lab address never did)
+  cli_try_timeout_s: 30             # per docker exec call (readiness tries and every recorded command)
+  bgp_ready_timeout_s: 180          # BGP agent answers 'BGP inactive' for seconds after the config is applied
+  settle_timeout_s: 180             # wait until every single-box route is present (recorded as is when the wait ends)
+  poll_s: 5
+  device_match: "-BORDER-"          # baselines in tests/expected-configs recorded one at a time

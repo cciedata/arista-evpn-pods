@@ -1,0 +1,41 @@
+{
+ "vrfs": {
+  "default": {
+   "peers": {
+    "10.64.62.1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "10.64.62.2": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "10.64.62.3": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "10.64.62.4": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "10.64.62.5": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "10.64.62.6": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "10.64.62.7": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "10.64.62.8": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    }
+   },
+   "routerId": "10.64.62.11"
+  }
+ }
+}

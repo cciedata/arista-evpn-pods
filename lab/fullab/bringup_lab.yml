@@ -1,0 +1,56 @@
+# Lab input for the lab bring-up (lab/fullab/bringup.py)
+# Lab knobs only. Devices, pods, models, port lists, cables, roles and configs come from Infrahub (lab/fullab/bringup.py
+# fetch) and the Infrahub renders; nothing here is a fabric design value.
+lab_name: fullab                           # containerlab lab name; containers are clab-fullab-<node> (container_prefix of the lab ymls)
+select:
+  pod_classes: [lab, border]           # FabricPodType.pod_class of the pods in the lab
+  site_roles: [super_spine]            # pod-less devices taken at the sites of the selected pods
+  expected_ceos: 72                    # UP-1 count ; the build fails when Infrahub gives another count
+  standins:                            # model-less stand-ins that become Linux nodes, others left out
+    isp_router: isp                    # Infrahub device role -> groups.role in the lab (= isp_role of border_lab.yml)
+test_hosts:                            # one Linux host per pod for lab/fullab/failure_domain.py (servers are not in Infrahub)
+  pods: 2                              # the first N lab-class pods (pod_index order) of the first site that has N
+  pod_class: lab
+  leaf_role: leaf                      # first device of this role (by name) in the pod with an access port
+  port_role: access                    # first interface of this role in the model's port order
+  name: "{pod}-H1"
+  iface: eth1                          # Linux side of the host link
+  role: test-host                      # = host_role of failure_domain_lab.yml
+mgmt:                                  # lab management bridge; the lab bring-up passes --mgmt-network (the rendered monitoring subnet), then
+                                       # only network and first_host_offset below are used. Management1 is readdressed (render-diff undoes it)
+  network: fullab-mgmt
+  ipv4_subnet: 172.20.20.0/24
+  ipv4_gateway: 172.20.20.1
+  first_host_offset: 10                # nodes get subnet hosts from this offset on, cEOS first, both in name order
+images:
+  arista_ceos: ceos:4.36.2F            # the Arista image file, imported on the lab host
+  linux: quay.io/frrouting/frr:10.2.1  # FRR image the ISP limits were proven on; also the test hosts
+frr_daemons_dir: isp/frr               # isp_edge plan --out <lab dir>/isp writes frr/<ISP>/daemons; bound to /etc/frr/daemons
+container_prefix: "clab-{lab_name}-"
+eapi_tls_cert_days: 30               # validity of the throwaway lab eAPI certificates (bringup tls)
+tls_state_wait_s: 60                 # bringup tls-state: how long a node may take to show a valid profile and HTTPS
+tls_state_poll_s: 5
+mgmt_kernel_dev: eth0
+lab_flags:
+  ceos_input_accept: true              # iptables/ip6tables INPUT ACCEPT in the default netns (cEOS default policy is DROP)
+  ceos_delete_docker_default: true     # docker kernel default routes on eth0 removed (beat BGP, preference 40)
+  mgmt_netns_input_accept: true        # the same INPUT ACCEPT inside the management VRF netns (ns-<VRF>) when it exists
+cli_up_timeout_s: 900                  # readiness: docker exec Cli 'show version | json' answers (overall, per device)
+cli_try_timeout_s: 30                  # per docker exec try
+ready_workers: 24
+eapi_timeout_s: 30                     # eAPI show version per device (UP-1)
+fabric_timeout_s: 1200                 # until every underlay/overlay session with a lab peer is Established
+fabric_poll_s: 20
+fabric_workers: 16
+waves:                                 # fail-fast staged deploy: wave 1 must be Established before wave 2
+  border_pod_regex: "-BORDER$"         # wave 1 = these pods + pod A (first pod with a test host) + their super-spines
+monitoring:                            # MON rows (lab/fullab/monitoring_rows.py); stack = role monitoring_stack, live targets
+  project: fullab-mon                      # compose project (lower case)
+  site_rule: first                     # render site: the first lab site (name order) with an oob_block in the design
+  settle_s: 300                        # beyond an alert's `for:` (scrape + rule evaluation + gNMI sample interval)
+  poll_s: 15
+  border_pod_regex: "-BORDER-"         # MON-4: first device of these with an EVPN overlay neighbor on a lab node
+  stop_role_regex: "-POD\\d+-L\\d+$"     # MON-5: the last lab leaf (name order) is docker-stopped
+  evpn_samples: ["-POD\\d+-L\\d+$", "-BORDER-DCI\\d+$", "-POD\\d+-S\\d+$"]  # MON-6: first device (name order) of each
+  evpn_exact_types: [imet, ip_prefix_ipv4, ip_prefix_ipv6]  # MON-6: route types that must equal the CLI (idle lab)
+  evpn_tolerance: 0                    # MON-6: allowed |exporter - CLI| for the other route types

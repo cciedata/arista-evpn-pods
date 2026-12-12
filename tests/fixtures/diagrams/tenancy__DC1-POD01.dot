@@ -1,0 +1,133 @@
+digraph "DC1-POD01" {
+  label="DC1-POD01: tenancy (DC1 / DC1-H1)\n4 VRFs, 44 segments (1 stretched), on 4 leaf pairs: every VTEP of the pod carries every segment shown\nroute targets and gateway by the leaf template rule: L2 RT <VLAN>:<L2 VNI>, L3 RT <L3 VNI>:<L3 VNI>, gateway = segment prefix host 1"; labelloc=t; fontname=Helvetica; fontsize=14;
+  rankdir=LR; newrank=true; nodesep=0.25; ranksep=0.9; splines=true; remincross=false;
+  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=9];
+  edge [fontname=Helvetica, fontsize=7, labelfontsize=7, arrowhead=none, color="#666666"];
+  subgraph cluster_0 {
+    label="leaf pairs (VTEPs)"; fontsize=10; style="solid"; color="#999999";
+    "pair:DC1-POD01-ESI-L1-L2" [label="DC1-POD01-ESI-L1-L2\nDC1-POD01-L1  VTEP 10.64.127.5/32\nDC1-POD01-L2  VTEP 10.64.127.6/32", fillcolor="#d9ead3"];
+    "pair:DC1-POD01-ESI-L3-L4" [label="DC1-POD01-ESI-L3-L4\nDC1-POD01-L3  VTEP 10.64.127.7/32\nDC1-POD01-L4  VTEP 10.64.127.8/32", fillcolor="#d9ead3"];
+    "pair:DC1-POD01-ESI-L5-L6" [label="DC1-POD01-ESI-L5-L6\nDC1-POD01-L5  VTEP 10.64.127.9/32\nDC1-POD01-L6  VTEP 10.64.127.10/32", fillcolor="#d9ead3"];
+    "pair:DC1-POD01-ESI-L7-L8" [label="DC1-POD01-ESI-L7-L8\nDC1-POD01-L7  VTEP 10.64.127.11/32\nDC1-POD01-L8  VTEP 10.64.127.12/32", fillcolor="#d9ead3"];
+  }
+  subgraph cluster_1 {
+    label="VRF CITRIX"; fontsize=10; style="solid"; color="#999999";
+    "vrf:CITRIX" [label="VRF CITRIX\ntenant\nL3 VNI 50022\nRT 50022:50022", fillcolor="#cfe2f3", shape="box3d"];
+    "seg:DC1-POD01-CITRIX-1500" [label="DC1-POD01-CITRIX-1500\nVLAN 1500  L2 VNI 1011500\n10.64.104.0/24\ngateway 10.64.104.1/24\nRT 1500:1011500", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-CITRIX-1501" [label="DC1-POD01-CITRIX-1501\nVLAN 1501  L2 VNI 1011501\n10.64.105.0/24\ngateway 10.64.105.1/24\nRT 1501:1011501", fillcolor="#fff2cc"];
+  }
+  subgraph cluster_2 {
+    label="VRF DEV"; fontsize=10; style="solid"; color="#999999";
+    "vrf:DEV" [label="VRF DEV\ntenant\nL3 VNI 50002\nRT 50002:50002", fillcolor="#cfe2f3", shape="box3d"];
+    "seg:DC1-POD01-DEV-1110" [label="DC1-POD01-DEV-1110\nVLAN 1110  L2 VNI 1011110\n10.64.84.0/24\ngateway 10.64.84.1/24\nRT 1110:1011110", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1111" [label="DC1-POD01-DEV-1111\nVLAN 1111  L2 VNI 1011111\n10.64.85.0/24\ngateway 10.64.85.1/24\nRT 1111:1011111", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1112" [label="DC1-POD01-DEV-1112\nVLAN 1112  L2 VNI 1011112\n10.64.86.0/24\ngateway 10.64.86.1/24\nRT 1112:1011112", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1113" [label="DC1-POD01-DEV-1113\nVLAN 1113  L2 VNI 1011113\n10.64.87.0/24\ngateway 10.64.87.1/24\nRT 1113:1011113", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1114" [label="DC1-POD01-DEV-1114\nVLAN 1114  L2 VNI 1011114\n10.64.88.0/24\ngateway 10.64.88.1/24\nRT 1114:1011114", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1115" [label="DC1-POD01-DEV-1115\nVLAN 1115  L2 VNI 1011115\n10.64.89.0/24\ngateway 10.64.89.1/24\nRT 1115:1011115", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1116" [label="DC1-POD01-DEV-1116\nVLAN 1116  L2 VNI 1011116\n10.64.90.0/24\ngateway 10.64.90.1/24\nRT 1116:1011116", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1117" [label="DC1-POD01-DEV-1117\nVLAN 1117  L2 VNI 1011117\n10.64.91.0/24\ngateway 10.64.91.1/24\nRT 1117:1011117", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1118" [label="DC1-POD01-DEV-1118\nVLAN 1118  L2 VNI 1011118\n10.64.92.0/24\ngateway 10.64.92.1/24\nRT 1118:1011118", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1140" [label="DC1-POD01-DEV-1140\nVLAN 1140  L2 VNI 1011140\n10.64.93.0/24\ngateway 10.64.93.1/24\nRT 1140:1011140", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1141" [label="DC1-POD01-DEV-1141\nVLAN 1141  L2 VNI 1011141\n10.64.94.0/24\ngateway 10.64.94.1/24\nRT 1141:1011141", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1142" [label="DC1-POD01-DEV-1142\nVLAN 1142  L2 VNI 1011142\n10.64.95.0/24\ngateway 10.64.95.1/24\nRT 1142:1011142", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1143" [label="DC1-POD01-DEV-1143\nVLAN 1143  L2 VNI 1011143\n10.64.96.0/24\ngateway 10.64.96.1/24\nRT 1143:1011143", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1144" [label="DC1-POD01-DEV-1144\nVLAN 1144  L2 VNI 1011144\n10.64.97.0/24\ngateway 10.64.97.1/24\nRT 1144:1011144", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1145" [label="DC1-POD01-DEV-1145\nVLAN 1145  L2 VNI 1011145\n10.64.98.0/24\ngateway 10.64.98.1/24\nRT 1145:1011145", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1146" [label="DC1-POD01-DEV-1146\nVLAN 1146  L2 VNI 1011146\n10.64.99.0/24\ngateway 10.64.99.1/24\nRT 1146:1011146", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1147" [label="DC1-POD01-DEV-1147\nVLAN 1147  L2 VNI 1011147\n10.64.100.0/24\ngateway 10.64.100.1/24\nRT 1147:1011147", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1148" [label="DC1-POD01-DEV-1148\nVLAN 1148  L2 VNI 1011148\n10.64.101.0/24\ngateway 10.64.101.1/24\nRT 1148:1011148", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1149" [label="DC1-POD01-DEV-1149\nVLAN 1149  L2 VNI 1011149\n10.64.102.0/24\ngateway 10.64.102.1/24\nRT 1149:1011149", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-DEV-1150" [label="DC1-POD01-DEV-1150\nVLAN 1150  L2 VNI 1011150\n10.64.103.0/24\ngateway 10.64.103.1/24\nRT 1150:1011150", fillcolor="#fff2cc"];
+  }
+  subgraph cluster_3 {
+    label="VRF PROD"; fontsize=10; style="solid"; color="#999999";
+    "vrf:PROD" [label="VRF PROD\ntenant\nL3 VNI 50001\nRT 50001:50001", fillcolor="#cfe2f3", shape="box3d"];
+    "seg:DC1-POD01-PROD-1010" [label="DC1-POD01-PROD-1010\nVLAN 1010  L2 VNI 1011010\n10.64.64.0/24\ngateway 10.64.64.1/24\nRT 1010:1011010", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1011" [label="DC1-POD01-PROD-1011\nVLAN 1011  L2 VNI 1011011\n10.64.65.0/24\ngateway 10.64.65.1/24\nRT 1011:1011011", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1012" [label="DC1-POD01-PROD-1012\nVLAN 1012  L2 VNI 1011012\n10.64.66.0/24\ngateway 10.64.66.1/24\nRT 1012:1011012", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1013" [label="DC1-POD01-PROD-1013\nVLAN 1013  L2 VNI 1011013\n10.64.67.0/24\ngateway 10.64.67.1/24\nRT 1013:1011013", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1014" [label="DC1-POD01-PROD-1014\nVLAN 1014  L2 VNI 1011014\n10.64.68.0/24\ngateway 10.64.68.1/24\nRT 1014:1011014", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1015" [label="DC1-POD01-PROD-1015\nVLAN 1015  L2 VNI 1011015\n10.64.69.0/24\ngateway 10.64.69.1/24\nRT 1015:1011015", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1016" [label="DC1-POD01-PROD-1016\nVLAN 1016  L2 VNI 1011016\n10.64.70.0/24\ngateway 10.64.70.1/24\nRT 1016:1011016", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1017" [label="DC1-POD01-PROD-1017\nVLAN 1017  L2 VNI 1011017\n10.64.71.0/24\ngateway 10.64.71.1/24\nRT 1017:1011017", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1040" [label="DC1-POD01-PROD-1040\nVLAN 1040  L2 VNI 1011040\n10.64.72.0/24\ngateway 10.64.72.1/24\nRT 1040:1011040", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1041" [label="DC1-POD01-PROD-1041\nVLAN 1041  L2 VNI 1011041\n10.64.73.0/24\ngateway 10.64.73.1/24\nRT 1041:1011041", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1042" [label="DC1-POD01-PROD-1042\nVLAN 1042  L2 VNI 1011042\n10.64.74.0/24\ngateway 10.64.74.1/24\nRT 1042:1011042", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1043" [label="DC1-POD01-PROD-1043\nVLAN 1043  L2 VNI 1011043\n10.64.75.0/24\ngateway 10.64.75.1/24\nRT 1043:1011043", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1044" [label="DC1-POD01-PROD-1044\nVLAN 1044  L2 VNI 1011044\n10.64.76.0/24\ngateway 10.64.76.1/24\nRT 1044:1011044", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1045" [label="DC1-POD01-PROD-1045\nVLAN 1045  L2 VNI 1011045\n10.64.77.0/24\ngateway 10.64.77.1/24\nRT 1045:1011045", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1046" [label="DC1-POD01-PROD-1046\nVLAN 1046  L2 VNI 1011046\n10.64.78.0/24\ngateway 10.64.78.1/24\nRT 1046:1011046", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1047" [label="DC1-POD01-PROD-1047\nVLAN 1047  L2 VNI 1011047\n10.64.79.0/24\ngateway 10.64.79.1/24\nRT 1047:1011047", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1048" [label="DC1-POD01-PROD-1048\nVLAN 1048  L2 VNI 1011048\n10.64.80.0/24\ngateway 10.64.80.1/24\nRT 1048:1011048", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1049" [label="DC1-POD01-PROD-1049\nVLAN 1049  L2 VNI 1011049\n10.64.81.0/24\ngateway 10.64.81.1/24\nRT 1049:1011049", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1050" [label="DC1-POD01-PROD-1050\nVLAN 1050  L2 VNI 1011050\n10.64.82.0/24\ngateway 10.64.82.1/24\nRT 1050:1011050", fillcolor="#fff2cc"];
+    "seg:DC1-POD01-PROD-1051" [label="DC1-POD01-PROD-1051\nVLAN 1051  L2 VNI 1011051\n10.64.83.0/24\ngateway 10.64.83.1/24\nRT 1051:1011051", fillcolor="#fff2cc"];
+    "seg:DC1-PROD-3000" [label="DC1-PROD-3000\nVLAN 3000  L2 VNI 1903000\n10.95.192.0/24\ngateway 10.95.192.1/24\nRT 3000:1903000\nstretched: DC1-POD01, DC1-POD02", fillcolor="#fce5cd", style="rounded,filled,dashed", penwidth="2"];
+  }
+  subgraph cluster_4 {
+    label="VRF REPLICATION"; fontsize=10; style="solid"; color="#999999";
+    "vrf:REPLICATION" [label="VRF REPLICATION\ntenant\nL3 VNI 50041\nRT 50041:50041", fillcolor="#cfe2f3", shape="box3d"];
+    "seg:DC1-POD01-REPLICATION-1598" [label="DC1-POD01-REPLICATION-1598\nVLAN 1598  L2 VNI 1011598\n10.64.106.0/24\ngateway 10.64.106.1/24\nRT 1598:1011598", fillcolor="#fff2cc"];
+  }
+  "pair:DC1-POD01-ESI-L1-L2" -> "vrf:CITRIX" [label="L3 VNI 50022"];
+  "pair:DC1-POD01-ESI-L1-L2" -> "vrf:DEV" [label="L3 VNI 50002"];
+  "pair:DC1-POD01-ESI-L1-L2" -> "vrf:PROD" [label="L3 VNI 50001"];
+  "pair:DC1-POD01-ESI-L1-L2" -> "vrf:REPLICATION" [label="L3 VNI 50041"];
+  "pair:DC1-POD01-ESI-L3-L4" -> "vrf:CITRIX" [label="L3 VNI 50022"];
+  "pair:DC1-POD01-ESI-L3-L4" -> "vrf:DEV" [label="L3 VNI 50002"];
+  "pair:DC1-POD01-ESI-L3-L4" -> "vrf:PROD" [label="L3 VNI 50001"];
+  "pair:DC1-POD01-ESI-L3-L4" -> "vrf:REPLICATION" [label="L3 VNI 50041"];
+  "pair:DC1-POD01-ESI-L5-L6" -> "vrf:CITRIX" [label="L3 VNI 50022"];
+  "pair:DC1-POD01-ESI-L5-L6" -> "vrf:DEV" [label="L3 VNI 50002"];
+  "pair:DC1-POD01-ESI-L5-L6" -> "vrf:PROD" [label="L3 VNI 50001"];
+  "pair:DC1-POD01-ESI-L5-L6" -> "vrf:REPLICATION" [label="L3 VNI 50041"];
+  "pair:DC1-POD01-ESI-L7-L8" -> "vrf:CITRIX" [label="L3 VNI 50022"];
+  "pair:DC1-POD01-ESI-L7-L8" -> "vrf:DEV" [label="L3 VNI 50002"];
+  "pair:DC1-POD01-ESI-L7-L8" -> "vrf:PROD" [label="L3 VNI 50001"];
+  "pair:DC1-POD01-ESI-L7-L8" -> "vrf:REPLICATION" [label="L3 VNI 50041"];
+  "vrf:CITRIX" -> "seg:DC1-POD01-CITRIX-1500" [label="VNI 1011500"];
+  "vrf:CITRIX" -> "seg:DC1-POD01-CITRIX-1501" [label="VNI 1011501"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1110" [label="VNI 1011110"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1111" [label="VNI 1011111"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1112" [label="VNI 1011112"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1113" [label="VNI 1011113"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1114" [label="VNI 1011114"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1115" [label="VNI 1011115"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1116" [label="VNI 1011116"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1117" [label="VNI 1011117"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1118" [label="VNI 1011118"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1140" [label="VNI 1011140"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1141" [label="VNI 1011141"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1142" [label="VNI 1011142"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1143" [label="VNI 1011143"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1144" [label="VNI 1011144"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1145" [label="VNI 1011145"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1146" [label="VNI 1011146"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1147" [label="VNI 1011147"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1148" [label="VNI 1011148"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1149" [label="VNI 1011149"];
+  "vrf:DEV" -> "seg:DC1-POD01-DEV-1150" [label="VNI 1011150"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1010" [label="VNI 1011010"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1011" [label="VNI 1011011"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1012" [label="VNI 1011012"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1013" [label="VNI 1011013"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1014" [label="VNI 1011014"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1015" [label="VNI 1011015"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1016" [label="VNI 1011016"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1017" [label="VNI 1011017"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1040" [label="VNI 1011040"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1041" [label="VNI 1011041"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1042" [label="VNI 1011042"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1043" [label="VNI 1011043"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1044" [label="VNI 1011044"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1045" [label="VNI 1011045"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1046" [label="VNI 1011046"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1047" [label="VNI 1011047"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1048" [label="VNI 1011048"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1049" [label="VNI 1011049"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1050" [label="VNI 1011050"];
+  "vrf:PROD" -> "seg:DC1-POD01-PROD-1051" [label="VNI 1011051"];
+  "vrf:PROD" -> "seg:DC1-PROD-3000" [label="VNI 1903000"];
+  "vrf:REPLICATION" -> "seg:DC1-POD01-REPLICATION-1598" [label="VNI 1011598"];
+}

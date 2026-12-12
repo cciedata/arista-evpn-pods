@@ -1,0 +1,55 @@
+# Lab input for the lab traffic rows POD-1..3, XDC-1/2, TEN-1, NS-1, MTU-1 (lab/fullab/traffic.py)
+# Lab knobs only. Devices, ports, VLANs, VRFs, VNIs, route-targets, subnets, gateways, virtual-router MAC, VTEPs, MTUs and
+# the DCI gateways come from the rendered configs, the lab topology input and the Infrahub inventory; the loss limit comes
+# from the design JSON (failover_max_loss_ms). Nothing here is a fabric design value.
+container_prefix: "clab-{lab_name}-"   # containerlab container name = prefix + node name
+host_role: traffic-host                # groups.role of the hosts of this script (failure_domain reads only test-host)
+h1_role: test-host                     # H1 = failure_domain host A (pod A host of the lab topology input)
+leaf_role: leaf                        # groups.role of the leaves a host may attach to
+port_role: access                      # Infrahub interface role of a host port (first free in the model's port order)
+pod_class: lab                         # inventory pod_class of the remote-DC pod
+names:                                 # host names; {pod} = the pod of the host
+  h2: "{pod}-H2"
+  h3: "{pod}-H3"
+  h4: "{pod}-H4"
+  remote: "{pod}-H1"
+  stretched: "{pod}-HS"                # XDC-2 positive: a host on the stretched VLAN in each of two spanned pods
+host_ifaces: [eth1, eth2]              # Linux side of the host links (H2 uses both: LACP bond to its ESI pair)
+host_bond: bond0                       # Linux 802.3ad bond (every access port renders as a LACP channel-group member)
+host_offset: 20                        # host address = SVI subnet network + offset (failure_domain uses 10..14)
+probe_offset: 21                       # XDC-2: temporary address of the remote host inside H1's subnet
+stretched_peer_offset: 22              # XDC-2 positive: the second stretched host (the first uses host_offset)
+# Test hosts run the FRR image (Alpine). tcpdump (captures) and iputils ping (-M do, -D timestamps for the loss meter;
+# busybox ping has neither) are installed when absent, over the management bridge NAT. Idempotent.
+host_prep:
+  - "command -v tcpdump >/dev/null || apk add --no-cache tcpdump"
+  - "ping -V 2>&1 | grep -q iputils || apk add --no-cache iputils"
+  - "ping -V 2>&1 | grep -q iputils"
+ping_count: 5
+ping_wait_s: 2
+capture_s: 25
+capture_packets: 40
+capture_start_s: 3
+capture_snaplen: 256
+link_timeout_s: 120                    # EOS side: the leaf port of a new host link is connected
+lacp_timeout_s: 120                    # EOS side: the host Port-Channel is up (LACP)
+settle_s: 120                          # EVPN routes of a new host (type-2 / type-5) appear
+poll_s: 5
+meter:                                 # timed-ping loss meter (POD-3 member shut, NS-1 ISP failover)
+  interval_ms: 10
+  pre_s: 5                             # traffic before the failure (busiest bond member is shut)
+  hold_s: 20                           # traffic after the failure
+  tail_s: 5
+# xdc2-preproof (one FRR container): pre-proof stand-ins inside the container only, never a
+# switch value: the VLAN, L2 VNI and subnet of the two stretched test hosts (RFC 5737 TEST-NET-1), the VXLAN UDP port and
+# underlay (RFC 5737 TEST-NET-2) of the leaf stand-in, the three network namespaces S1, S2 and the far leaf.
+xdc2_preproof:
+  vlan: 3000
+  vni: 1903000
+  subnet: 192.0.2.0/24
+  gateway_offset: 1
+  host_offsets: [20, 22]
+  udp_port: 4789
+  underlay_net: 198.51.100.0/30
+  underlay: [198.51.100.1, 198.51.100.2]
+  netns: [xpp-s1, xpp-s2, xpp-far]

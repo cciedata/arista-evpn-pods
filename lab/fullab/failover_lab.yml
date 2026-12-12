@@ -1,0 +1,86 @@
+# Lab input for the lab failure rows FAIL-1..3 (lab/fullab/failover.py)
+# Lab knobs only. Devices, links, VTEPs, VRF, hosts and BFD timers come from the renders and the lab topology input
+# (Infrahub); the loss limits come from the design JSON (FabricDesign, keys below; a missing key fails the row).
+limit_keys:                     # FabricDesign attribute per row
+  FAIL-1: failover_max_loss_ms
+  FAIL-2: drain_max_loss_ms
+  FAIL-3: failover_max_loss_ms
+victim_role:                    # groups.role (lab topology input) of the element a row stops
+  FAIL-1: pod_spine
+  FAIL-2: pod_spine
+  FAIL-3: super_spine
+ping_interval_s: 0.1            # meter: host A -> host B (failure_domain plan), loss resolution = one interval
+warmup_s: 10                    # meter runs this long before the locate capture
+locate_capture_s: 8             # tcpdump on every candidate link (bounded by timeout), packet cap below
+locate_packets: 5
+drain_timeout_s: 180            # FAIL-2: until every neighbor of the victim routes the flow's VTEPs around it
+drain_poll_s: 5
+drain_settle_s: 10              # after drained, before the stop
+stop_timeout_s: 10              # docker stop -t
+hold_s: 30                      # after the stop: the meter keeps running this long (traffic must be back before)
+resume_s: 5                     # traffic resumed = every ping of the last resume_s seconds answered
+pre_fabric_timeout_s: 300       # every fabric session with a lab peer Established before the row starts
+# FAIL-2 drain: EOS maintenance mode, unit System, with a lab-only BGP profile whose initiator route-map prepends the
+# victim's own ASN (filled from its render) so the drain reaches eBGP neighbors and, through the AS path, the leaves of
+# other pods. Syntax per the arista.com EOS manual (Maintenance Mode): the profile is defined under `maintenance`
+# (profile bgp / initiator route-map ... inout) and attached to System's built-in BGP group (`group bgp
+# AllBgpNeighborVrf-default` / `maintenance profile bgp`), then `unit System` / `quiesce`. `profile bgp X` is NOT a
+# unit command: under `unit System` EOS falls back to the parent mode and enters the profile, so `quiesce` was invalid
+# there ("% Invalid input at line 9"). 4.36.2F parser check: a configure session (diffs, aborted).
+# Infrahub has no maintenance profile (open item). Lines are removed after the row (a stopped victim boots its
+# startup-config, which never holds them); drain_marker must then be absent.
+drain_marker: LAB-DRAIN
+drain_add:
+  - "route-map LAB-DRAIN permit 10"
+  - "   set as-path prepend {asn} {asn}"
+  - "maintenance"
+  - "   profile bgp LAB-DRAIN"
+  - "      initiator route-map LAB-DRAIN inout"
+  - "group bgp AllBgpNeighborVrf-default"
+  - "   maintenance profile bgp LAB-DRAIN"
+  - "maintenance"
+  - "   unit System"
+  - "      quiesce"
+drain_remove:
+  - "maintenance"
+  - "   unit System"
+  - "      no quiesce"
+  - "group bgp AllBgpNeighborVrf-default"
+  - "   no maintenance profile bgp LAB-DRAIN"
+  - "maintenance"
+  - "   no profile bgp LAB-DRAIN"
+  - "no route-map LAB-DRAIN"
+  - "maintenance"                 # quiesce / no quiesce leave an empty unit System stanza (cEOS 4.36.2F)
+  - "   no unit System"
+# warm-up before the meter (run_row): host A pings host B in bursts of warm_pings until a whole burst is answered
+warm_pings: 10
+warm_timeout_s: 60
+# restore (restore_node): after the links are recreated, each cEOS peer's Loopback0 is pinged from the node's Loopback0
+# over the new link until this long; a dead link is repaired on the peer (link bounce, then Etba agent restart: the
+# peer's Etba keeps a socket on the deleted veth end) and probed again for this long.
+link_probe_wait_s: 120
+# restore window (every row): the startup-isolation lines of every BGP switch
+# (bgp convergence time / slow-peer time from FabricDesign, update wait-for-convergence, update wait-install) are
+# observed on the restarted switch itself: `show bgp convergence | json` polled every convergence_poll_s from docker
+# start until a final state (converged or timer expired) or, after the restore, until bgp_convergence_time (design
+# JSON) + convergence_grace_s from docker start. Reply shape: cEOS 4.36.2F recorded (state notInitialized,
+# tests/fixtures/fullab/failover). The final-state values below are not confirmed on 4.36.2F: any other value counts as
+# not converged, and every first/changed reply is printed raw (RAW lines) into the run log so the lab run records them.
+convergence_cmd: "show bgp convergence"
+convergence_poll_s: 5
+convergence_grace_s: 120             # cEOS boot to first peer up comes before the timer starts (the timer runs from firstPeerUp)
+convergence_states:             # final convergenceState values; others = not converged
+  converged: [converged]
+  timer_expired: [timeout, timeoutReached, timedOut]
+# restore-window loss limit: FabricDesign key, judged on the restore meter (docker start -> convergence end or restore
+# end, whichever is later)
+restore_limit_key: failover_max_loss_ms
+# on-boot maintenance after the restart: every BGP switch renders on-boot maintenance (FabricDesign
+# onboot_maintenance_*), so a restarted victim boots drained. The restore window above is that drained boot. Once every
+# session is Established the row ends the on-boot maintenance early with `quiesce` + `no quiesce` under unit System
+# (cEOS 4.36.2F: `no quiesce` alone does not end it), measures the loss across that undrain against the
+# restore limit, and waits for state active before the next row. onBootExitTime is RECORDed.
+onboot_cmd: "show maintenance units System"
+onboot_poll_s: 2
+onboot_end_timeout_s: 180       # quiesce + no quiesce -> state active, onBootMaintenance false
+onboot_settle_s: 10             # the meter keeps running this long after active (routes back onto the victim)

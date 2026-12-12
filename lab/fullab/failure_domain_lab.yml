@@ -1,0 +1,41 @@
+# Lab input for the lab pod failure-domain tests (lab/fullab/failure_domain.py)
+# Lab knobs only. Every device, VRF, VNI, VLAN, subnet, gateway, virtual-router MAC, VTEP and route-target comes from
+# the rendered configs (Infrahub intent) and the lab topology input (Infrahub); router MACs are read live.
+host_role: test-host            # groups.role of the Linux test hosts in the lab topology input
+container_prefix: "clab-{lab_name}-"   # containerlab container name = prefix + node name
+mgmt_kernel_dev: eth0           # cEOS Management1 kernel device (EOS fixed name, lab_topology_input contract)
+host_offset: 10                 # host address = SVI subnet network + offset (lab addressing, not a design value)
+added_hosts: 4                  # test 3: addresses added on the pod B host, offsets host_offset+1 .. +added_hosts
+host_bond: bond0                # Linux bond for a leaf port that is a LACP channel-group member
+host_ttl: 64                    # ping -t on host A (the 64-63-62 progression starts here)
+ping_count: 5
+warm_pings: 3                   # T1: host B pings its gateway this often first, then T1 waits (settle_s) for its /32 on the serving pod B leaves
+capture_s: 25                   # tcpdump runs at most this long (timeout), packet cap below
+capture_packets: 40
+capture_start_s: 3              # wait after starting the captures before the ping
+capture_snaplen: 256
+# Test hosts run the FRR image (Alpine; bringup_lab.yml images.linux). tcpdump in it is not checked offline: installed with
+# the image's package manager (apk) when absent, over the management bridge NAT. Idempotent.
+host_prep: ["command -v tcpdump >/dev/null || apk add --no-cache tcpdump"]
+lab_flags:
+  # cEOS kernel INPUT policy DROP under WSL2/docker: set ACCEPT (iptables, ip6tables) after recording the policy found.
+  # containerlab cEOS kind page lists this as the WSL2 workaround. Lab host workaround only, not device config.
+  ceos_input_accept: true
+  # Docker's kernel default routes in the cEOS default netns show in EOS as kernel routes (preference 40) and beat BGP:
+  # delete the ones on the mgmt kernel device. Lab host workaround only.
+  ceos_delete_docker_default: true
+bgp_ready_timeout_s: 180        # until 'show bgp evpn summary' stops answering 'BGP inactive' (eAPI 1000)
+established_timeout_s: 240      # then until every EVPN overlay peer of the rendered config is Established
+settle_s: 120                   # convergence wait for a phase
+hold_s: 30                      # test 3: after the pod B control leaf has the new /32s, wait this long, then read pod A
+poll_s: 5
+# Test 2, route-target constraint variant: lab-only lines pushed to the pod A leaf and its pod A spines, then removed.
+# {asn} and {peer_group} are filled from each device's rendered config (router bgp ASN, EVPN overlay peer group).
+# EOS support of rt-membership for EVPN on cEOS 4.36.2F is UNVERIFIED: a rejection is recorded, not failed.
+rtc_add:
+  - "router bgp {asn}"
+  - "   address-family rt-membership"
+  - "      neighbor {peer_group} activate"
+rtc_remove:
+  - "router bgp {asn}"
+  - "   no address-family rt-membership"

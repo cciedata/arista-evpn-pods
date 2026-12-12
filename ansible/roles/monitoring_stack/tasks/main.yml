@@ -1,0 +1,433 @@
+---
+# Refusals first: nothing is written on the host until every input is present and the rendered files have the shape
+# the monitoring package renders.
+- name: Refuse when a required input is missing or an image is not pinned
+  ansible.builtin.assert:
+    that:
+      - monitoring_stack_rendered_dir | length > 0
+      - monitoring_stack_targets_file | length > 0
+      - monitoring_stack_probe_targets_file | length > 0
+      - monitoring_stack_env_file | length > 0
+      - monitoring_stack_network | length > 0
+      - monitoring_stack_dir is match('^/')
+      - monitoring_stack_gnmic_image is match('^[^\s<>@{}]+:[^\s/:<>@{}]+$')
+      - monitoring_stack_prometheus_image is match('^[^\s<>@{}]+:[^\s/:<>@{}]+$')
+      - monitoring_stack_grafana_image is match('^[^\s<>@{}]+:[^\s/:<>@{}]+$')
+      - monitoring_stack_blackbox_image is match('^[^\s<>@{}]+:[^\s/:<>@{}]+$')
+      - monitoring_stack_gnmic_image is not match('.*:latest$')
+      - monitoring_stack_prometheus_image is not match('.*:latest$')
+      - monitoring_stack_grafana_image is not match('.*:latest$')
+      - monitoring_stack_blackbox_image is not match('.*:latest$')
+      - monitoring_stack_evpn_exporter_image is match('^[^\s<>@{}]+:[^\s/:<>@{}]+$')
+      - monitoring_stack_evpn_exporter_image is not match('.*:latest$')
+      - monitoring_stack_alertmanager_image is match('^[^\s<>@{}]+:[^\s/:<>@{}]+$')
+      - monitoring_stack_alertmanager_image is not match('.*:latest$')
+      - monitoring_stack_pushgateway_image is match('^[^\s<>@{}]+:[^\s/:<>@{}]+$')
+      - monitoring_stack_pushgateway_image is not match('.*:latest$')
+      - monitoring_stack_live_targets | string | lower in ['true', 'false']
+    fail_msg: >-
+      refused: set monitoring_stack_rendered_dir, _targets_file, _probe_targets_file, _env_file, _network, an absolute
+      _dir, the gNMIc / Prometheus / blackbox_exporter / EVPN exporter / Alertmanager / Pushgateway / Grafana images from
+      FabricDesign as name:tag (not latest), and
+      monitoring_stack_live_targets as true or false
+
+- name: Refuse a missing or unusable Grafana admin password
+  no_log: true
+  ansible.builtin.assert:
+    that:
+      - monitoring_stack_grafana_admin_password | length > 0
+      - "'\\'' not in monitoring_stack_grafana_admin_password"
+      - "'\\n' not in monitoring_stack_grafana_admin_password"
+    fail_msg: "refused: monitoring_stack_grafana_admin_password is empty or holds a quote or line break (set it from the environment or a vault)"
+
+- name: Refuse rendered files that do not have the shape the monitoring package renders
+  ansible.builtin.assert:
+    that:
+      - monitoring_stack_scrape_target_count | int == 1
+      - monitoring_stack_target_count | int > 0
+      - monitoring_stack_gnmic_output.listen == ':' ~ monitoring_stack_gnmic_port
+      - ('--web.listen-address=:' ~ monitoring_stack_prometheus_port) in monitoring_stack_prometheus_args
+      - monitoring_stack_datasource_uid | length > 0
+      - monitoring_stack_rule_files | length == 1
+      - monitoring_stack_rule_count | int > 0
+      - monitoring_stack_dashboard_files | length > 0
+      - monitoring_stack_grafana_admin_user | length > 0                       #
+      - monitoring_stack_grafana_address | length > 0
+      - monitoring_stack_grafana_port | string is match('^[0-9]+$')
+      # probe jobs: one file_sd file, one exporter, every job a module of blackbox.yml, and the probe
+      # targets file built from the same device list as the gNMIc targets file (one target per device and module)
+      - monitoring_stack_probe_jobs | length > 0
+      - monitoring_stack_probe_sd_files | length == 1
+      - monitoring_stack_blackbox_hostports | length == 1
+      - monitoring_stack_probe_jobs | length == monitoring_stack_blackbox_modules | length
+      - monitoring_stack_probe_target_count | int == monitoring_stack_target_count | int * monitoring_stack_probe_jobs | length
+      # MON-6 EVPN route counts: one job, one exporter at the port of its config, an eAPI module entry per device, and
+      # one target per device that runs a BGP EVPN overlay (marked from its render; none marked = a stale targets file)
+      - monitoring_stack_evpn_jobs | length == 1
+      - monitoring_stack_evpn_hostports | length == 1
+      - monitoring_stack_evpn_port | string == monitoring_stack_evpn_cfg.listen_port | string
+      - monitoring_stack_evpn_keeps | length == 2
+      - monitoring_stack_evpn_module_count | int == monitoring_stack_target_count | int
+      - monitoring_stack_evpn_target_count | int > 0
+      - monitoring_stack_evpn_target_count | int <= monitoring_stack_target_count | int
+      # alert delivery and the drift report: one Alertmanager target in prometheus.yml at the
+      # address and port of alert-server.yml, a root route and its receiver, one Pushgateway job at its address and port
+      - monitoring_stack_alertmanager_targets | length == 1
+      - (monitoring_stack_alertmanager_address ~ ':' ~ monitoring_stack_alertmanager_port) in monitoring_stack_alertmanager_targets
+        or ('[' ~ monitoring_stack_alertmanager_address ~ ']:' ~ monitoring_stack_alertmanager_port) in monitoring_stack_alertmanager_targets
+      - monitoring_stack_alertmanager_cfg.route.receiver in (monitoring_stack_alertmanager_cfg.receivers | map(attribute='name') | list)
+      - monitoring_stack_pushgateway_jobs | length == 1
+      - monitoring_stack_pushgateway_targets | length == 1
+      - (monitoring_stack_pushgateway_address ~ ':' ~ monitoring_stack_pushgateway_port) in monitoring_stack_pushgateway_targets
+        or ('[' ~ monitoring_stack_pushgateway_address ~ ']:' ~ monitoring_stack_pushgateway_port) in monitoring_stack_pushgateway_targets
+    fail_msg: "refused: the rendered files in {{ monitoring_stack_rendered_dir }} disagree with each other; render them again"
+
+- name: Check that docker compose is available
+  ansible.builtin.command: docker compose version
+  changed_when: false
+
+- name: Check that the docker network exists
+  ansible.builtin.command:
+    argv: [docker, network, inspect, --format, "{{ '{{' }}json .IPAM.Config{{ '}}' }}", "{{ monitoring_stack_network }}"]
+  changed_when: false
+
+# Files on the host. Each config file restarts only the service that reads it.
+- name: Create the compose project folders
+  ansible.builtin.file:
+    path: "{{ monitoring_stack_dir }}/{{ item }}"
+    state: directory
+    mode: "0755"
+  loop: ["", gnmic, prometheus, blackbox, evpn, alertmanager, grafana/provisioning/datasources, grafana/provisioning/dashboards, grafana/dashboards]
+
+- name: Copy the gNMIc config and targets
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ monitoring_stack_dir }}/gnmic/{{ item.dest }}"
+    mode: "0644"
+  loop:
+    - {src: "{{ monitoring_stack_rendered_dir }}/gnmic.yaml", dest: gnmic.yaml}
+    - {src: "{{ monitoring_stack_targets_file }}", dest: targets.yaml}
+  notify: Restart gNMIc
+
+- name: Copy the Prometheus config
+  ansible.builtin.copy:
+    src: "{{ monitoring_stack_rendered_dir }}/prometheus.yml"
+    dest: "{{ monitoring_stack_dir }}/prometheus/prometheus.yml"
+    mode: "0644"
+  notify: Restart Prometheus
+
+- name: Copy the Prometheus alert rules
+  ansible.builtin.copy:
+    src: "{{ monitoring_stack_rendered_dir }}/{{ monitoring_stack_rules_file }}"
+    dest: "{{ monitoring_stack_dir }}/prometheus/{{ monitoring_stack_rules_file }}"
+    mode: "0644"
+  notify: Restart Prometheus
+
+- name: Copy the probe targets
+  ansible.builtin.copy:
+    src: "{{ monitoring_stack_probe_targets_file }}"
+    dest: "{{ monitoring_stack_dir }}/prometheus/{{ monitoring_stack_probe_targets_name }}"
+    mode: "0644"
+  notify: Restart Prometheus
+
+- name: Copy the blackbox_exporter module config
+  ansible.builtin.copy:
+    src: "{{ monitoring_stack_rendered_dir }}/blackbox.yml"
+    dest: "{{ monitoring_stack_dir }}/blackbox/blackbox.yml"
+    mode: "0644"
+  notify: Restart blackbox_exporter
+
+- name: Copy the EVPN exporter code and config
+  ansible.builtin.copy:
+    src: "{{ monitoring_stack_rendered_dir }}/{{ item }}"
+    dest: "{{ monitoring_stack_dir }}/evpn/{{ item }}"
+    mode: "0644"
+  loop: [evpn_exporter.py, evpn-exporter.json]
+  notify: Restart the EVPN exporter
+
+- name: Copy the Alertmanager config
+  ansible.builtin.copy:
+    src: "{{ monitoring_stack_rendered_dir }}/alertmanager.yml"
+    dest: "{{ monitoring_stack_dir }}/alertmanager/alertmanager.yml"
+    mode: "0644"
+  notify: Restart Alertmanager
+
+# The file provider rescans its folder, so a changed dashboard needs no restart.
+- name: Copy the Grafana dashboards
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ monitoring_stack_dir }}/grafana/dashboards/{{ item | basename }}"
+    mode: "0644"
+  loop: "{{ monitoring_stack_dashboard_files }}"
+
+- name: Copy the Grafana provisioning files
+  ansible.builtin.copy:
+    src: "{{ monitoring_stack_rendered_dir }}/{{ item.src }}"
+    dest: "{{ monitoring_stack_dir }}/grafana/provisioning/{{ item.dest }}"
+    mode: "0644"
+  loop:
+    - {src: grafana-datasource.yml, dest: datasources/grafana-datasource.yml}
+    - {src: grafana-dashboards.yml, dest: dashboards/grafana-dashboards.yml}
+  notify: Restart Grafana
+
+- name: Copy the collector login env file
+  no_log: true
+  diff: false
+  ansible.builtin.copy:
+    src: "{{ monitoring_stack_env_file }}"
+    dest: "{{ monitoring_stack_dir }}/gnmic.env"
+    mode: "0600"
+  notify: [Restart gNMIc, Restart the EVPN exporter]
+
+- name: Write the Grafana admin env file
+  no_log: true
+  diff: false
+  ansible.builtin.copy:
+    content: |
+      GF_SECURITY_ADMIN_USER='{{ monitoring_stack_grafana_admin_user }}'
+      GF_SECURITY_ADMIN_PASSWORD='{{ monitoring_stack_grafana_admin_password }}'
+      GF_SERVER_HTTP_PORT='{{ monitoring_stack_grafana_port }}'
+    dest: "{{ monitoring_stack_dir }}/grafana.env"
+    mode: "0600"
+  notify: Restart Grafana
+
+- name: Write the compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ monitoring_stack_dir }}/compose.yml"
+    mode: "0644"
+
+# "Running" for every container means nothing changed; compose prints Created/Recreated/Started/Removed otherwise.
+- name: Start the stack
+  ansible.builtin.command: "{{ monitoring_stack_compose }} up --detach --remove-orphans --quiet-pull"
+  register: monitoring_stack_up
+  changed_when: monitoring_stack_up.stderr is search('(Created|Recreated|Started|Removed)')
+
+- name: Restart the services whose config changed
+  ansible.builtin.meta: flush_handlers
+
+# Health. Every HTTP check runs inside the Prometheus container (its busybox wget), so it uses the stack's own network
+# and the rendered addresses, also when the host cannot reach that network (macvlan).
+- name: Wait for Prometheus ready
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO- http://127.0.0.1:{{ monitoring_stack_prometheus_port }}/-/ready"
+  register: monitoring_stack_wait
+  until: monitoring_stack_wait.rc == 0
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Wait for the gNMIc Prometheus output
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO /dev/null http://{{ monitoring_stack_gnmic_hostport }}{{ monitoring_stack_gnmic_metrics_path }}"
+  register: monitoring_stack_wait
+  until: monitoring_stack_wait.rc == 0
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Wait for blackbox_exporter health
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO /dev/null http://{{ monitoring_stack_blackbox_hostport }}/-/healthy"
+  register: monitoring_stack_wait
+  until: monitoring_stack_wait.rc == 0
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Wait for the EVPN exporter health
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO /dev/null http://{{ monitoring_stack_evpn_hostport }}/-/healthy"
+  register: monitoring_stack_wait
+  until: monitoring_stack_wait.rc == 0
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Wait for Alertmanager ready
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO /dev/null http://{{ monitoring_stack_alertmanager_targets[0] }}/-/ready"
+  register: monitoring_stack_wait
+  until: monitoring_stack_wait.rc == 0
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Wait for Pushgateway ready
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO /dev/null http://{{ monitoring_stack_pushgateway_targets[0] }}/-/ready"
+  register: monitoring_stack_wait
+  until: monitoring_stack_wait.rc == 0
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Wait for Grafana health
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO- http://grafana:{{ monitoring_stack_grafana_port }}/api/health"
+  register: monitoring_stack_wait
+  until: monitoring_stack_wait.rc == 0 and (monitoring_stack_wait.stdout | from_json).database | default('') == 'ok'
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+# Post-checks. monitoring_stack_live_targets false (no reachable switches): the two target waits check counts only and
+# the gNMI series wait is skipped; config, rules, datasource and dashboards are checked the same way in both modes.
+- name: Check the Prometheus config with promtool
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus promtool check config {{ monitoring_stack_prometheus_config_path }}"
+  changed_when: false
+
+- name: Wait for every rendered scrape target to be loaded and up
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO- http://127.0.0.1:{{ monitoring_stack_prometheus_port }}/api/v1/targets?state=active"
+  register: monitoring_stack_prom_targets
+  until: >-
+    monitoring_stack_prom_targets.rc == 0
+    and (monitoring_stack_prom_targets.stdout | from_json).data.activeTargets | selectattr('scrapePool', 'equalto', monitoring_stack_gnmic_job) | list | length == monitoring_stack_scrape_target_count | int
+    and (not monitoring_stack_live_targets | bool
+         or (monitoring_stack_prom_targets.stdout | from_json).data.activeTargets | selectattr('scrapePool', 'equalto', monitoring_stack_gnmic_job) | selectattr('health', 'equalto', 'up') | list | length == monitoring_stack_scrape_target_count | int)
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+# Probe targets: the exporter answers every probe scrape (health up); probe_success itself is the device state, not
+# a deploy result, so the role checks the count and leaves probe_success to the alert and the smoke job.
+- name: Wait for every rendered probe target to be loaded and its exporter scrape up
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO- http://127.0.0.1:{{ monitoring_stack_prometheus_port }}/api/v1/targets?state=active"
+  register: monitoring_stack_probe_reply
+  until: >-
+    monitoring_stack_probe_reply.rc == 0
+    and (monitoring_stack_probe_reply.stdout | from_json).data.activeTargets | selectattr('scrapePool', 'in', monitoring_stack_probe_job_names) | list | length == monitoring_stack_probe_target_count | int
+    and (not monitoring_stack_live_targets | bool
+         or (monitoring_stack_probe_reply.stdout | from_json).data.activeTargets | selectattr('scrapePool', 'in', monitoring_stack_probe_job_names) | selectattr('health', 'equalto', 'up') | list | length == monitoring_stack_probe_target_count | int)
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+# EVPN counts (MON-6): one scrape target per EVPN overlay device; up (an eAPI answer) only when the switches are reachable.
+- name: Wait for every EVPN count target to be loaded and up
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO- http://127.0.0.1:{{ monitoring_stack_prometheus_port }}/api/v1/targets?state=active"
+  register: monitoring_stack_evpn_reply
+  until: >-
+    monitoring_stack_evpn_reply.rc == 0
+    and (monitoring_stack_evpn_reply.stdout | from_json).data.activeTargets | selectattr('scrapePool', 'equalto', monitoring_stack_evpn_job) | list | length == monitoring_stack_evpn_target_count | int
+    and (not monitoring_stack_live_targets | bool
+         or (monitoring_stack_evpn_reply.stdout | from_json).data.activeTargets | selectattr('scrapePool', 'equalto', monitoring_stack_evpn_job) | selectattr('health', 'equalto', 'up') | list | length == monitoring_stack_evpn_target_count | int)
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Wait for a gNMI series from every target of the targets file
+  when: monitoring_stack_live_targets | bool
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - --project-name
+      - "{{ monitoring_stack_project }}"
+      - --project-directory
+      - "{{ monitoring_stack_dir }}"
+      - --file
+      - "{{ monitoring_stack_dir }}/compose.yml"
+      - exec
+      - -T
+      - prometheus
+      - wget
+      - -qO-
+      - "http://127.0.0.1:{{ monitoring_stack_prometheus_port }}/api/v1/query?query={{ ('count(count by (source) ({__name__=~\"' ~ monitoring_stack_metric_prefix ~ '_.+\"}))') | urlencode }}"
+  register: monitoring_stack_sources
+  until: >-
+    monitoring_stack_sources.rc == 0
+    and (monitoring_stack_sources.stdout | from_json).data.result | length == 1
+    and (monitoring_stack_sources.stdout | from_json).data.result[0].value[1] | int == monitoring_stack_target_count | int
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Check the Grafana datasource
+  no_log: true
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - --project-name
+      - "{{ monitoring_stack_project }}"
+      - --project-directory
+      - "{{ monitoring_stack_dir }}"
+      - --file
+      - "{{ monitoring_stack_dir }}/compose.yml"
+      - exec
+      - -T
+      - prometheus
+      - wget
+      - -qO-
+      - --header
+      - "Authorization: Basic {{ (monitoring_stack_grafana_admin_user ~ ':' ~ monitoring_stack_grafana_admin_password) | b64encode }}"
+      - "http://grafana:{{ monitoring_stack_grafana_port }}/api/datasources/uid/{{ monitoring_stack_datasource_uid }}"
+  register: monitoring_stack_ds_reply
+  changed_when: false
+  failed_when: >-
+    monitoring_stack_ds_reply.rc != 0
+    or (monitoring_stack_ds_reply.stdout | from_json).uid | default('') != monitoring_stack_datasource_uid
+    or (monitoring_stack_ds_reply.stdout | from_json).url | default('') != monitoring_stack_datasource.url
+
+- name: Check that every rendered alert rule is loaded
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO- http://127.0.0.1:{{ monitoring_stack_prometheus_port }}/api/v1/rules?type=alert"
+  register: monitoring_stack_rules_reply
+  changed_when: false
+  failed_when: >-
+    monitoring_stack_rules_reply.rc != 0
+    or (monitoring_stack_rules_reply.stdout | from_json).data.groups | map(attribute='rules') | flatten | length != monitoring_stack_rule_count | int
+
+# Prometheus sends to the rendered Alertmanager, and that Alertmanager runs the rendered route
+- name: Check that Prometheus discovered the rendered Alertmanager
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO- http://127.0.0.1:{{ monitoring_stack_prometheus_port }}/api/v1/alertmanagers"
+  register: monitoring_stack_am_reply
+  until: >-
+    monitoring_stack_am_reply.rc == 0
+    and (monitoring_stack_am_reply.stdout | from_json).data.activeAlertmanagers | length == 1
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Check the Alertmanager route receiver
+  ansible.builtin.command: "{{ monitoring_stack_compose }} exec -T prometheus wget -qO- http://{{ monitoring_stack_alertmanager_targets[0] }}/api/v2/status"
+  register: monitoring_stack_am_status
+  changed_when: false
+  failed_when: >-
+    monitoring_stack_am_status.rc != 0
+    or ((monitoring_stack_am_status.stdout | from_json).config.original | from_yaml).route.receiver != monitoring_stack_alertmanager_cfg.route.receiver
+
+- name: Check that every rendered dashboard is provisioned
+  no_log: true
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - --project-name
+      - "{{ monitoring_stack_project }}"
+      - --project-directory
+      - "{{ monitoring_stack_dir }}"
+      - --file
+      - "{{ monitoring_stack_dir }}/compose.yml"
+      - exec
+      - -T
+      - prometheus
+      - wget
+      - -qO-
+      - --header
+      - "Authorization: Basic {{ (monitoring_stack_grafana_admin_user ~ ':' ~ monitoring_stack_grafana_admin_password) | b64encode }}"
+      - "http://grafana:{{ monitoring_stack_grafana_port }}/api/dashboards/uid/{{ (lookup('ansible.builtin.file', item) | from_json).uid }}"
+  loop: "{{ monitoring_stack_dashboard_files }}"
+  register: monitoring_stack_dash_reply
+  until: monitoring_stack_dash_reply.rc == 0
+  retries: "{{ monitoring_stack_wait_retries }}"
+  delay: "{{ monitoring_stack_wait_delay }}"
+  changed_when: false
+
+- name: Report
+  ansible.builtin.debug:
+    msg: >-
+      monitoring stack up (live targets {{ monitoring_stack_live_targets | bool }}): Prometheus ready, gNMIc output answers,
+      Grafana healthy, promtool config OK, {{ monitoring_stack_scrape_target_count }} scrape target(s)
+      {{ 'up' if monitoring_stack_live_targets | bool else 'loaded' }}, {{ monitoring_stack_probe_target_count }} of
+      {{ monitoring_stack_probe_target_count }} probe target(s) loaded in {{ monitoring_stack_probe_job_names | length }} probe job(s),
+      {{ monitoring_stack_evpn_target_count }} EVPN count target(s) {{ 'up' if monitoring_stack_live_targets | bool else 'loaded' }},
+      {{ ('gNMI series from ' ~ monitoring_stack_target_count ~ ' of ' ~ monitoring_stack_target_count ~ ' target(s)')
+         if monitoring_stack_live_targets | bool
+         else (monitoring_stack_target_count ~ ' gNMI target(s) in the targets file, no up-state checked') }}, Grafana datasource {{ monitoring_stack_datasource_uid }} present,
+      {{ monitoring_stack_rule_count }} alert rule(s) loaded, {{ monitoring_stack_dashboard_files | length }} dashboard(s) provisioned,
+      Alertmanager route {{ monitoring_stack_alertmanager_cfg.route.receiver }} with {{ monitoring_stack_alertmanager_cfg.receivers | length }} receiver(s),
+      Pushgateway ready for job {{ monitoring_stack_pushgateway_job }}

@@ -1,0 +1,16 @@
+{
+ "vrfs": {
+  "TRANSIT": {
+   "peers": {
+    "2001:db8:1:104::3": {
+     "asn": "4201000504",
+     "peerState": "Established"
+    }
+   }
+  },
+  "default": {
+   "peers": {},
+   "routerId": "10.64.62.11"
+  }
+ }
+}

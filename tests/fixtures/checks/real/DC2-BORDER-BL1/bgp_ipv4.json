@@ -1,0 +1,101 @@
+{
+ "vrfs": {
+  "CITRIX": {
+   "asn": "4202000001",
+   "peers": {},
+   "routerId": "10.96.62.9",
+   "vrf": "CITRIX"
+  },
+  "DEV": {
+   "asn": "4202000001",
+   "peers": {},
+   "routerId": "10.96.62.9",
+   "vrf": "DEV"
+  },
+  "PROD": {
+   "asn": "4202000001",
+   "peers": {},
+   "routerId": "10.96.62.9",
+   "vrf": "PROD"
+  },
+  "REPLICATION": {
+   "asn": "4202000001",
+   "peers": {},
+   "routerId": "10.96.62.9",
+   "vrf": "REPLICATION"
+  },
+  "TRANSIT": {
+   "asn": "4202000001",
+   "peers": {
+    "10.96.60.0": {
+     "asn": "4202000007",
+     "description": "DC2-BORDER-EDGE1 Ethernet25/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475762.185055,
+     "version": 4
+    },
+    "10.96.60.2": {
+     "asn": "4202000007",
+     "description": "DC2-BORDER-EDGE1 Ethernet26/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475762.2436,
+     "version": 4
+    },
+    "10.96.60.4": {
+     "asn": "4202000008",
+     "description": "DC2-BORDER-EDGE2 Ethernet25/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475762.23733,
+     "version": 4
+    },
+    "10.96.60.6": {
+     "asn": "4202000008",
+     "description": "DC2-BORDER-EDGE2 Ethernet26/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Connect",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475762.245574,
+     "version": 4
+    }
+   },
+   "routerId": "10.96.62.9",
+   "vrf": "TRANSIT"
+  },
+  "default": {
+   "asn": "4202000001",
+   "peers": {},
+   "routerId": "10.96.62.9",
+   "vrf": "default"
+  }
+ }
+}

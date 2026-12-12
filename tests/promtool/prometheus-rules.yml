@@ -1,0 +1,59 @@
+groups:
+- name: fabric
+  rules:
+  - alert: bgp_session_down
+    expr: fabric_network_instances_network_instance_protocols_protocol_bgp_neighbors_neighbor_state_session_state != 6
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: 'BGP session not established: source={{ $labels.source }} network_instance_name={{ $labels.network_instance_name }} protocol_identifier={{ $labels.protocol_identifier }} protocol_name={{ $labels.protocol_name }} neighbor={{ $labels.neighbor }}'
+  - alert: fabric_link_down
+    expr: (fabric_interfaces_interface_state_oper_status{role="border_leaf",interface_name=~"Ethernet25/1|Ethernet26/1|Ethernet27/1|Ethernet28/1|Ethernet29/1|Ethernet30/1|Ethernet31/1|Ethernet32/1"} or fabric_interfaces_interface_state_oper_status{role="dci",interface_name=~"Ethernet25/1|Ethernet26/1|Ethernet27/1|Ethernet28/1|Ethernet29/1|Ethernet30/1|Ethernet31/1|Ethernet32/1"} or fabric_interfaces_interface_state_oper_status{role="leaf",interface_name=~"Ethernet49/1|Ethernet50/1|Ethernet51/1|Ethernet52/1"} or fabric_interfaces_interface_state_oper_status{role="pod_spine",interface_name=~"Ethernet1/1|Ethernet2/1|Ethernet3/1|Ethernet4/1|Ethernet5/1|Ethernet6/1|Ethernet7/1|Ethernet8/1|Ethernet9/1|Ethernet10/1|Ethernet11/1|Ethernet12/1|Ethernet13/1|Ethernet14/1|Ethernet15/1|Ethernet16/1|Ethernet17/1|Ethernet18/1|Ethernet19/1|Ethernet20/1|Ethernet21/1|Ethernet22/1|Ethernet23/1|Ethernet24/1|Ethernet25/1|Ethernet26/1|Ethernet27/1|Ethernet28/1|Ethernet29/1|Ethernet30/1|Ethernet31/1|Ethernet32/1|Ethernet49/1|Ethernet50/1|Ethernet51/1|Ethernet52/1|Ethernet53/1|Ethernet54/1|Ethernet55/1|Ethernet56/1"} or fabric_interfaces_interface_state_oper_status{role="service_leaf",interface_name=~"Ethernet25/1|Ethernet26/1|Ethernet27/1|Ethernet28/1|Ethernet29/1|Ethernet30/1|Ethernet31/1|Ethernet32/1"} or fabric_interfaces_interface_state_oper_status{role="super_spine",interface_name=~"Ethernet57/1|Ethernet58/1|Ethernet59/1|Ethernet60/1|Ethernet61/1|Ethernet62/1"}) != 1
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: 'Fabric link not up: source={{ $labels.source }} interface_name={{ $labels.interface_name }}'
+  - alert: interface_errors
+    expr: (sum by (source, dc, hall, pod, role, interface_name) (rate(fabric_interfaces_interface_state_counters_in_errors[5m])) + sum by (source, dc, hall, pod, role, interface_name) (rate(fabric_interfaces_interface_state_counters_out_errors[5m]))) > 1
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: 'Interface errors above 1/s: source={{ $labels.source }} interface_name={{ $labels.interface_name }}'
+  - alert: scrape_down
+    expr: up{job="gnmic"} == 0
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: 'Prometheus cannot scrape gNMIc: instance={{ $labels.instance }}'
+  - alert: telemetry_stale
+    expr: max by (source, dc, hall, pod, role) (changes(fabric_interfaces_interface_state_counters_in_octets[5m])) == 0
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: 'No new gNMI counter samples for 5m: source={{ $labels.source }}'
+  - alert: probe_failed
+    expr: probe_success{job=~"probe_icmp|probe_eapi|probe_gnmi"} == 0
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: 'Management probe failed: source={{ $labels.source }} module={{ $labels.module }} instance={{ $labels.instance }}'
+  - alert: config_drift
+    expr: sum by (job, instance) (drift_devices{job="drift",drift_status=~"drift|unknown"}) > 0
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: 'More than 0 device(s) in drift or unknown in the nightly drift report: job={{ $labels.job }} instance={{ $labels.instance }}'
+  - alert: drift_report_stale
+    expr: (time() - max by (job, instance) (push_time_seconds{job="drift"}) > 93600) or absent(push_time_seconds{job="drift"})
+    for: 1h
+    labels:
+      severity: warning
+    annotations:
+      summary: 'No nightly drift report pushed for 26h: job={{ $labels.job }} instance={{ $labels.instance }}'

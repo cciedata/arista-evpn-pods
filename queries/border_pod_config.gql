@@ -1,0 +1,197 @@
+# border_pod_config: every value the border pod templates (border_leaf, service_leaf, dci, edge, dmz) print for one
+# device. Loopback0 / Loopback1 by the naming-scheme names.
+# Cable peers carry their role and port address (numbered external links, edge-port VRF).
+# FabricL2Vlan: the L2-only DMZ VLANs; a switch prints those of its own pair, every template checks all of them
+#.
+query border_pod_config($device: String!) {
+  DcimDevice(name__value: $device) {
+    edges {
+      node {
+        name { value }
+        role { value }
+        asn { node { asn { value } } }
+        site { node { dc_index { value } internet_aggregates { value } allow_documentation_aggregates { value } } }
+        pod { node { pod_index { value } } }
+        loopback0: interfaces(name__value: "Loopback0") { edges { node { name { value } ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } } }
+        vtep: interfaces(name__value: "Loopback1") { edges { node { name { value } ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } } }
+        interfaces {
+          edges {
+            node {
+              __typename
+              name { value }
+              description { value }
+              status { value }
+              role { value }
+              ... on InterfacePhysical {
+                storm_control_multicast_pps { value }
+                ip_addresses { edges { node { address { value } } } }
+                connector {
+                  node {
+                    ... on DcimCable {
+                      connected_endpoints {
+                        edges {
+                          node {
+                            ... on InterfacePhysical {
+                              name { value }
+                              ip_addresses { edges { node { address { value } } } }
+                              device {
+                                node {
+                                  name { value }
+                                  ... on DcimDevice { role { value } asn { node { asn { value } } } }
+                                  loopback0: interfaces(name__value: "Loopback0") {
+                                    edges { node { ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } }
+                                  }
+                                  vtep: interfaces(name__value: "Loopback1") {
+                                    edges { node { ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } } } }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+              ... on InterfaceVirtual {
+                ip_addresses { edges { node { address { value } } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  FabricDesign {
+    edges {
+      node {
+        mgmt_vrf { value }
+        oob_gateway_host_offset { value }
+        underlay_peer_group { value }
+        overlay_peer_group { value }
+        underlay_max_routes { value }
+        overlay_max_routes { value }
+        bgp_convergence_time { value }
+        bgp_convergence_slow_peer_time { value }
+        drain_profile_name { value }
+        drain_as_path_prepend_count { value }
+        onboot_maintenance_profile_name { value }
+        onboot_maintenance_duration_s { value }
+        evpn_ebgp_multihop { value }
+        bfd_multihop_interval { value }
+        bfd_multihop_min_rx { value }
+        bfd_multihop_multiplier { value }
+        fabric_link_mtu { value }
+        tacacs_server_group { value }
+        eapi_protocol { value }
+        eapi_ssl_profile { value }
+        eapi_certificate { value }
+        eapi_certificate_key { value }
+        gnmi_transport_name { value }
+        underlay_addressing { value }
+        leaf_spanning_tree_mode { value }
+        leaf_spanning_tree_priority { value }
+        spine_spanning_tree_mode { value }
+        svi_mtu { value }
+        vxlan_encap_overhead { value }
+        vxlan_udp_port { value }
+        server_lacp_mode { value }
+        access_lacp_rate { value }
+        esi_short_prefix { value }
+        evpn_hostflap_window { value }
+        evpn_hostflap_threshold { value }
+        asn_range_first { value }
+        asn_dc_stride { value }
+        asn_pod_stride { value }
+        bum_replication { value }
+        l2_vni_dc_stride { value }
+        l2_vni_pod_stride { value }
+        edge_link_vrf { value }
+        p2p_link_prefix_length { value }
+        evpn_gateway_peer_group { value }
+        external_link_mtu { value }
+        dci_link_mtu { value }
+        evpn_gateway_max_routes { value }
+        dci_prefix_list_local { value }
+        dci_prefix_list_remote { value }
+        dci_route_map_in { value }
+        dci_route_map_out { value }
+        dci_evpn_rcf { value }
+        pod_stretched_rt_list { value }
+        stretch_vlan_first { value }
+        stretch_vlan_last { value }
+        stretch_vni_offset { value }
+        isp_max_routes { value }
+        isp_route_map_in { value }
+        isp_route_map_out { value }
+        edge_to_border_route_map { value }
+        prefix_list_aggregates { value }
+        prefix_list_aggregates_v6 { value }
+        prefix_list_default_v6 { value }
+        isp_max_routes_v6 { value }
+        p2p_link_v6_prefix_length { value }
+        prefix_list_default { value }
+        isp_max_routes_warning_percent { value }
+        isp_max_accepted_routes { value }
+        isp_max_accepted_routes_v6 { value }
+        isp_route_map_in_v6 { value }
+        isp_route_map_out_v6 { value }
+        edge_to_border_route_map_v6 { value }
+        isp_as_path_list { value }
+        isp_local_preference { value }
+        isp_asn_offset { value }
+        dci_route_types { value }
+        external_multipath_relax { value }
+        bogon_prefixes { value }
+        ipv6_vrfs { value }
+        firewall_switch_ports { value }
+        ntp_servers { value }
+        name_servers { value }
+        syslog_servers { value }
+        tacacs_servers { value }
+      }
+    }
+  }
+  # Stretched segments of both DCs: the DCI refuses their route-targets explicitly
+  FabricSegment(stretched__value: true) {
+    edges {
+      node {
+        name { value }
+        vlan_id { value }
+        l2_vni { value }
+        stretched { value }
+        site { node { dc_index { value } } }
+      }
+    }
+  }
+  FabricVRF {
+    edges { node { name { value } l3_vni { value } } }
+  }
+  FabricAttachment {
+    edges {
+      node {
+        name { value }
+        vlan_id { value }
+        switch_pair { node { name { value } members { edges { node { name { value } } } } } }
+        vrf { node { name { value } } }
+        prefix { node { prefix { value } } }
+        peer_address { node { address { value } } }
+        peer_asn { node { asn { value } } }
+        prefix_v6 { node { prefix { value } } }
+        peer_address_v6 { node { address { value } } }
+        peer_devices { edges { node { name { value } } } }
+      }
+    }
+  }
+  FabricL2Vlan {
+    edges {
+      node {
+        name { value }
+        vlan_id { value }
+        switch_pair { node { name { value } members { edges { node { name { value } } } } } }
+        gateway_devices { edges { node { name { value } } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="658" viewBox="0 0 720 658" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Pull request to build artifact</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">What runs on a pull request and after the merge</text>
+<line x1="32" y1="80" x2="688" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<g class="block" data-name="Pull request to main"><rect x="40.0" y="104.0" width="640.0" height="44.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="360.0" y="130.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Pull request to main</text>
+</g>
+<g class="block" data-name="tests / offline"><rect x="40.0" y="194.0" width="200.0" height="62.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="140.0" y="222.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">tests</text>
+<text x="140.0" y="237.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">offline</text>
+</g>
+<g class="block" data-name="pr-checks / branch-current"><rect x="260.0" y="194.0" width="200.0" height="62.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="360.0" y="222.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">pr-checks</text>
+<text x="360.0" y="237.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">branch-current</text>
+</g>
+<g class="block" data-name="pr-checks / render-diff"><rect x="480.0" y="194.0" width="200.0" height="62.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="580.0" y="222.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">pr-checks</text>
+<text x="580.0" y="237.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">render-diff</text>
+</g>
+<line x1="140.0" y1="148.0" x2="140.0" y2="186.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="140.0,194.0 136.7,185.6 143.3,185.6" fill="#5e5e5e"/>
+<line x1="360.0" y1="148.0" x2="360.0" y2="186.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,194.0 356.7,185.6 363.3,185.6" fill="#5e5e5e"/>
+<line x1="580.0" y1="148.0" x2="580.0" y2="186.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="580.0,194.0 576.7,185.6 583.3,185.6" fill="#5e5e5e"/>
+<g class="block" data-name="Merge to main"><rect x="40.0" y="302.0" width="640.0" height="44.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="360.0" y="328.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Merge to main</text>
+</g>
+<line x1="140.0" y1="256.0" x2="140.0" y2="294.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="140.0,302.0 136.7,293.6 143.3,293.6" fill="#5e5e5e"/>
+<line x1="360.0" y1="256.0" x2="360.0" y2="294.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,302.0 356.7,293.6 363.3,293.6" fill="#5e5e5e"/>
+<line x1="580.0" y1="256.0" x2="580.0" y2="294.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="580.0,302.0 576.7,293.6 583.3,293.6" fill="#5e5e5e"/>
+<g class="block" data-name="build: render"><rect x="190.0" y="392.0" width="340.0" height="44.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="360.0" y="418.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">build: render</text>
+</g>
+<line x1="360.0" y1="346.0" x2="360.0" y2="384.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,392.0 356.7,383.6 363.3,383.6" fill="#5e5e5e"/>
+<g class="block" data-name="Artifact / rendered-configs-&lt;sha&gt;"><rect x="140.0" y="482.0" width="440.0" height="58.0" rx="4" fill="#546170" filter="url(#lift)"/>
+<text x="360.0" y="508.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Artifact</text>
+<text x="360.0" y="523.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">rendered-configs-&lt;sha&gt;</text>
+</g>
+<line x1="360.0" y1="436.0" x2="360.0" y2="474.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,482.0 356.7,473.6 363.3,473.6" fill="#5e5e5e"/>
+<line x1="40.0" y1="566.0" x2="680.0" y2="566.0" stroke="#c9ced6"/>
+<rect x="40.0" y="582.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="80.0" y="593.0" font-size="9.5" fill="#1f2933">pull request</text>
+<rect x="180.1" y="582.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="220.1" y="593.0" font-size="9.5" fill="#1f2933">check or build job</text>
+<rect x="353.3" y="582.0" width="26" height="14" rx="2" fill="#5b3fa0"/>
+<text x="393.3" y="593.0" font-size="9.5" fill="#1f2933">merge</text>
+<rect x="454.9" y="582.0" width="26" height="14" rx="2" fill="#546170"/>
+<text x="494.9" y="593.0" font-size="9.5" fill="#1f2933">output</text>
+<line x1="32" y1="622" x2="688" y2="622" stroke="#c9ced6"/>
+<text x="32" y="642" font-size="9.5" fill="#5f6b7a">Three checks run in parallel; the merge needs all three.</text>
+</svg>

@@ -1,0 +1,80 @@
+{
+ "vrfs": {
+  "default": {
+   "routerId": "10.64.62.1",
+   "asn": "4201000000",
+   "peers": {
+    "Ethernet1/1": {
+     "peerState": "Established",
+     "asn": "4201001000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet2/1": {
+     "peerState": "Established",
+     "asn": "4201001000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet3/1": {
+     "peerState": "Established",
+     "asn": "4201001000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet4/1": {
+     "peerState": "Established",
+     "asn": "4201001000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet5/1": {
+     "peerState": "Established",
+     "asn": "4201002000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet6/1": {
+     "peerState": "Established",
+     "asn": "4201002000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet7/1": {
+     "peerState": "Established",
+     "asn": "4201002000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet8/1": {
+     "peerState": "Established",
+     "asn": "4201002000",
+     "upDownTime": 1000.0
+    },
+    "Ethernet57/1": {
+     "peerState": "Established",
+     "asn": "4201000001",
+     "upDownTime": 1000.0
+    },
+    "Ethernet58/1": {
+     "peerState": "Established",
+     "asn": "4201000002",
+     "upDownTime": 1000.0
+    },
+    "Ethernet59/1": {
+     "peerState": "Established",
+     "asn": "4201000003",
+     "upDownTime": 1000.0
+    },
+    "Ethernet60/1": {
+     "peerState": "Established",
+     "asn": "4201000004",
+     "upDownTime": 1000.0
+    },
+    "Ethernet61/1": {
+     "peerState": "Established",
+     "asn": "4201000005",
+     "upDownTime": 1000.0
+    },
+    "Ethernet62/1": {
+     "peerState": "Established",
+     "asn": "4201000006",
+     "upDownTime": 1000.0
+    }
+   }
+  }
+ }
+}

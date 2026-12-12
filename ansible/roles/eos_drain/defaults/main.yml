@@ -1,0 +1,12 @@
+---
+# Nothing design-related has a default: eos_drain_asn (the switch's BGP ASN), eos_drain_session_prefix
+# (FabricDesign.day2_session_prefix), eos_drain_timeout_s / eos_drain_poll_s / eos_drain_max_spines (FabricDesign
+# upgrade_drain_timeout_s / upgrade_poll_s / upgrade_max_drained_spines), and the per-host eos_pod (pod name; site
+# name for switches outside a pod) / eos_role / eos_pair come from Infrahub through the inventory.
+# eos_drain_profile_name / eos_drain_prepend_count: FabricDesign drain_profile_name / drain_as_path_prepend_count.
+eos_drain_action: drain
+# On-boot maintenance: an undrain finds unit System in on-boot maintenance (after a reload, the
+# rendered default unit profile with onboot_maintenance_duration_s). true = end it with quiesce + no quiesce (set by the
+# EOS upgrade after its verify passed); false = refuse and report the exit time (a stand-alone undrain; pass
+# -e eos_drain_end_onboot=true to end it on purpose).
+eos_drain_end_onboot: false

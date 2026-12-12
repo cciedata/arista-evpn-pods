@@ -1,0 +1,21 @@
+# diagrams_addresses: one page of every IP address with the interface and device it is on (Loopback0, the VTEP loopback,
+# point-to-point and management addresses). Addresses on no interface (attachment and gateway addresses) are read
+# through their attachment or VLAN.
+query diagrams_addresses($limit: Int!, $offset: Int!) {
+  IpamIPAddress(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        address { value }
+        interface {
+          node {
+            __typename
+            ... on InterfacePhysical { name { value } role { value } device { node { __typename name { value } } } }
+            ... on InterfaceVirtual { name { value } role { value } device { node { __typename name { value } } } }
+          }
+        }
+      }
+    }
+  }
+}

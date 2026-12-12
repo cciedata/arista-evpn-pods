@@ -1,0 +1,16 @@
+# diagrams_vrfs: one page of every VRF with its L3 VNI, role and sites.
+query diagrams_vrfs($limit: Int!, $offset: Int!) {
+  FabricVRF(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        l3_vni { value }
+        vrf_role { value }
+        description { value }
+        sites { edges { node { __typename name { value } } } }
+      }
+    }
+  }
+}

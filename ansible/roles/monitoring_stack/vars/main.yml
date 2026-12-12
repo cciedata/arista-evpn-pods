@@ -1,0 +1,106 @@
+---
+# Values derived from the rendered files (python3 -m monitoring render / targets). Nothing here is a design value.
+monitoring_stack_gnmic_cfg: "{{ lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/gnmic.yaml') | from_yaml }}"
+monitoring_stack_prometheus_cfg: "{{ lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/prometheus.yml') | from_yaml }}"
+monitoring_stack_prometheus_args: "{{ lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/prometheus.args').split() }}"
+monitoring_stack_datasource: "{{ (lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/grafana-datasource.yml') | from_yaml).datasources[0] }}"
+monitoring_stack_dashboard_provider: "{{ (lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/grafana-dashboards.yml') | from_yaml).providers[0] }}"
+monitoring_stack_grafana_server: "{{ lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/grafana-server.yml') | from_yaml }}"
+monitoring_stack_targets: "{{ lookup('ansible.builtin.file', monitoring_stack_targets_file) | from_yaml }}"
+
+# gNMIc: Prometheus scrapes it at the address the render computed; it loads targets from the loader path.
+monitoring_stack_gnmic_jobs: "{{ monitoring_stack_prometheus_cfg.scrape_configs | selectattr('static_configs', 'defined') | rejectattr('job_name', 'equalto', monitoring_stack_pushgateway_job) | list }}"
+monitoring_stack_gnmic_job: "{{ monitoring_stack_gnmic_jobs[0].job_name }}"
+monitoring_stack_scrape_targets: "{{ monitoring_stack_gnmic_jobs | map(attribute='static_configs') | flatten | map(attribute='targets') | flatten }}"
+monitoring_stack_scrape_target_count: "{{ monitoring_stack_scrape_targets | length }}"
+monitoring_stack_gnmic_hostport: "{{ monitoring_stack_scrape_targets[0] }}"
+monitoring_stack_gnmic_address: "{{ monitoring_stack_gnmic_hostport.rsplit(':', 1)[0].strip('[]') }}"
+monitoring_stack_gnmic_port: "{{ monitoring_stack_gnmic_hostport.rsplit(':', 1)[1] }}"
+monitoring_stack_gnmic_output: "{{ (monitoring_stack_gnmic_cfg.outputs.values() | list)[0] }}"
+monitoring_stack_gnmic_metrics_path: "{{ monitoring_stack_gnmic_output.path }}"
+monitoring_stack_metric_prefix: "{{ monitoring_stack_gnmic_output['metric-prefix'] }}"
+monitoring_stack_loader_path: "{{ monitoring_stack_gnmic_cfg.loader.path }}"
+monitoring_stack_target_count: "{{ monitoring_stack_targets | length }}"
+
+# Prometheus: address and port from the Grafana datasource URL the render computed.
+monitoring_stack_prometheus_hostport: "{{ monitoring_stack_datasource.url.split('://')[1].split('/')[0] }}"
+monitoring_stack_prometheus_address: "{{ monitoring_stack_prometheus_hostport.rsplit(':', 1)[0].strip('[]') }}"
+monitoring_stack_prometheus_port: "{{ monitoring_stack_prometheus_hostport.rsplit(':', 1)[1] }}"
+monitoring_stack_datasource_uid: "{{ monitoring_stack_datasource.uid }}"
+monitoring_stack_dashboards_path: "{{ monitoring_stack_dashboard_provider.options.path }}"
+
+# Grafana address (its monitoring_oob_slots slot), admin user and listen port (FabricDesign.grafana_admin_user / grafana_listen_port).
+monitoring_stack_grafana_admin_user: "{{ monitoring_stack_grafana_server.admin_user }}"
+monitoring_stack_grafana_port: "{{ monitoring_stack_grafana_server.http_port }}"
+monitoring_stack_grafana_address: "{{ monitoring_stack_grafana_server.address }}"
+
+# Alert rules and dashboards (monitoring M4/M5): the rule file prometheus.yml names (relative, so next to it) and every
+# dashboard-*.json the render wrote.
+monitoring_stack_rule_files: "{{ monitoring_stack_prometheus_cfg.rule_files | default([]) }}"
+monitoring_stack_rules_file: "{{ monitoring_stack_rule_files[0] }}"
+monitoring_stack_rules: "{{ lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/' ~ monitoring_stack_rules_file) | from_yaml }}"
+monitoring_stack_rule_count: "{{ monitoring_stack_rules.groups | map(attribute='rules') | flatten | length }}"
+monitoring_stack_prometheus_rules_path: "{{ monitoring_stack_prometheus_config_path | dirname }}/{{ monitoring_stack_rules_file }}"
+monitoring_stack_dashboard_files: "{{ query('ansible.builtin.fileglob', monitoring_stack_rendered_dir ~ '/dashboard-*.json') | sort }}"
+
+# blackbox_exporter probes (monitoring M6): the probe jobs of prometheus.yml (file_sd), the file they
+# read (relative, so next to prometheus.yml), the exporter address their relabel sends every probe to, and the probe
+# targets file python3 -m monitoring targets --probe-out wrote from the same device list as the gNMIc targets.
+monitoring_stack_probe_jobs: "{{ monitoring_stack_prometheus_cfg.scrape_configs | selectattr('file_sd_configs', 'defined') | rejectattr('job_name', 'equalto', monitoring_stack_evpn_job) | list }}"
+monitoring_stack_probe_job_names: "{{ monitoring_stack_probe_jobs | map(attribute='job_name') | list }}"
+monitoring_stack_probe_sd_files: "{{ monitoring_stack_probe_jobs | map(attribute='file_sd_configs') | flatten | map(attribute='files') | flatten | unique | list }}"
+monitoring_stack_probe_targets_name: "{{ monitoring_stack_probe_sd_files[0] }}"
+monitoring_stack_blackbox_hostports: "{{ monitoring_stack_probe_jobs | map(attribute='relabel_configs') | flatten | selectattr('target_label', 'defined') | selectattr('target_label', 'equalto', '__address__') | map(attribute='replacement') | unique | list }}"
+monitoring_stack_blackbox_hostport: "{{ monitoring_stack_blackbox_hostports[0] }}"
+monitoring_stack_blackbox_address: "{{ monitoring_stack_blackbox_hostport.rsplit(':', 1)[0].strip('[]') }}"
+monitoring_stack_blackbox_port: "{{ monitoring_stack_blackbox_hostport.rsplit(':', 1)[1] }}"
+monitoring_stack_blackbox_modules: "{{ (lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/blackbox.yml') | from_yaml).modules }}"
+monitoring_stack_probe_targets: "{{ lookup('ansible.builtin.file', monitoring_stack_probe_targets_file) | from_yaml }}"
+monitoring_stack_probe_target_count: "{{ monitoring_stack_probe_targets | map(attribute='targets') | flatten | length }}"
+monitoring_stack_prometheus_probe_targets_path: "{{ monitoring_stack_prometheus_config_path | dirname }}/{{ monitoring_stack_probe_targets_name }}"
+
+# EVPN route counts (MON-6, monitoring.evpn): the exporter config the render wrote, its scrape job in prometheus.yml (it
+# reads the same file_sd file as the probe jobs and keeps the eAPI module entries that carry the EVPN overlay label:
+# the devices whose rendered config runs a BGP EVPN overlay) and the exporter address that job's relabel sends every
+# scrape to. The module and the overlay label are read from the job's two keep relabels.
+monitoring_stack_evpn_cfg: "{{ lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/evpn-exporter.json') | from_json }}"
+monitoring_stack_evpn_job: "{{ monitoring_stack_evpn_cfg.job_name }}"
+monitoring_stack_evpn_jobs: "{{ monitoring_stack_prometheus_cfg.scrape_configs | selectattr('job_name', 'equalto', monitoring_stack_evpn_job) | list }}"
+monitoring_stack_evpn_hostports: "{{ monitoring_stack_evpn_jobs | map(attribute='relabel_configs') | flatten | selectattr('target_label', 'defined') | selectattr('target_label', 'equalto', '__address__') | map(attribute='replacement') | unique | list }}"
+monitoring_stack_evpn_hostport: "{{ monitoring_stack_evpn_hostports[0] }}"
+monitoring_stack_evpn_address: "{{ monitoring_stack_evpn_hostport.rsplit(':', 1)[0].strip('[]') }}"
+monitoring_stack_evpn_port: "{{ monitoring_stack_evpn_hostport.rsplit(':', 1)[1] }}"
+monitoring_stack_evpn_keeps: "{{ monitoring_stack_evpn_jobs[0].relabel_configs | selectattr('action', 'defined') | selectattr('action', 'equalto', 'keep') | list }}"
+monitoring_stack_evpn_module: "{{ (monitoring_stack_evpn_keeps | first).regex }}"
+monitoring_stack_evpn_overlay_label: "{{ monitoring_stack_evpn_keeps[1].source_labels[0] }}"
+monitoring_stack_evpn_overlay_value: "{{ monitoring_stack_evpn_keeps[1].regex }}"
+monitoring_stack_evpn_module_count: "{{ monitoring_stack_probe_targets | selectattr('labels.__param_module', 'equalto', monitoring_stack_evpn_module) | map(attribute='targets') | flatten | length }}"
+monitoring_stack_evpn_targets: "{{ monitoring_stack_probe_targets | selectattr('labels.__param_module', 'equalto', monitoring_stack_evpn_module) | selectattr('labels.' ~ monitoring_stack_evpn_overlay_label, 'defined') | selectattr('labels.' ~ monitoring_stack_evpn_overlay_label, 'equalto', monitoring_stack_evpn_overlay_value) | list }}"
+monitoring_stack_evpn_target_count: "{{ monitoring_stack_evpn_targets | map(attribute='targets') | flatten | length }}"
+
+# Alert delivery and the nightly drift report: Alertmanager (receivers and routes from
+# FabricDesign.monitoring_alert_delivery; UI only while Infrahub holds no targets) and the Pushgateway
+# the drift job pushes its counts to, each at its monitoring_oob_slots slot (alert-server.yml of the render); the
+# Pushgateway scrape job (honor_labels) and the alerting target of prometheus.yml must name the same address and port.
+monitoring_stack_alert_server: "{{ lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/alert-server.yml') | from_yaml }}"
+monitoring_stack_alertmanager_address: "{{ monitoring_stack_alert_server.alertmanager.address }}"
+monitoring_stack_alertmanager_port: "{{ monitoring_stack_alert_server.alertmanager.port }}"
+monitoring_stack_alertmanager_targets: "{{ monitoring_stack_prometheus_cfg.alerting.alertmanagers | map(attribute='static_configs') | flatten | map(attribute='targets') | flatten | list }}"
+monitoring_stack_alertmanager_cfg: "{{ lookup('ansible.builtin.file', monitoring_stack_rendered_dir ~ '/alertmanager.yml') | from_yaml }}"
+monitoring_stack_pushgateway_address: "{{ monitoring_stack_alert_server.pushgateway.address }}"
+monitoring_stack_pushgateway_port: "{{ monitoring_stack_alert_server.pushgateway.port }}"
+monitoring_stack_pushgateway_jobs: "{{ monitoring_stack_prometheus_cfg.scrape_configs | selectattr('honor_labels', 'defined') | list }}"
+monitoring_stack_pushgateway_job: "{{ (monitoring_stack_pushgateway_jobs | first).job_name }}"
+monitoring_stack_pushgateway_targets: "{{ monitoring_stack_pushgateway_jobs | map(attribute='static_configs') | flatten | map(attribute='targets') | flatten | list }}"
+
+# Where the images expect their files (image layout, not design).
+monitoring_stack_gnmic_config_path: "/etc/gnmic/gnmic.yaml"
+monitoring_stack_prometheus_config_path: "/etc/prometheus/prometheus.yml"
+monitoring_stack_prometheus_data_path: "/prometheus"
+monitoring_stack_blackbox_config_path: "/etc/blackbox_exporter/config.yml"
+monitoring_stack_evpn_dir_path: "/etc/evpn_exporter"
+monitoring_stack_grafana_provisioning_path: "/etc/grafana/provisioning"
+monitoring_stack_grafana_data_path: "/var/lib/grafana"
+monitoring_stack_alertmanager_config_path: "/etc/alertmanager/alertmanager.yml"
+monitoring_stack_alertmanager_data_path: "/alertmanager"
+monitoring_stack_compose: "docker compose --project-name {{ monitoring_stack_project }} --project-directory {{ monitoring_stack_dir }} --file {{ monitoring_stack_dir }}/compose.yml"

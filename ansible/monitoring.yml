@@ -1,0 +1,10 @@
+---
+# Monitoring stack (gNMIc, Prometheus, Grafana) on one Linux host with docker compose, from the files rendered by
+# python3 -m monitoring (render, targets, env). See docs/MONITORING.md.
+#   ansible-playbook -i inventory.monitoring.yml ansible/monitoring.yml
+# The remote user must be able to run docker (docker group); the play never escalates privileges.
+- name: Monitoring stack (gNMIc, Prometheus, Grafana)
+  hosts: "{{ monitoring_hosts | default('monitoring') }}"
+  gather_facts: false
+  roles:
+    - monitoring_stack

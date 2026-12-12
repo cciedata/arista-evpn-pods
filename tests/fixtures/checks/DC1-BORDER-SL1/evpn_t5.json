@@ -1,0 +1,729 @@
+{
+ "asn": "4201000003",
+ "evpnRoutes": {
+  "RD: 10.64.127.10:50001 ip-prefix 192.0.2.0/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.10",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.0/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.10:50001"
+   }
+  },
+  "RD: 10.64.127.10:50002 ip-prefix 192.0.2.0/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.10",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.0/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.10:50002"
+   }
+  },
+  "RD: 10.64.127.10:50022 ip-prefix 192.0.2.0/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.10",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.0/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.10:50022"
+   }
+  },
+  "RD: 10.64.127.10:50041 ip-prefix 192.0.2.0/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.10",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.0/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.10:50041"
+   }
+  },
+  "RD: 10.64.127.11:50001 ip-prefix 192.0.2.1/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.11",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.1/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.11:50001"
+   }
+  },
+  "RD: 10.64.127.11:50002 ip-prefix 192.0.2.1/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.11",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.1/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.11:50002"
+   }
+  },
+  "RD: 10.64.127.11:50022 ip-prefix 192.0.2.1/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.11",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.1/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.11:50022"
+   }
+  },
+  "RD: 10.64.127.11:50041 ip-prefix 192.0.2.1/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.11",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.1/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.11:50041"
+   }
+  },
+  "RD: 10.64.127.12:50001 ip-prefix 192.0.2.2/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.12",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.2/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.12:50001"
+   }
+  },
+  "RD: 10.64.127.12:50002 ip-prefix 192.0.2.2/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.12",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.2/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.12:50002"
+   }
+  },
+  "RD: 10.64.127.12:50022 ip-prefix 192.0.2.2/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.12",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.2/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.12:50022"
+   }
+  },
+  "RD: 10.64.127.12:50041 ip-prefix 192.0.2.2/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.12",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.2/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.12:50041"
+   }
+  },
+  "RD: 10.64.127.5:50001 ip-prefix 192.0.2.3/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.5",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.3/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.5:50001"
+   }
+  },
+  "RD: 10.64.127.5:50002 ip-prefix 192.0.2.3/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.5",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.3/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.5:50002"
+   }
+  },
+  "RD: 10.64.127.5:50022 ip-prefix 192.0.2.3/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.5",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.3/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.5:50022"
+   }
+  },
+  "RD: 10.64.127.5:50041 ip-prefix 192.0.2.3/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.5",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.3/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.5:50041"
+   }
+  },
+  "RD: 10.64.127.6:50001 ip-prefix 192.0.2.4/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.6",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.4/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.6:50001"
+   }
+  },
+  "RD: 10.64.127.6:50002 ip-prefix 192.0.2.4/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.6",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.4/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.6:50002"
+   }
+  },
+  "RD: 10.64.127.6:50022 ip-prefix 192.0.2.4/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.6",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.4/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.6:50022"
+   }
+  },
+  "RD: 10.64.127.6:50041 ip-prefix 192.0.2.4/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.6",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.4/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.6:50041"
+   }
+  },
+  "RD: 10.64.127.7:50001 ip-prefix 192.0.2.5/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.7",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.5/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.7:50001"
+   }
+  },
+  "RD: 10.64.127.7:50002 ip-prefix 192.0.2.5/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.7",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.5/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.7:50002"
+   }
+  },
+  "RD: 10.64.127.7:50022 ip-prefix 192.0.2.5/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.7",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.5/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.7:50022"
+   }
+  },
+  "RD: 10.64.127.7:50041 ip-prefix 192.0.2.5/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.7",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.5/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.7:50041"
+   }
+  },
+  "RD: 10.64.127.8:50001 ip-prefix 192.0.2.6/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.8",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.6/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.8:50001"
+   }
+  },
+  "RD: 10.64.127.8:50002 ip-prefix 192.0.2.6/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.8",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.6/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.8:50002"
+   }
+  },
+  "RD: 10.64.127.8:50022 ip-prefix 192.0.2.6/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.8",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.6/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.8:50022"
+   }
+  },
+  "RD: 10.64.127.8:50041 ip-prefix 192.0.2.6/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.8",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.6/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.8:50041"
+   }
+  },
+  "RD: 10.64.127.9:50001 ip-prefix 192.0.2.7/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.9",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.7/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.9:50001"
+   }
+  },
+  "RD: 10.64.127.9:50002 ip-prefix 192.0.2.7/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.9",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.7/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.9:50002"
+   }
+  },
+  "RD: 10.64.127.9:50022 ip-prefix 192.0.2.7/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.9",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.7/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.9:50022"
+   }
+  },
+  "RD: 10.64.127.9:50041 ip-prefix 192.0.2.7/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.127.9",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.7/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.127.9:50041"
+   }
+  },
+  "RD: 10.64.63.13:50001 ip-prefix 192.0.2.8/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.63.13",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50001:50001",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.8/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.63.13:50001"
+   }
+  },
+  "RD: 10.64.63.13:50002 ip-prefix 192.0.2.8/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.63.13",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50002:50002",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.8/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.63.13:50002"
+   }
+  },
+  "RD: 10.64.63.13:50022 ip-prefix 192.0.2.8/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.63.13",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50022:50022",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.8/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.63.13:50022"
+   }
+  },
+  "RD: 10.64.63.13:50041 ip-prefix 192.0.2.8/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.63.13",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50041:50041",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.8/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.63.13:50041"
+   }
+  },
+  "RD: 10.64.63.13:50100 ip-prefix 192.0.2.0/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.63.13",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50100:50100",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.0/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.63.13:50100"
+   }
+  },
+  "RD: 10.64.63.9:50100 ip-prefix 192.0.2.1/32": {
+   "evpnRoutePaths": [
+    {
+     "nextHop": "10.64.63.9",
+     "routeDetail": {
+      "extCommunities": [
+       "Route-Target-AS:50100:50100",
+       "TunnelEncap:tunnelTypeVxlan"
+      ]
+     }
+    }
+   ],
+   "routeKeyDetail": {
+    "domain": "local",
+    "ipGenPrefix": "192.0.2.1/32",
+    "nlriType": "ip-prefix",
+    "rd": "10.64.63.9:50100"
+   }
+  }
+ },
+ "routerId": "10.64.62.11",
+ "vrf": "default"
+}

@@ -1,0 +1,32 @@
+# Lab input for the live ISP route limit test (lab/checks/isp_limits.py)
+# The design values below override the FabricDesign fields of the fixture at test scale; every other value of the
+# rendered ISP policy (prefix lists, route maps, ASNs, neighbor lines) comes from the real edge_config template.
+fixture: tests/fixtures/config_DC1-BORDER-EDGE1.json
+transform: edge_config
+design_override:            # FabricDesign field names, test scale
+  isp_max_routes: 200
+  isp_max_routes_warning_percent: 50
+  isp_max_accepted_routes: 1
+isp_routers: 2              # first IPv4 ISP neighbor of each of the first two ISP routers in the render
+lab:
+  data_subnet: 172.29.251.0/24       # docker network between the cEOS Ethernet1 and the FRR peers
+  ceos_data_ip: 172.29.251.10
+  ceos_data_interface: Ethernet1
+  frr_ips: [172.29.251.21, 172.29.251.22]
+  frr_containers: [ap-frr-isp1, ap-frr-isp2]
+  frr_image: quay.io/frrouting/frr:10.2.1
+  backup_prepend: 2                 # ISP2 prepends its AS so ISP1 holds the best default before the failover
+  extra_prefix_pool: 198.19.0.0/16  # extra prefixes the ISP1 peer sends, carved as /24 (RFC 2544 range)
+  # The job sets the cEOS container's kernel INPUT policy to ACCEPT (iptables, ip6tables) after boot, after recording
+  # the policy it found: containerlab's cEOS kind page lists this as the WSL2 workaround for "ceos datapath might
+  # appear not working". Lab host workaround only, not device config; false runs without it.
+  ceos_input_accept: true
+  boot_lines:                       # lab scaffolding only, not design values
+    - ip routing
+    - logging buffered 10000 debugging
+  warning_log_regex: "(?i)maximum|threshold|limit"   # a log line with this and the peer IP = the warning
+  bgp_ready_timeout_s: 180          # after the push, until show ip bgp summary stops answering 'BGP inactive'
+  established_timeout_s: 180        # then until both ISP peers are Established
+  settle_s: 120                     # wait for a phase to converge
+  poll_s: 5
+  hold_s: 45                        # after the maximum-routes breach, how long the session state is watched

@@ -1,0 +1,41 @@
+---
+# Verify after the reload, still drained: every BGP session seen before is back and Established,
+# EVPN routes received back to the pre-upgrade count, no alert firing that was not firing before. Each condition is
+# polled until eos_upgrade_verify_timeout_s; the last reply is judged.
+- name: Wait until every BGP session is back and Established and EVPN routes are back to the pre-upgrade count
+  arista.eos.eos_command:
+    commands: "{{ eos_upgrade_bgp_commands }}"
+  register: eos_upgrade_post_bgp
+  until: >-
+    (eos_upgrade_pre_bgp.stdout | eos_bgp_problems(eos_upgrade_post_bgp.stdout)) | length == 0 and
+    (eos_upgrade_pre_bgp.stdout[eos_upgrade_evpn_index]
+     | eos_evpn_problems(eos_upgrade_post_bgp.stdout[eos_upgrade_evpn_index])) | length == 0
+  retries: "{{ ((eos_upgrade_verify_timeout_s | int) / (eos_upgrade_poll_s | int)) | round(0, 'ceil') | int }}"
+  delay: "{{ eos_upgrade_poll_s | int }}"
+  ignore_errors: true
+
+- name: Fail when BGP or EVPN did not come back
+  ansible.builtin.fail:
+    msg: >-
+      verify failed on {{ inventory_hostname }}:
+      {{ eos_upgrade_pre_bgp.stdout | eos_bgp_problems(eos_upgrade_post_bgp.stdout | default([])) }}
+      {{ eos_upgrade_pre_bgp.stdout[eos_upgrade_evpn_index]
+         | eos_evpn_problems((eos_upgrade_post_bgp.stdout | default([{}] * eos_upgrade_bgp_commands | length))[eos_upgrade_evpn_index]) }}
+  when: eos_upgrade_post_bgp is failed
+
+- name: Wait until no new alert is firing
+  ansible.builtin.uri:
+    url: "{{ eos_upgrade_prometheus_url }}/api/v1/alerts"
+    return_content: true
+  delegate_to: localhost
+  connection: local  # the play's httpapi connection must not apply to a controller task
+  register: eos_upgrade_post_alerts
+  until: (eos_upgrade_pre_alerts.json | default({}) | eos_new_alerts(eos_upgrade_post_alerts.json | default({}))) | length == 0
+  retries: "{{ ((eos_upgrade_verify_timeout_s | int) / (eos_upgrade_poll_s | int)) | round(0, 'ceil') | int }}"
+  delay: "{{ eos_upgrade_poll_s | int }}"
+  ignore_errors: true
+
+- name: Fail when a new alert is firing
+  ansible.builtin.fail:
+    msg: "new alerts after the upgrade of {{ inventory_hostname }}: {{ eos_upgrade_pre_alerts.json | default({}) | eos_new_alerts(eos_upgrade_post_alerts.json | default({})) }}"
+  when: eos_upgrade_post_alerts is failed

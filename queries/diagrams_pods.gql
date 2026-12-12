@@ -1,0 +1,16 @@
+# diagrams_pods: one page of pods with their site, hall and pod type, for the pod list and the hall diagrams.
+query diagrams_pods($limit: Int!, $offset: Int!) {
+  FabricPod(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        pod_index { value }
+        site { node { __typename name { value } } }
+        hall { node { __typename name { value } } }
+        pod_type { node { __typename name { value } pod_class { value } } }
+      }
+    }
+  }
+}

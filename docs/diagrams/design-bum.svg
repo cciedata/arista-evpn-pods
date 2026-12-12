@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="526" viewBox="0 0 720 526" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Broadcast inside a pod</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">An ARP broadcast from H1 stays in the pod&#x27;s VNI</text>
+<line x1="32" y1="80" x2="688" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<g class="block" data-name="H1 sends ARP / broadcast"><rect x="220.0" y="104.0" width="240.0" height="56.0" rx="4" fill="#2e7d32" filter="url(#lift)"/>
+<text x="340.0" y="129.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">H1 sends ARP</text>
+<text x="340.0" y="144.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">broadcast</text>
+</g>
+<g class="block" data-name="POD01-L1"><rect x="40.0" y="206.0" width="600.0" height="44.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="340.0" y="232.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">POD01-L1</text>
+</g>
+<line x1="340.0" y1="160.0" x2="340.0" y2="198.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="340.0,206.0 336.7,197.6 343.3,197.6" fill="#5e5e5e"/>
+<g class="block" data-name="The other 7 leaves / of the lab pod"><rect x="40.0" y="350.0" width="260.0" height="58.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="170.0" y="376.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">The other 7 leaves</text>
+<text x="170.0" y="391.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">of the lab pod</text>
+</g>
+<g class="block" data-name="Other pods, border pod, / other DC"><rect x="380.0" y="350.0" width="260.0" height="58.0" rx="4" fill="#546170" filter="url(#lift)"/>
+<text x="510.0" y="376.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Other pods, border pod,</text>
+<text x="510.0" y="391.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">other DC</text>
+</g>
+<line x1="170.0" y1="250.0" x2="170.0" y2="342.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="170.0,350.0 166.7,341.6 173.3,341.6" fill="#5e5e5e"/>
+<text x="179.0" y="297.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">unicast copy per VTEP</text>
+<text x="179.0" y="311.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">VNI 1011010</text>
+<line x1="510.0" y1="250.0" x2="510.0" y2="342.8" stroke="#5e5e5e" stroke-width="2.0" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polygon points="510.0,350.0 506.7,341.6 513.3,341.6" fill="#5e5e5e"/>
+<text x="519.0" y="304.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">no copies</text>
+<line x1="40.0" y1="434.0" x2="680.0" y2="434.0" stroke="#c9ced6"/>
+<rect x="40.0" y="450.0" width="26" height="14" rx="2" fill="#2e7d32"/>
+<text x="80.0" y="461.0" font-size="9.5" fill="#1f2933">server</text>
+<rect x="147.1" y="450.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="187.1" y="461.0" font-size="9.5" fill="#1f2933">leaf</text>
+<rect x="243.1" y="450.0" width="26" height="14" rx="2" fill="#546170"/>
+<text x="283.1" y="461.0" font-size="9.5" fill="#1f2933">no copy sent</text>
+<line x1="32" y1="490" x2="688" y2="490" stroke="#c9ced6"/>
+<text x="32" y="510" font-size="9.5" fill="#5f6b7a">The copies are unicast, one per VTEP; nothing leaves the pod.</text>
+</svg>

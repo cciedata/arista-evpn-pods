@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="726" viewBox="0 0 720 726" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">EVPN route propagation</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">Which route types pass between each pair of tiers</text>
+<line x1="32" y1="80" x2="688" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<g class="block" data-name="Leaves / all route types of their own pod"><rect x="100.0" y="104.0" width="380.0" height="56.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="290.0" y="129.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Leaves</text>
+<text x="290.0" y="144.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">all route types of their own pod</text>
+</g>
+<g class="block" data-name="Pod spines"><rect x="100.0" y="216.0" width="380.0" height="56.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="290.0" y="248.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Pod spines</text>
+</g>
+<line x1="290.0" y1="167.2" x2="290.0" y2="208.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="290.0,216.0 286.7,207.6 293.3,207.6" fill="#5e5e5e"/>
+<polygon points="290.0,160.0 293.3,168.4 286.7,168.4" fill="#5e5e5e"/>
+<text x="299.0" y="192.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">all types</text>
+<g class="block" data-name="Super-spines"><rect x="100.0" y="328.0" width="380.0" height="56.0" rx="4" fill="#1f3a68" filter="url(#lift)"/>
+<text x="290.0" y="360.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Super-spines</text>
+</g>
+<line x1="290.0" y1="279.2" x2="290.0" y2="320.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="290.0,328.0 286.7,319.6 293.3,319.6" fill="#5e5e5e"/>
+<polygon points="290.0,272.0 293.3,280.4 286.7,280.4" fill="#5e5e5e"/>
+<text x="299.0" y="304.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">type 5 + stretched RTs</text>
+<g class="block" data-name="Border, service and DCI switches"><rect x="100.0" y="440.0" width="380.0" height="56.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="290.0" y="472.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Border, service and DCI switches</text>
+</g>
+<line x1="290.0" y1="391.2" x2="290.0" y2="432.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="290.0,440.0 286.7,431.6 293.3,431.6" fill="#5e5e5e"/>
+<polygon points="290.0,384.0 293.3,392.4 286.7,392.4" fill="#5e5e5e"/>
+<text x="299.0" y="416.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">all except stretched RTs</text>
+<g class="block" data-name="The other DC&#x27;s DCI switches"><rect x="100.0" y="552.0" width="380.0" height="56.0" rx="4" fill="#6d4c41" filter="url(#lift)"/>
+<text x="290.0" y="584.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">The other DC&#x27;s DCI switches</text>
+</g>
+<line x1="290.0" y1="503.2" x2="290.0" y2="544.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="290.0,552.0 286.7,543.6 293.3,543.6" fill="#5e5e5e"/>
+<polygon points="290.0,496.0 293.3,504.4 286.7,504.4" fill="#5e5e5e"/>
+<text x="299.0" y="521.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">DCI only: type 5 only,</text>
+<text x="299.0" y="535.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">DCI as next hop</text>
+<line x1="40.0" y1="634.0" x2="680.0" y2="634.0" stroke="#c9ced6"/>
+<rect x="40.0" y="650.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="80.0" y="661.0" font-size="9.5" fill="#1f2933">leaf</text>
+<rect x="136.0" y="650.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="176.0" y="661.0" font-size="9.5" fill="#1f2933">pod spine</text>
+<rect x="259.6" y="650.0" width="26" height="14" rx="2" fill="#1f3a68"/>
+<text x="299.6" y="661.0" font-size="9.5" fill="#1f2933">super-spine</text>
+<rect x="394.2" y="650.0" width="26" height="14" rx="2" fill="#5b3fa0"/>
+<text x="434.2" y="661.0" font-size="9.5" fill="#1f2933">border pod</text>
+<rect x="523.3" y="650.0" width="26" height="14" rx="2" fill="#6d4c41"/>
+<text x="563.3" y="661.0" font-size="9.5" fill="#1f2933">other DC</text>
+<line x1="32" y1="690" x2="688" y2="690" stroke="#c9ced6"/>
+<text x="32" y="710" font-size="9.5" fill="#5f6b7a">Arrows run both ways: a route is passed on in either direction.</text>
+</svg>

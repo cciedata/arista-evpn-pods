@@ -1,0 +1,58 @@
+# PR checks beside tests.yml (offline test suite): the PR head contains main, and the rendered-diff report.
+name: pr-checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+jobs:
+  branch-current:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      # The base tip as fetched now (origin/<base>), not the PR event's base sha: a stale head fails here.
+      - env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python scripts/ci_branch_current.py --base "origin/$BASE_REF" --head "$HEAD_SHA"
+  render-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      # Offline: the config fixtures of both checkouts rendered with the harness rules; no Infrahub is reachable here.
+      - run: pip install "jinja2>=3.1" "pyyaml>=6.0"
+      # Fails closed on 0 renders or a changed fixture device set; label render-set-change when that is intended.
+      - env:
+          SET_CHANGE: ${{ contains(github.event.pull_request.labels.*.name, 'render-set-change') }}
+        run: |
+          allow=""
+          if [ "$SET_CHANGE" = "true" ]; then allow="--allow-set-change"; fi
+          python head/scripts/ci_render_diff.py --base base --head head --out render-diff \
+            --base-label base --head-label head $allow
+      - if: always()
+        run: |
+          cat render-diff/render-diff.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: render-diff
+          path: render-diff/
+          if-no-files-found: ignore

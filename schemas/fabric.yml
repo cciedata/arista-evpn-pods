@@ -1,0 +1,719 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+# Fabric model: pod types, pods, ASNs, VRFs, the per-pod segment set, leaf pairs, and the extensions of the base
+# schemas (device, device type, platform, interface, prefix). Every attribute is optional with no default_value:
+# a missing value is caught by the code that reads it, never filled in by the schema.
+version: "1.0"
+generics:
+  - name: SwitchPair
+    namespace: Fabric
+    label: Switch Pair
+    description: Two switches that act as one for attached hosts.
+    icon: mdi:link-variant
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: description
+        kind: Text
+        optional: true
+    relationships:
+      - name: members
+        peer: DcimDevice
+        identifier: leaf_pair__device
+        kind: Attribute
+        cardinality: many
+        optional: true
+
+nodes:
+  - name: PodType
+    namespace: Fabric
+    label: Pod Type
+    description: Switch counts and models per role, uplink pattern and rack counts of one kind of pod.
+    icon: mdi:shape-outline
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: description
+        kind: Text
+        optional: true
+      - name: pod_class
+        label: Pod class
+        kind: Dropdown
+        optional: true
+        choices:
+          - name: server
+            label: Server pod
+          - name: lab
+            label: Lab pod
+          - name: border
+            label: Border/service pod
+      - name: uplink_pattern
+        label: Uplink pattern
+        description: "How the pod reaches the super-spines: pod spine N to plane N, or every routed switch to every super-spine."
+        kind: Dropdown
+        optional: true
+        choices:
+          - name: spine_to_plane
+            label: Pod spine N to super-spine plane N
+          - name: direct_to_all_super_spines
+            label: Routed switches to all super-spines
+      - name: pod_spine_count
+        kind: Number
+        optional: true
+      - name: leaf_pair_count
+        kind: Number
+        optional: true
+      - name: border_pair_count
+        kind: Number
+        optional: true
+      - name: service_pair_count
+        kind: Number
+        optional: true
+      - name: dci_pair_count
+        kind: Number
+        optional: true
+      - name: edge_pair_count
+        kind: Number
+        optional: true
+      - name: dmz_pair_count
+        kind: Number
+        optional: true
+      - name: pair_role_order
+        label: Pair role order
+        description: "Pair roles in numbering order; switch n is member (n-1) mod 2 of pair (n-1) div 2 (ASN offset n, names)."
+        kind: List
+        optional: true
+      - name: super_spine_attached_roles
+        label: Super-spine attached roles
+        description: Device roles that connect straight to the super-spines, in super-spine port order (direct_to_all_super_spines only).
+        kind: List
+        optional: true
+      - name: links_per_super_spine
+        label: Links per super-spine
+        description: Links from each pod spine (or attached switch) to each super-spine it reaches; the only home of this count.
+        kind: Number
+        optional: true
+      - name: server_rack_count
+        kind: Number
+        optional: true
+      - name: network_rack_count
+        kind: Number
+        optional: true
+    relationships:
+      - name: pod_spine_model
+        peer: DcimDeviceType
+        identifier: pod_type__pod_spine_model
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: leaf_model
+        peer: DcimDeviceType
+        identifier: pod_type__leaf_model
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: border_model
+        label: Border/service/DCI/edge/DMZ model
+        peer: DcimDeviceType
+        identifier: pod_type__border_model
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: pods
+        peer: FabricPod
+        identifier: pod__pod_type
+        kind: Generic
+        cardinality: many
+        optional: true
+
+  - name: Pod
+    namespace: Fabric
+    label: Pod
+    description: One pod of a DC; its switches, links, addresses and racks are generator-owned.
+    icon: mdi:view-grid-outline
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    inherit_from:
+      - CoreArtifactTarget
+    uniqueness_constraints:
+      - [site, pod_index__value]
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: description
+        kind: Text
+        optional: true
+      - name: pod_index
+        label: Pod index
+        description: Index of the pod inside its DC; drives its /18, ASNs, VNIs and super-spine ports (0 = border pod).
+        kind: Number
+        optional: true
+    relationships:
+      - name: site
+        peer: LocationSite
+        identifier: pod__site
+        kind: Attribute
+        cardinality: one
+        optional: false
+      - name: hall
+        peer: LocationHall
+        identifier: pod__hall
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: pod_type
+        peer: FabricPodType
+        identifier: pod__pod_type
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: allocation_block
+        label: Allocation block
+        description: The pod's /18; set by the generator from the pod index.
+        peer: IpamPrefix
+        identifier: pod__allocation_block
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: racks
+        peer: LocationRack
+        identifier: pod__rack
+        kind: Generic
+        cardinality: many
+        optional: true
+      - name: devices
+        peer: DcimDevice
+        identifier: pod__device
+        kind: Generic
+        cardinality: many
+        optional: true
+      - name: segments
+        peer: FabricSegment
+        identifier: pod__segment
+        kind: Generic
+        cardinality: many
+        optional: true
+      # stretched segments of the DC that span this pod
+      - name: stretched_segments
+        peer: FabricSegment
+        identifier: segment__stretched_pod
+        kind: Generic
+        cardinality: many
+        optional: true
+      - name: stretch_approvals
+        peer: FabricStretchApproval
+        identifier: stretch_approval__pod
+        kind: Generic
+        cardinality: many
+        optional: true
+
+  - name: AutonomousSystem
+    namespace: Fabric
+    label: Autonomous System
+    icon: mdi:sitemap
+    include_in_menu: true
+    human_friendly_id:
+      - asn__value
+    display_label: "AS{{ asn__value }}"
+    attributes:
+      - name: asn
+        label: ASN
+        kind: Number
+        unique: true
+        optional: false
+      - name: description
+        kind: Text
+        optional: true
+    relationships:
+      - name: devices
+        peer: DcimDevice
+        identifier: autonomous_system__device
+        kind: Generic
+        cardinality: many
+        optional: true
+
+  - name: VRF
+    namespace: Fabric
+    label: VRF
+    icon: mdi:router
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: l3_vni
+        label: L3 VNI
+        kind: Number
+        unique: true
+        optional: true
+      - name: vrf_role
+        label: VRF role
+        kind: Dropdown
+        optional: true
+        choices:
+          - name: tenant
+            label: Tenant VRF
+          - name: transit
+            label: Transit toward the firewalls
+      # stable per VRF: a regrouped or reordered cluster list moves no VLAN or subnet
+      - name: attachment_index
+        label: Attachment index
+        description: "Firewall attachment of this VRF: VLAN = firewall_attachment_vlan_base + this, /29 number this."
+        kind: Number
+        unique: true
+        optional: true
+      - name: description
+        kind: Text
+        optional: true
+    relationships:
+      - name: sites
+        peer: LocationSite
+        identifier: vrf__site
+        kind: Attribute
+        cardinality: many
+        optional: true
+      - name: segment_templates
+        peer: FabricSegmentTemplate
+        identifier: segment_template__vrf
+        kind: Generic
+        cardinality: many
+        optional: true
+
+  - name: SegmentTemplate
+    namespace: Fabric
+    label: Segment Template
+    description: One entry of the per-pod segment set; the generator copies every entry into every server pod.
+    icon: mdi:lan
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: vlan_id
+        label: VLAN ID
+        kind: Number
+        unique: true
+        optional: true
+      - name: subnet_index
+        label: Subnet index
+        description: Index of this segment's /24 inside the pod /18.
+        kind: Number
+        unique: true
+        optional: true
+      - name: description
+        kind: Text
+        optional: true
+    relationships:
+      - name: vrf
+        peer: FabricVRF
+        identifier: segment_template__vrf
+        kind: Attribute
+        cardinality: one
+        optional: true
+
+  - name: Segment
+    namespace: Fabric
+    label: Segment
+    description: A VLAN and its L2 VNI in one pod (or DC-wide when stretched); generator-owned.
+    icon: mdi:lan-connect
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: vlan_id
+        label: VLAN ID
+        kind: Number
+        optional: true
+      - name: l2_vni
+        label: L2 VNI
+        kind: Number
+        unique: true
+        optional: true
+      - name: stretched
+        description: Stretched across pods of one DC (approved segment, reserved DC-wide range).
+        kind: Boolean
+        optional: true
+    relationships:
+      - name: template
+        peer: FabricSegmentTemplate
+        identifier: segment__template
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: vrf
+        peer: FabricVRF
+        identifier: segment__vrf
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: pod
+        peer: FabricPod
+        identifier: pod__segment
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: site
+        peer: LocationSite
+        identifier: segment__site
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: prefix
+        peer: IpamPrefix
+        identifier: segment__prefix
+        kind: Attribute
+        cardinality: one
+        optional: true
+      # a stretched segment: its approval and the pods it spans (pod stays empty)
+      - name: stretch_approval
+        peer: FabricStretchApproval
+        identifier: segment__stretch_approval
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: stretched_pods
+        peer: FabricPod
+        identifier: segment__stretched_pod
+        kind: Attribute
+        cardinality: many
+        optional: true
+
+  # Input: one approved cross-pod stretched segment of one DC
+  - name: StretchApproval
+    namespace: Fabric
+    label: Stretch Approval
+    description: "An approved stretched segment: VLAN, /24 of the DC stretch /18, VRF, DC and spanned pods."
+    icon: mdi:arrow-expand-horizontal
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    uniqueness_constraints:
+      - ["site", "vlan_id__value"]
+      - ["site", "subnet_index__value"]
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: vlan_id
+        label: VLAN ID
+        description: In stretch_vlan_first..stretch_vlan_last of FabricDesign.
+        kind: Number
+        optional: false     # part of a uniqueness constraint
+      - name: subnet_index
+        label: Subnet index
+        description: Index of the segment's /24 inside the DC stretch /18 (stretch_block_index).
+        kind: Number
+        optional: false     # part of a uniqueness constraint
+      - name: description
+        kind: Text
+        optional: true
+    relationships:
+      - name: site
+        peer: LocationSite
+        identifier: stretch_approval__site
+        kind: Attribute
+        cardinality: one
+        optional: false     # part of the uniqueness constraints
+      - name: vrf
+        peer: FabricVRF
+        identifier: stretch_approval__vrf
+        kind: Attribute
+        cardinality: one
+        optional: false
+      - name: pods
+        peer: FabricPod
+        identifier: stretch_approval__pod
+        kind: Attribute
+        cardinality: many
+        optional: false
+
+  - name: EsiPair
+    namespace: Fabric
+    label: ESI Leaf Pair
+    description: Leaf pair with EVPN ESI all-active server homing; generator-owned.
+    icon: mdi:link-variant
+    include_in_menu: true
+    inherit_from:
+      - FabricSwitchPair
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+
+  # One VRF attachment of a firewall cluster on its attach pair
+  - name: Attachment
+    namespace: Fabric
+    label: Firewall Attachment
+    description: "A firewall cluster's VLAN, subnet and address in one VRF on its attach pair; generator-owned."
+    icon: mdi:wall-fire
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    uniqueness_constraints:
+      - ["switch_pair", "vlan_id__value"]
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: vlan_id
+        label: VLAN ID
+        kind: Number
+        optional: false     # part of the uniqueness constraint
+      - name: description
+        kind: Text
+        optional: true
+    relationships:
+      - name: switch_pair
+        label: Attach pair
+        peer: FabricSwitchPair
+        identifier: attachment__switch_pair
+        kind: Attribute
+        cardinality: one
+        optional: false
+      - name: vrf
+        label: VRF
+        peer: FabricVRF
+        identifier: attachment__vrf
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: prefix
+        peer: IpamPrefix
+        identifier: attachment__prefix
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: peer_devices
+        label: Firewall units
+        peer: DcimDevice
+        identifier: attachment__peer_device
+        kind: Attribute
+        cardinality: many
+        optional: true
+      - name: peer_address
+        label: Cluster address
+        peer: IpamIPAddress
+        identifier: attachment__peer_address
+        kind: Attribute
+        cardinality: one
+        optional: true
+      # IPv6 VRFs only
+      - name: prefix_v6
+        label: IPv6 prefix
+        peer: IpamPrefix
+        identifier: attachment__prefix_v6
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: peer_address_v6
+        label: Cluster IPv6 address
+        peer: IpamIPAddress
+        identifier: attachment__peer_address_v6
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: peer_asn
+        label: Cluster ASN
+        peer: FabricAutonomousSystem
+        identifier: attachment__peer_asn
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: pod
+        description: The pod whose generator run owns the attachment.
+        peer: FabricPod
+        identifier: pod__attachment
+        kind: Attribute
+        cardinality: one
+        optional: true
+
+  # An L2-only VLAN on a switch pair; the gateway is on a firewall cluster
+  #
+  - name: L2Vlan
+    namespace: Fabric
+    label: L2-only VLAN
+    description: "A VLAN that only bridges on one switch pair; its gateway is a firewall cluster address. Generator-owned."
+    icon: mdi:lan-pending
+    include_in_menu: true
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    uniqueness_constraints:
+      - ["switch_pair", "vlan_id__value"]
+    attributes:
+      - name: name
+        kind: Text
+        unique: true
+        optional: false
+      - name: vlan_id
+        label: VLAN ID
+        kind: Number
+        optional: false
+      - name: description
+        kind: Text
+        optional: true
+    relationships:
+      - name: switch_pair
+        label: Switch pair
+        peer: FabricSwitchPair
+        identifier: l2vlan__switch_pair
+        kind: Attribute
+        cardinality: one
+        optional: false
+      - name: prefix
+        peer: IpamPrefix
+        identifier: l2vlan__prefix
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: gateway_devices
+        label: Gateway firewall units
+        peer: DcimDevice
+        identifier: l2vlan__gateway_device
+        kind: Attribute
+        cardinality: many
+        optional: true
+      - name: gateway_address
+        label: Gateway address
+        peer: IpamIPAddress
+        identifier: l2vlan__gateway_address
+        kind: Attribute
+        cardinality: one
+        optional: true
+      # DMZ reachable from the internet over IPv6
+      - name: prefix_v6
+        label: IPv6 prefix
+        peer: IpamPrefix
+        identifier: l2vlan__prefix_v6
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: gateway_address_v6
+        label: Gateway IPv6 address
+        peer: IpamIPAddress
+        identifier: l2vlan__gateway_address_v6
+        kind: Attribute
+        cardinality: one
+        optional: true
+      - name: pod
+        description: The pod whose generator run owns the VLAN.
+        peer: FabricPod
+        identifier: pod__l2vlan
+        kind: Attribute
+        cardinality: one
+        optional: true
+
+extensions:
+  nodes:
+    - kind: DcimDevice
+      relationships:
+        - name: asn
+          label: ASN
+          peer: FabricAutonomousSystem
+          identifier: autonomous_system__device
+          kind: Attribute
+          cardinality: one
+          optional: true
+        - name: switch_pair
+          label: Switch Pair
+          peer: FabricSwitchPair
+          identifier: leaf_pair__device
+          kind: Attribute
+          cardinality: one
+          optional: true
+        - name: pod
+          peer: FabricPod
+          identifier: pod__device
+          kind: Attribute
+          cardinality: one
+          optional: true
+        # One-hop site for inventory grouping (site.name); every device sits in a DC
+        - name: site
+          peer: LocationSite
+          identifier: device__site
+          kind: Attribute
+          cardinality: one
+          optional: false
+        # One-hop hall for inventory grouping (hall.name); every device sits in a rack of a hall
+        - name: hall
+          peer: LocationHall
+          identifier: device__hall
+          kind: Attribute
+          cardinality: one
+          optional: false
+    # Port maps per model: every value comes from the object file, no defaults.
+    - kind: DcimDeviceType
+      attributes:
+        - name: front_panel_port_count
+          label: Front-panel port count
+          kind: Number
+          optional: true
+        - name: management_interface
+          label: Management interface
+          kind: Text
+          optional: true
+        - name: port_groups
+          label: Port groups
+          description: "List of {speed_gbps, interfaces}: EOS interface names per port speed, in port order."
+          kind: JSON
+          optional: true
+        - name: height_verified
+          label: Height verified
+          description: True when the height comes from a cited Arista source; false when it is a placeholder to check.
+          kind: Boolean
+          optional: true
+        - name: port_map_verified
+          label: Port map verified
+          description: True when the names come from a measured interface map; false until checked on cEOS.
+          kind: Boolean
+          optional: true
+      relationships:
+        - name: platform
+          peer: DcimPlatform
+          identifier: device_type__platform
+          kind: Attribute
+          cardinality: one
+          optional: true
+    # Per-port exception to the storm-control multicast level, for heavy-multicast servers
+    - kind: InterfacePhysical
+      attributes:
+        - name: storm_control_multicast_pps
+          label: Storm-control multicast override (pps)
+          description: "Server port only: replaces FabricDesign.storm_control_multicast_pps on this port"
+          kind: Number
+          optional: true
+    - kind: DcimPlatform
+      attributes:
+        - name: os_version
+          label: OS Version
+          description: Target OS release for devices on this platform.
+          kind: Text
+          optional: true

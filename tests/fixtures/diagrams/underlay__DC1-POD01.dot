@@ -1,0 +1,78 @@
+digraph "DC1-POD01" {
+  label="DC1-POD01: eBGP underlay\n20 devices, 64 eBGP sessions on 40 device pairs (one session per fabric cable, peering on the interface); each line: lower-tier port - upper-tier port, under the device pair"; labelloc=t; fontname=Helvetica; fontsize=14;
+  rankdir=LR; newrank=true; nodesep=0.25; ranksep=4; splines=true; remincross=false;
+  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=9];
+  edge [fontname=Helvetica, fontsize=7, labelfontsize=7, arrowhead=none, color="#666666"];
+  subgraph cluster_0 {
+    label="DC1-POD01 / leaf"; fontsize=10; style="solid"; color="#999999";
+    "DC1-POD01-L1" [label="DC1-POD01-L1\nleaf\nAS 4201001001\nLo0 10.64.126.5/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L2" [label="DC1-POD01-L2\nleaf\nAS 4201001002\nLo0 10.64.126.6/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L3" [label="DC1-POD01-L3\nleaf\nAS 4201001003\nLo0 10.64.126.7/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L4" [label="DC1-POD01-L4\nleaf\nAS 4201001004\nLo0 10.64.126.8/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L5" [label="DC1-POD01-L5\nleaf\nAS 4201001005\nLo0 10.64.126.9/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L6" [label="DC1-POD01-L6\nleaf\nAS 4201001006\nLo0 10.64.126.10/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L7" [label="DC1-POD01-L7\nleaf\nAS 4201001007\nLo0 10.64.126.11/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L8" [label="DC1-POD01-L8\nleaf\nAS 4201001008\nLo0 10.64.126.12/32", fillcolor="#d0e0e3"];
+    { rank=same; "DC1-POD01-L8" -> "DC1-POD01-L7" -> "DC1-POD01-L6" -> "DC1-POD01-L5" -> "DC1-POD01-L4" -> "DC1-POD01-L3" -> "DC1-POD01-L2" -> "DC1-POD01-L1" [style=invis]; }
+  }
+  subgraph cluster_1 {
+    label="DC1-POD01 / pod_spine"; fontsize=10; style="solid"; color="#999999";
+    "DC1-POD01-S1" [label="DC1-POD01-S1\npod_spine\nAS 4201001000\nLo0 10.64.126.1/32", fillcolor="#ead1dc", width="4.8"];
+    "DC1-POD01-S2" [label="DC1-POD01-S2\npod_spine\nAS 4201001000\nLo0 10.64.126.2/32", fillcolor="#ead1dc", width="4.8"];
+    "DC1-POD01-S3" [label="DC1-POD01-S3\npod_spine\nAS 4201001000\nLo0 10.64.126.3/32", fillcolor="#ead1dc", width="4.8"];
+    "DC1-POD01-S4" [label="DC1-POD01-S4\npod_spine\nAS 4201001000\nLo0 10.64.126.4/32", fillcolor="#ead1dc", width="4.8"];
+    { rank=same; "DC1-POD01-S4" -> "DC1-POD01-S3" -> "DC1-POD01-S2" -> "DC1-POD01-S1" [style=invis]; }
+  }
+  subgraph cluster_2 {
+    label="DC1-BORDER / super_spine"; fontsize=10; style="dashed"; color="#999999";
+    "DC1-SS1A" [label="DC1-SS1A\nsuper_spine\nAS 4201000000\nLo0 10.64.62.1/32", fillcolor="#c9daf8"];
+    "DC1-SS1B" [label="DC1-SS1B\nsuper_spine\nAS 4201000000\nLo0 10.64.62.2/32", fillcolor="#c9daf8"];
+    "DC1-SS2A" [label="DC1-SS2A\nsuper_spine\nAS 4201000000\nLo0 10.64.62.3/32", fillcolor="#c9daf8"];
+    "DC1-SS2B" [label="DC1-SS2B\nsuper_spine\nAS 4201000000\nLo0 10.64.62.4/32", fillcolor="#c9daf8"];
+    "DC1-SS3A" [label="DC1-SS3A\nsuper_spine\nAS 4201000000\nLo0 10.64.62.5/32", fillcolor="#c9daf8"];
+    "DC1-SS3B" [label="DC1-SS3B\nsuper_spine\nAS 4201000000\nLo0 10.64.62.6/32", fillcolor="#c9daf8"];
+    "DC1-SS4A" [label="DC1-SS4A\nsuper_spine\nAS 4201000000\nLo0 10.64.62.7/32", fillcolor="#c9daf8"];
+    "DC1-SS4B" [label="DC1-SS4B\nsuper_spine\nAS 4201000000\nLo0 10.64.62.8/32", fillcolor="#c9daf8"];
+    { rank=same; "DC1-SS4B" -> "DC1-SS4A" -> "DC1-SS3B" -> "DC1-SS3A" -> "DC1-SS2B" -> "DC1-SS2A" -> "DC1-SS1B" -> "DC1-SS1A" [style=invis]; }
+  }
+  "DC1-POD01-L1" -> "DC1-POD01-S1" [label="DC1-POD01-L1 - DC1-POD01-S1\nEthernet49/1 - Ethernet1/1", fontcolor="#333333"];
+  "DC1-POD01-L1" -> "DC1-POD01-S2" [label="DC1-POD01-L1 - DC1-POD01-S2\nEthernet50/1 - Ethernet1/1", fontcolor="#333333"];
+  "DC1-POD01-L1" -> "DC1-POD01-S3" [label="DC1-POD01-L1 - DC1-POD01-S3\nEthernet51/1 - Ethernet1/1", fontcolor="#333333"];
+  "DC1-POD01-L1" -> "DC1-POD01-S4" [label="DC1-POD01-L1 - DC1-POD01-S4\nEthernet52/1 - Ethernet1/1", fontcolor="#333333"];
+  "DC1-POD01-L2" -> "DC1-POD01-S1" [label="DC1-POD01-L2 - DC1-POD01-S1\nEthernet49/1 - Ethernet2/1", fontcolor="#333333"];
+  "DC1-POD01-L2" -> "DC1-POD01-S2" [label="DC1-POD01-L2 - DC1-POD01-S2\nEthernet50/1 - Ethernet2/1", fontcolor="#333333"];
+  "DC1-POD01-L2" -> "DC1-POD01-S3" [label="DC1-POD01-L2 - DC1-POD01-S3\nEthernet51/1 - Ethernet2/1", fontcolor="#333333"];
+  "DC1-POD01-L2" -> "DC1-POD01-S4" [label="DC1-POD01-L2 - DC1-POD01-S4\nEthernet52/1 - Ethernet2/1", fontcolor="#333333"];
+  "DC1-POD01-L3" -> "DC1-POD01-S1" [label="DC1-POD01-L3 - DC1-POD01-S1\nEthernet49/1 - Ethernet3/1", fontcolor="#333333"];
+  "DC1-POD01-L3" -> "DC1-POD01-S2" [label="DC1-POD01-L3 - DC1-POD01-S2\nEthernet50/1 - Ethernet3/1", fontcolor="#333333"];
+  "DC1-POD01-L3" -> "DC1-POD01-S3" [label="DC1-POD01-L3 - DC1-POD01-S3\nEthernet51/1 - Ethernet3/1", fontcolor="#333333"];
+  "DC1-POD01-L3" -> "DC1-POD01-S4" [label="DC1-POD01-L3 - DC1-POD01-S4\nEthernet52/1 - Ethernet3/1", fontcolor="#333333"];
+  "DC1-POD01-L4" -> "DC1-POD01-S1" [label="DC1-POD01-L4 - DC1-POD01-S1\nEthernet49/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-L4" -> "DC1-POD01-S2" [label="DC1-POD01-L4 - DC1-POD01-S2\nEthernet50/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-L4" -> "DC1-POD01-S3" [label="DC1-POD01-L4 - DC1-POD01-S3\nEthernet51/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-L4" -> "DC1-POD01-S4" [label="DC1-POD01-L4 - DC1-POD01-S4\nEthernet52/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-L5" -> "DC1-POD01-S1" [label="DC1-POD01-L5 - DC1-POD01-S1\nEthernet49/1 - Ethernet5/1", fontcolor="#333333"];
+  "DC1-POD01-L5" -> "DC1-POD01-S2" [label="DC1-POD01-L5 - DC1-POD01-S2\nEthernet50/1 - Ethernet5/1", fontcolor="#333333"];
+  "DC1-POD01-L5" -> "DC1-POD01-S3" [label="DC1-POD01-L5 - DC1-POD01-S3\nEthernet51/1 - Ethernet5/1", fontcolor="#333333"];
+  "DC1-POD01-L5" -> "DC1-POD01-S4" [label="DC1-POD01-L5 - DC1-POD01-S4\nEthernet52/1 - Ethernet5/1", fontcolor="#333333"];
+  "DC1-POD01-L6" -> "DC1-POD01-S1" [label="DC1-POD01-L6 - DC1-POD01-S1\nEthernet49/1 - Ethernet6/1", fontcolor="#333333"];
+  "DC1-POD01-L6" -> "DC1-POD01-S2" [label="DC1-POD01-L6 - DC1-POD01-S2\nEthernet50/1 - Ethernet6/1", fontcolor="#333333"];
+  "DC1-POD01-L6" -> "DC1-POD01-S3" [label="DC1-POD01-L6 - DC1-POD01-S3\nEthernet51/1 - Ethernet6/1", fontcolor="#333333"];
+  "DC1-POD01-L6" -> "DC1-POD01-S4" [label="DC1-POD01-L6 - DC1-POD01-S4\nEthernet52/1 - Ethernet6/1", fontcolor="#333333"];
+  "DC1-POD01-L7" -> "DC1-POD01-S1" [label="DC1-POD01-L7 - DC1-POD01-S1\nEthernet49/1 - Ethernet7/1", fontcolor="#333333"];
+  "DC1-POD01-L7" -> "DC1-POD01-S2" [label="DC1-POD01-L7 - DC1-POD01-S2\nEthernet50/1 - Ethernet7/1", fontcolor="#333333"];
+  "DC1-POD01-L7" -> "DC1-POD01-S3" [label="DC1-POD01-L7 - DC1-POD01-S3\nEthernet51/1 - Ethernet7/1", fontcolor="#333333"];
+  "DC1-POD01-L7" -> "DC1-POD01-S4" [label="DC1-POD01-L7 - DC1-POD01-S4\nEthernet52/1 - Ethernet7/1", fontcolor="#333333"];
+  "DC1-POD01-L8" -> "DC1-POD01-S1" [label="DC1-POD01-L8 - DC1-POD01-S1\nEthernet49/1 - Ethernet8/1", fontcolor="#333333"];
+  "DC1-POD01-L8" -> "DC1-POD01-S2" [label="DC1-POD01-L8 - DC1-POD01-S2\nEthernet50/1 - Ethernet8/1", fontcolor="#333333"];
+  "DC1-POD01-L8" -> "DC1-POD01-S3" [label="DC1-POD01-L8 - DC1-POD01-S3\nEthernet51/1 - Ethernet8/1", fontcolor="#333333"];
+  "DC1-POD01-L8" -> "DC1-POD01-S4" [label="DC1-POD01-L8 - DC1-POD01-S4\nEthernet52/1 - Ethernet8/1", fontcolor="#333333"];
+  "DC1-POD01-S1" -> "DC1-SS1A" [label="DC1-POD01-S1 - DC1-SS1A\nEthernet49/1 - Ethernet1/1\nEthernet50/1 - Ethernet2/1\nEthernet51/1 - Ethernet3/1\nEthernet52/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-S1" -> "DC1-SS1B" [label="DC1-POD01-S1 - DC1-SS1B\nEthernet53/1 - Ethernet1/1\nEthernet54/1 - Ethernet2/1\nEthernet55/1 - Ethernet3/1\nEthernet56/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-S2" -> "DC1-SS2A" [label="DC1-POD01-S2 - DC1-SS2A\nEthernet49/1 - Ethernet1/1\nEthernet50/1 - Ethernet2/1\nEthernet51/1 - Ethernet3/1\nEthernet52/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-S2" -> "DC1-SS2B" [label="DC1-POD01-S2 - DC1-SS2B\nEthernet53/1 - Ethernet1/1\nEthernet54/1 - Ethernet2/1\nEthernet55/1 - Ethernet3/1\nEthernet56/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-S3" -> "DC1-SS3A" [label="DC1-POD01-S3 - DC1-SS3A\nEthernet49/1 - Ethernet1/1\nEthernet50/1 - Ethernet2/1\nEthernet51/1 - Ethernet3/1\nEthernet52/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-S3" -> "DC1-SS3B" [label="DC1-POD01-S3 - DC1-SS3B\nEthernet53/1 - Ethernet1/1\nEthernet54/1 - Ethernet2/1\nEthernet55/1 - Ethernet3/1\nEthernet56/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-S4" -> "DC1-SS4A" [label="DC1-POD01-S4 - DC1-SS4A\nEthernet49/1 - Ethernet1/1\nEthernet50/1 - Ethernet2/1\nEthernet51/1 - Ethernet3/1\nEthernet52/1 - Ethernet4/1", fontcolor="#333333"];
+  "DC1-POD01-S4" -> "DC1-SS4B" [label="DC1-POD01-S4 - DC1-SS4B\nEthernet53/1 - Ethernet1/1\nEthernet54/1 - Ethernet2/1\nEthernet55/1 - Ethernet3/1\nEthernet56/1 - Ethernet4/1", fontcolor="#333333"];
+}

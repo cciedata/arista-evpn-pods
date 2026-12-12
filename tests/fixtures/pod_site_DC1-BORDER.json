@@ -1,0 +1,2154 @@
+{
+ "FabricDesign": {
+  "edges": [
+   {
+    "node": {
+     "asn_dc_stride": {
+      "value": 1000000
+     },
+     "asn_pod_stride": {
+      "value": 1000
+     },
+     "asn_range_first": {
+      "value": 4200000000
+     },
+     "asn_range_last": {
+      "value": 4294967294
+     },
+     "border_edge_links": {
+      "value": 2
+     },
+     "border_edge_ports": {
+      "value": [
+       "Ethernet33/1",
+       "Ethernet34/1",
+       "Ethernet35/1",
+       "Ethernet36/1"
+      ]
+     },
+     "border_uplink_ports": {
+      "value": [
+       "Ethernet25/1",
+       "Ethernet26/1",
+       "Ethernet27/1",
+       "Ethernet28/1",
+       "Ethernet29/1",
+       "Ethernet30/1",
+       "Ethernet31/1",
+       "Ethernet32/1"
+      ]
+     },
+     "central_block_index": {
+      "value": 0
+     },
+     "dc_block_prefix_length": {
+      "value": 11
+     },
+     "dci_circuit_ports": {
+      "value": [
+       "Ethernet33/1",
+       "Ethernet34/1",
+       "Ethernet35/1",
+       "Ethernet36/1"
+      ]
+     },
+     "dci_link_subnet_index": {
+      "value": 59
+     },
+     "dmz_firewall_vrf": {
+      "value": "TRANSIT"
+     },
+     "dmz_gateway_host": {
+      "value": 1
+     },
+     "dmz_subnet_index_first": {
+      "value": 48
+     },
+     "dmz_switch_ports": {
+      "value": [
+       "Ethernet1/1",
+       "Ethernet2/1"
+      ]
+     },
+     "dmz_unit_ports": {
+      "value": [
+       "eth3",
+       "eth4"
+      ]
+     },
+     "dmz_vlan_base": {
+      "value": 3900
+     },
+     "dmz_vlan_count": {
+      "value": 8
+     },
+     "edge_border_ports": {
+      "value": [
+       "Ethernet25/1",
+       "Ethernet26/1",
+       "Ethernet27/1",
+       "Ethernet28/1"
+      ]
+     },
+     "edge_isp_ports": {
+      "value": [
+       "Ethernet29/1",
+       "Ethernet30/1",
+       "Ethernet31/1",
+       "Ethernet32/1"
+      ]
+     },
+     "edge_link_vrf": {
+      "value": "TRANSIT"
+     },
+     "external_link_subnet_index": {
+      "value": 60
+     },
+     "firewall_asn_offset": {
+      "value": 500
+     },
+     "firewall_attach_role": {
+      "value": "service_leaf"
+     },
+     "firewall_attachment_peer_host": {
+      "value": 3
+     },
+     "firewall_attachment_prefix_length": {
+      "value": 29
+     },
+     "firewall_attachment_subnet_index": {
+      "value": 61
+     },
+     "firewall_attachment_switch_hosts": {
+      "value": [
+       1,
+       2
+      ]
+     },
+     "firewall_attachment_vlan_base": {
+      "value": 3800
+     },
+     "firewall_cluster_ports": {
+      "value": 2
+     },
+     "firewall_clusters": {
+      "value": [
+       {
+        "index": 0,
+        "name": "FW1",
+        "units": 2,
+        "vrfs": [
+         "PROD"
+        ]
+       },
+       {
+        "index": 1,
+        "name": "FW2",
+        "units": 2,
+        "vrfs": [
+         "DEV"
+        ]
+       },
+       {
+        "index": 2,
+        "name": "FW3",
+        "units": 2,
+        "vrfs": [
+         "CITRIX"
+        ]
+       },
+       {
+        "index": 3,
+        "name": "FW4",
+        "units": 2,
+        "vrfs": [
+         "REPLICATION"
+        ]
+       },
+       {
+        "index": 4,
+        "name": "FW5",
+        "units": 2,
+        "vrfs": [
+         "TRANSIT"
+        ]
+       }
+      ]
+     },
+     "firewall_oob_slot_first": {
+      "value": 100
+     },
+     "firewall_switch_ports": {
+      "value": [
+       "Ethernet1/1",
+       "Ethernet2/1",
+       "Ethernet3/1",
+       "Ethernet4/1",
+       "Ethernet5/1",
+       "Ethernet6/1",
+       "Ethernet7/1",
+       "Ethernet8/1",
+       "Ethernet9/1",
+       "Ethernet10/1"
+      ]
+     },
+     "firewall_unit_ports": {
+      "value": [
+       "eth1",
+       "eth2"
+      ]
+     },
+     "generator_max_concurrent_saves": {
+      "value": 10
+     },
+     "generator_max_removed_devices": {
+      "value": 0
+     },
+     "generator_read_page_size": {
+      "value": 250
+     },
+     "generator_removal_allowed_pods": {
+      "value": []
+     },
+     "generator_save_errors_listed": {
+      "value": 20
+     },
+     "ipv6_vrfs": {
+      "value": [
+       "TRANSIT"
+      ]
+     },
+     "isp_asn_offset": {
+      "value": 600
+     },
+     "isp_links_per_edge_switch": {
+      "value": 2
+     },
+     "isp_oob_slot_first": {
+      "value": 140
+     },
+     "isp_router_ports": {
+      "value": [
+       "eth1",
+       "eth2",
+       "eth3",
+       "eth4"
+      ]
+     },
+     "isp_routers_per_edge": {
+      "value": 2
+     },
+     "l2_vni_dc_stride": {
+      "value": 1000000
+     },
+     "l2_vni_pod_index_max": {
+      "value": 89
+     },
+     "l2_vni_pod_stride": {
+      "value": 10000
+     },
+     "leaf_pairs_per_rack": {
+      "value": 1
+     },
+     "leaf_server_ports": {
+      "value": [
+       "Ethernet1",
+       "Ethernet2",
+       "Ethernet3",
+       "Ethernet4",
+       "Ethernet5",
+       "Ethernet6",
+       "Ethernet7",
+       "Ethernet8",
+       "Ethernet9",
+       "Ethernet10",
+       "Ethernet11",
+       "Ethernet12",
+       "Ethernet13",
+       "Ethernet14",
+       "Ethernet15",
+       "Ethernet16",
+       "Ethernet17",
+       "Ethernet18",
+       "Ethernet19",
+       "Ethernet20",
+       "Ethernet21",
+       "Ethernet22",
+       "Ethernet23",
+       "Ethernet24",
+       "Ethernet25",
+       "Ethernet26",
+       "Ethernet27",
+       "Ethernet28",
+       "Ethernet29",
+       "Ethernet30",
+       "Ethernet31",
+       "Ethernet32"
+      ]
+     },
+     "leaf_uplink_ports": {
+      "value": [
+       "Ethernet49/1",
+       "Ethernet50/1",
+       "Ethernet51/1",
+       "Ethernet52/1"
+      ]
+     },
+     "leaf_uplinks_per_pod_spine": {
+      "value": 1
+     },
+     "loopback0_subnet_index": {
+      "value": 62
+     },
+     "name": {
+      "value": "global"
+     },
+     "oob_block_prefix_length": {
+      "value": 16
+     },
+     "oob_host_offset": {
+      "value": 10
+     },
+     "oob_subnet_prefix_length": {
+      "value": 24
+     },
+     "p2p_link_prefix_length": {
+      "value": 31
+     },
+     "p2p_link_v6_prefix_length": {
+      "value": 127
+     },
+     "platform": {
+      "node": {
+       "id": "DcimPlatform:Arista EOS"
+      }
+     },
+     "pod_block_prefix_length": {
+      "value": 18
+     },
+     "pod_spine_downlink_ports": {
+      "value": [
+       "Ethernet1/1",
+       "Ethernet2/1",
+       "Ethernet3/1",
+       "Ethernet4/1",
+       "Ethernet5/1",
+       "Ethernet6/1",
+       "Ethernet7/1",
+       "Ethernet8/1",
+       "Ethernet9/1",
+       "Ethernet10/1",
+       "Ethernet11/1",
+       "Ethernet12/1",
+       "Ethernet13/1",
+       "Ethernet14/1",
+       "Ethernet15/1",
+       "Ethernet16/1",
+       "Ethernet17/1",
+       "Ethernet18/1",
+       "Ethernet19/1",
+       "Ethernet20/1",
+       "Ethernet21/1",
+       "Ethernet22/1",
+       "Ethernet23/1",
+       "Ethernet24/1",
+       "Ethernet25/1",
+       "Ethernet26/1",
+       "Ethernet27/1",
+       "Ethernet28/1",
+       "Ethernet29/1",
+       "Ethernet30/1",
+       "Ethernet31/1",
+       "Ethernet32/1"
+      ]
+     },
+     "pod_spine_uplink_ports": {
+      "value": [
+       "Ethernet49/1",
+       "Ethernet50/1",
+       "Ethernet51/1",
+       "Ethernet52/1",
+       "Ethernet53/1",
+       "Ethernet54/1",
+       "Ethernet55/1",
+       "Ethernet56/1"
+      ]
+     },
+     "segment_prefix_length": {
+      "value": 24
+     },
+     "servers_per_rack": {
+      "value": 32
+     },
+     "standin_mgmt_interface": {
+      "value": "eth0"
+     },
+     "stretch_block_index": {
+      "value": 127
+     },
+     "stretch_vlan_first": {
+      "value": 3000
+     },
+     "stretch_vlan_last": {
+      "value": 3199
+     },
+     "stretch_vni_offset": {
+      "value": 900000
+     },
+     "super_spine_border_ports": {
+      "value": [
+       "Ethernet57/1",
+       "Ethernet58/1",
+       "Ethernet59/1",
+       "Ethernet60/1",
+       "Ethernet61/1",
+       "Ethernet62/1"
+      ]
+     },
+     "super_spine_boxes_per_plane": {
+      "value": 2
+     },
+     "super_spine_model": {
+      "node": {
+       "front_panel_port_count": {
+        "value": 64
+       },
+       "height": {
+        "value": 2
+       },
+       "id": "DcimDeviceType:DCS-7060DX5-64S",
+       "management_interface": {
+        "value": "Management1"
+       },
+       "name": {
+        "value": "DCS-7060DX5-64S"
+       },
+       "port_groups": {
+        "value": [
+         {
+          "interfaces": [
+           "Ethernet1/1",
+           "Ethernet2/1",
+           "Ethernet3/1",
+           "Ethernet4/1",
+           "Ethernet5/1",
+           "Ethernet6/1",
+           "Ethernet7/1",
+           "Ethernet8/1",
+           "Ethernet9/1",
+           "Ethernet10/1",
+           "Ethernet11/1",
+           "Ethernet12/1",
+           "Ethernet13/1",
+           "Ethernet14/1",
+           "Ethernet15/1",
+           "Ethernet16/1",
+           "Ethernet17/1",
+           "Ethernet18/1",
+           "Ethernet19/1",
+           "Ethernet20/1",
+           "Ethernet21/1",
+           "Ethernet22/1",
+           "Ethernet23/1",
+           "Ethernet24/1",
+           "Ethernet25/1",
+           "Ethernet26/1",
+           "Ethernet27/1",
+           "Ethernet28/1",
+           "Ethernet29/1",
+           "Ethernet30/1",
+           "Ethernet31/1",
+           "Ethernet32/1",
+           "Ethernet33/1",
+           "Ethernet34/1",
+           "Ethernet35/1",
+           "Ethernet36/1",
+           "Ethernet37/1",
+           "Ethernet38/1",
+           "Ethernet39/1",
+           "Ethernet40/1",
+           "Ethernet41/1",
+           "Ethernet42/1",
+           "Ethernet43/1",
+           "Ethernet44/1",
+           "Ethernet45/1",
+           "Ethernet46/1",
+           "Ethernet47/1",
+           "Ethernet48/1",
+           "Ethernet49/1",
+           "Ethernet50/1",
+           "Ethernet51/1",
+           "Ethernet52/1",
+           "Ethernet53/1",
+           "Ethernet54/1",
+           "Ethernet55/1",
+           "Ethernet56/1",
+           "Ethernet57/1",
+           "Ethernet58/1",
+           "Ethernet59/1",
+           "Ethernet60/1",
+           "Ethernet61/1",
+           "Ethernet62/1",
+           "Ethernet63/1",
+           "Ethernet64/1"
+          ],
+          "speed_gbps": 400
+         }
+        ]
+       }
+      }
+     },
+     "super_spine_planes": {
+      "value": 4
+     },
+     "super_spine_rack_count": {
+      "value": 2
+     },
+     "v6_attachment_subnet_index_first": {
+      "value": 256
+     },
+     "v6_dmz_subnet_index_first": {
+      "value": 512
+     },
+     "v6_isp_link_subnet_index": {
+      "value": 1
+     },
+     "v6_link_subnet_index": {
+      "value": 0
+     },
+     "v6_subnet_prefix_length": {
+      "value": 64
+     },
+     "vlan_id_max": {
+      "value": 4094
+     },
+     "vtep_subnet_index": {
+      "value": 63
+     }
+    }
+   }
+  ]
+ },
+ "FabricPod": {
+  "edges": [
+   {
+    "node": {
+     "hall": {
+      "node": {
+       "id": "LocationHall:DC1-CENTRAL",
+       "name": {
+        "value": "DC1-CENTRAL"
+       }
+      }
+     },
+     "id": "FabricPod:DC1-BORDER",
+     "name": {
+      "value": "DC1-BORDER"
+     },
+     "pod_index": {
+      "value": 0
+     },
+     "pod_type": {
+      "node": {
+       "border_model": {
+        "node": {
+         "front_panel_port_count": {
+          "value": 36
+         },
+         "height": {
+          "value": 1
+         },
+         "id": "DcimDeviceType:DCS-7280CR3A-24D12",
+         "management_interface": {
+          "value": "Management1"
+         },
+         "name": {
+          "value": "DCS-7280CR3A-24D12"
+         },
+         "port_groups": {
+          "value": [
+           {
+            "interfaces": [
+             "Ethernet1/1",
+             "Ethernet2/1",
+             "Ethernet3/1",
+             "Ethernet4/1",
+             "Ethernet5/1",
+             "Ethernet6/1",
+             "Ethernet7/1",
+             "Ethernet8/1",
+             "Ethernet9/1",
+             "Ethernet10/1",
+             "Ethernet11/1",
+             "Ethernet12/1",
+             "Ethernet13/1",
+             "Ethernet14/1",
+             "Ethernet15/1",
+             "Ethernet16/1",
+             "Ethernet17/1",
+             "Ethernet18/1",
+             "Ethernet19/1",
+             "Ethernet20/1",
+             "Ethernet21/1",
+             "Ethernet22/1",
+             "Ethernet23/1",
+             "Ethernet24/1"
+            ],
+            "speed_gbps": 100
+           },
+           {
+            "interfaces": [
+             "Ethernet25/1",
+             "Ethernet26/1",
+             "Ethernet27/1",
+             "Ethernet28/1",
+             "Ethernet29/1",
+             "Ethernet30/1",
+             "Ethernet31/1",
+             "Ethernet32/1",
+             "Ethernet33/1",
+             "Ethernet34/1",
+             "Ethernet35/1",
+             "Ethernet36/1"
+            ],
+            "speed_gbps": 400
+           }
+          ]
+         }
+        }
+       },
+       "border_pair_count": {
+        "value": 1
+       },
+       "dci_pair_count": {
+        "value": 1
+       },
+       "dmz_pair_count": {
+        "value": 1
+       },
+       "edge_pair_count": {
+        "value": 1
+       },
+       "leaf_model": {
+        "node": null
+       },
+       "leaf_pair_count": {
+        "value": 0
+       },
+       "links_per_super_spine": {
+        "value": 1
+       },
+       "name": {
+        "value": "border"
+       },
+       "network_rack_count": {
+        "value": 5
+       },
+       "pair_role_order": {
+        "value": [
+         "border_leaf",
+         "service_leaf",
+         "dci",
+         "edge",
+         "dmz"
+        ]
+       },
+       "pod_class": {
+        "value": "border"
+       },
+       "pod_spine_count": {
+        "value": 0
+       },
+       "pod_spine_model": {
+        "node": null
+       },
+       "server_rack_count": {
+        "value": 0
+       },
+       "service_pair_count": {
+        "value": 1
+       },
+       "super_spine_attached_roles": {
+        "value": [
+         "border_leaf",
+         "service_leaf",
+         "dci"
+        ]
+       },
+       "uplink_pattern": {
+        "value": "direct_to_all_super_spines"
+       }
+      }
+     },
+     "site": {
+      "node": {
+       "dc_index": {
+        "value": 1
+       },
+       "fabric_block": {
+        "node": {
+         "id": "IpamPrefix:10.64.0.0/11",
+         "ip_namespace": {
+          "node": {
+           "id": "IpamNamespace:default"
+          }
+         },
+         "prefix": {
+          "value": "10.64.0.0/11"
+         }
+        }
+       },
+       "id": "LocationSite:DC1",
+       "internet_aggregates": {
+        "value": [
+         "198.18.0.0/22",
+         "2001:db8:1::/48"
+        ]
+       },
+       "name": {
+        "value": "DC1"
+       },
+       "oob_block": {
+        "node": {
+         "id": "IpamPrefix:10.200.0.0/16",
+         "prefix": {
+          "value": "10.200.0.0/16"
+         }
+        }
+       },
+       "pods": {
+        "edges": [
+         {
+          "node": {
+           "name": {
+            "value": "DC1-BORDER"
+           },
+           "pod_index": {
+            "value": 0
+           },
+           "pod_type": {
+            "node": {
+             "links_per_super_spine": {
+              "value": 1
+             },
+             "uplink_pattern": {
+              "value": "direct_to_all_super_spines"
+             }
+            }
+           }
+          }
+         },
+         {
+          "node": {
+           "name": {
+            "value": "DC1-POD01"
+           },
+           "pod_index": {
+            "value": 1
+           },
+           "pod_type": {
+            "node": {
+             "links_per_super_spine": {
+              "value": 4
+             },
+             "uplink_pattern": {
+              "value": "spine_to_plane"
+             }
+            }
+           }
+          }
+         },
+         {
+          "node": {
+           "name": {
+            "value": "DC1-POD02"
+           },
+           "pod_index": {
+            "value": 2
+           },
+           "pod_type": {
+            "node": {
+             "links_per_super_spine": {
+              "value": 4
+             },
+             "uplink_pattern": {
+              "value": "spine_to_plane"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "FabricSegmentTemplate": {
+  "edges": [
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1010",
+     "name": {
+      "value": "PROD-1010"
+     },
+     "subnet_index": {
+      "value": 0
+     },
+     "vlan_id": {
+      "value": 1010
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1011",
+     "name": {
+      "value": "PROD-1011"
+     },
+     "subnet_index": {
+      "value": 1
+     },
+     "vlan_id": {
+      "value": 1011
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1012",
+     "name": {
+      "value": "PROD-1012"
+     },
+     "subnet_index": {
+      "value": 2
+     },
+     "vlan_id": {
+      "value": 1012
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1013",
+     "name": {
+      "value": "PROD-1013"
+     },
+     "subnet_index": {
+      "value": 3
+     },
+     "vlan_id": {
+      "value": 1013
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1014",
+     "name": {
+      "value": "PROD-1014"
+     },
+     "subnet_index": {
+      "value": 4
+     },
+     "vlan_id": {
+      "value": 1014
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1015",
+     "name": {
+      "value": "PROD-1015"
+     },
+     "subnet_index": {
+      "value": 5
+     },
+     "vlan_id": {
+      "value": 1015
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1016",
+     "name": {
+      "value": "PROD-1016"
+     },
+     "subnet_index": {
+      "value": 6
+     },
+     "vlan_id": {
+      "value": 1016
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1017",
+     "name": {
+      "value": "PROD-1017"
+     },
+     "subnet_index": {
+      "value": 7
+     },
+     "vlan_id": {
+      "value": 1017
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1040",
+     "name": {
+      "value": "PROD-1040"
+     },
+     "subnet_index": {
+      "value": 8
+     },
+     "vlan_id": {
+      "value": 1040
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1041",
+     "name": {
+      "value": "PROD-1041"
+     },
+     "subnet_index": {
+      "value": 9
+     },
+     "vlan_id": {
+      "value": 1041
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1042",
+     "name": {
+      "value": "PROD-1042"
+     },
+     "subnet_index": {
+      "value": 10
+     },
+     "vlan_id": {
+      "value": 1042
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1043",
+     "name": {
+      "value": "PROD-1043"
+     },
+     "subnet_index": {
+      "value": 11
+     },
+     "vlan_id": {
+      "value": 1043
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1044",
+     "name": {
+      "value": "PROD-1044"
+     },
+     "subnet_index": {
+      "value": 12
+     },
+     "vlan_id": {
+      "value": 1044
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1045",
+     "name": {
+      "value": "PROD-1045"
+     },
+     "subnet_index": {
+      "value": 13
+     },
+     "vlan_id": {
+      "value": 1045
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1046",
+     "name": {
+      "value": "PROD-1046"
+     },
+     "subnet_index": {
+      "value": 14
+     },
+     "vlan_id": {
+      "value": 1046
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1047",
+     "name": {
+      "value": "PROD-1047"
+     },
+     "subnet_index": {
+      "value": 15
+     },
+     "vlan_id": {
+      "value": 1047
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1048",
+     "name": {
+      "value": "PROD-1048"
+     },
+     "subnet_index": {
+      "value": 16
+     },
+     "vlan_id": {
+      "value": 1048
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1049",
+     "name": {
+      "value": "PROD-1049"
+     },
+     "subnet_index": {
+      "value": 17
+     },
+     "vlan_id": {
+      "value": 1049
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1050",
+     "name": {
+      "value": "PROD-1050"
+     },
+     "subnet_index": {
+      "value": 18
+     },
+     "vlan_id": {
+      "value": 1050
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:PROD-1051",
+     "name": {
+      "value": "PROD-1051"
+     },
+     "subnet_index": {
+      "value": 19
+     },
+     "vlan_id": {
+      "value": 1051
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1110",
+     "name": {
+      "value": "DEV-1110"
+     },
+     "subnet_index": {
+      "value": 20
+     },
+     "vlan_id": {
+      "value": 1110
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1111",
+     "name": {
+      "value": "DEV-1111"
+     },
+     "subnet_index": {
+      "value": 21
+     },
+     "vlan_id": {
+      "value": 1111
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1112",
+     "name": {
+      "value": "DEV-1112"
+     },
+     "subnet_index": {
+      "value": 22
+     },
+     "vlan_id": {
+      "value": 1112
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1113",
+     "name": {
+      "value": "DEV-1113"
+     },
+     "subnet_index": {
+      "value": 23
+     },
+     "vlan_id": {
+      "value": 1113
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1114",
+     "name": {
+      "value": "DEV-1114"
+     },
+     "subnet_index": {
+      "value": 24
+     },
+     "vlan_id": {
+      "value": 1114
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1115",
+     "name": {
+      "value": "DEV-1115"
+     },
+     "subnet_index": {
+      "value": 25
+     },
+     "vlan_id": {
+      "value": 1115
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1116",
+     "name": {
+      "value": "DEV-1116"
+     },
+     "subnet_index": {
+      "value": 26
+     },
+     "vlan_id": {
+      "value": 1116
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1117",
+     "name": {
+      "value": "DEV-1117"
+     },
+     "subnet_index": {
+      "value": 27
+     },
+     "vlan_id": {
+      "value": 1117
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1118",
+     "name": {
+      "value": "DEV-1118"
+     },
+     "subnet_index": {
+      "value": 28
+     },
+     "vlan_id": {
+      "value": 1118
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1140",
+     "name": {
+      "value": "DEV-1140"
+     },
+     "subnet_index": {
+      "value": 29
+     },
+     "vlan_id": {
+      "value": 1140
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1141",
+     "name": {
+      "value": "DEV-1141"
+     },
+     "subnet_index": {
+      "value": 30
+     },
+     "vlan_id": {
+      "value": 1141
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1142",
+     "name": {
+      "value": "DEV-1142"
+     },
+     "subnet_index": {
+      "value": 31
+     },
+     "vlan_id": {
+      "value": 1142
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1143",
+     "name": {
+      "value": "DEV-1143"
+     },
+     "subnet_index": {
+      "value": 32
+     },
+     "vlan_id": {
+      "value": 1143
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1144",
+     "name": {
+      "value": "DEV-1144"
+     },
+     "subnet_index": {
+      "value": 33
+     },
+     "vlan_id": {
+      "value": 1144
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1145",
+     "name": {
+      "value": "DEV-1145"
+     },
+     "subnet_index": {
+      "value": 34
+     },
+     "vlan_id": {
+      "value": 1145
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1146",
+     "name": {
+      "value": "DEV-1146"
+     },
+     "subnet_index": {
+      "value": 35
+     },
+     "vlan_id": {
+      "value": 1146
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1147",
+     "name": {
+      "value": "DEV-1147"
+     },
+     "subnet_index": {
+      "value": 36
+     },
+     "vlan_id": {
+      "value": 1147
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1148",
+     "name": {
+      "value": "DEV-1148"
+     },
+     "subnet_index": {
+      "value": 37
+     },
+     "vlan_id": {
+      "value": 1148
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1149",
+     "name": {
+      "value": "DEV-1149"
+     },
+     "subnet_index": {
+      "value": 38
+     },
+     "vlan_id": {
+      "value": 1149
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:DEV-1150",
+     "name": {
+      "value": "DEV-1150"
+     },
+     "subnet_index": {
+      "value": 39
+     },
+     "vlan_id": {
+      "value": 1150
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:DEV",
+       "name": {
+        "value": "DEV"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:CITRIX-1500",
+     "name": {
+      "value": "CITRIX-1500"
+     },
+     "subnet_index": {
+      "value": 40
+     },
+     "vlan_id": {
+      "value": 1500
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:CITRIX",
+       "name": {
+        "value": "CITRIX"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:CITRIX-1501",
+     "name": {
+      "value": "CITRIX-1501"
+     },
+     "subnet_index": {
+      "value": 41
+     },
+     "vlan_id": {
+      "value": 1501
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:CITRIX",
+       "name": {
+        "value": "CITRIX"
+       }
+      }
+     }
+    }
+   },
+   {
+    "node": {
+     "id": "FabricSegmentTemplate:REPLICATION-1598",
+     "name": {
+      "value": "REPLICATION-1598"
+     },
+     "subnet_index": {
+      "value": 42
+     },
+     "vlan_id": {
+      "value": 1598
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:REPLICATION",
+       "name": {
+        "value": "REPLICATION"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "FabricStretchApproval": {
+  "edges": [
+   {
+    "node": {
+     "id": "FabricStretchApproval:DC1-PROD-3000",
+     "name": {
+      "value": "DC1-PROD-3000"
+     },
+     "pods": {
+      "edges": [
+       {
+        "node": {
+         "id": "FabricPod:DC1-POD01",
+         "name": {
+          "value": "DC1-POD01"
+         },
+         "pod_type": {
+          "node": {
+           "pod_class": {
+            "value": "lab"
+           }
+          }
+         },
+         "site": {
+          "node": {
+           "name": {
+            "value": "DC1"
+           }
+          }
+         }
+        }
+       },
+       {
+        "node": {
+         "id": "FabricPod:DC1-POD02",
+         "name": {
+          "value": "DC1-POD02"
+         },
+         "pod_type": {
+          "node": {
+           "pod_class": {
+            "value": "lab"
+           }
+          }
+         },
+         "site": {
+          "node": {
+           "name": {
+            "value": "DC1"
+           }
+          }
+         }
+        }
+       }
+      ]
+     },
+     "site": {
+      "node": {
+       "name": {
+        "value": "DC1"
+       }
+      }
+     },
+     "subnet_index": {
+      "value": 0
+     },
+     "vlan_id": {
+      "value": 3000
+     },
+     "vrf": {
+      "node": {
+       "id": "FabricVRF:PROD",
+       "name": {
+        "value": "PROD"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "FabricVRF": {
+  "edges": [
+   {
+    "node": {
+     "attachment_index": {
+      "value": 0
+     },
+     "id": "FabricVRF:PROD",
+     "name": {
+      "value": "PROD"
+     },
+     "vrf_role": {
+      "value": "tenant"
+     }
+    }
+   },
+   {
+    "node": {
+     "attachment_index": {
+      "value": 1
+     },
+     "id": "FabricVRF:DEV",
+     "name": {
+      "value": "DEV"
+     },
+     "vrf_role": {
+      "value": "tenant"
+     }
+    }
+   },
+   {
+    "node": {
+     "attachment_index": {
+      "value": 2
+     },
+     "id": "FabricVRF:CITRIX",
+     "name": {
+      "value": "CITRIX"
+     },
+     "vrf_role": {
+      "value": "tenant"
+     }
+    }
+   },
+   {
+    "node": {
+     "attachment_index": {
+      "value": 3
+     },
+     "id": "FabricVRF:REPLICATION",
+     "name": {
+      "value": "REPLICATION"
+     },
+     "vrf_role": {
+      "value": "tenant"
+     }
+    }
+   },
+   {
+    "node": {
+     "attachment_index": {
+      "value": 4
+     },
+     "id": "FabricVRF:TRANSIT",
+     "name": {
+      "value": "TRANSIT"
+     },
+     "vrf_role": {
+      "value": "transit"
+     }
+    }
+   }
+  ]
+ },
+ "LocationSite": {
+  "edges": [
+   {
+    "node": {
+     "dc_index": {
+      "value": 1
+     },
+     "name": {
+      "value": "DC1"
+     },
+     "pods": {
+      "edges": [
+       {
+        "node": {
+         "name": {
+          "value": "DC1-BORDER"
+         },
+         "pod_type": {
+          "node": {
+           "border_model": {
+            "node": {
+             "front_panel_port_count": {
+              "value": 36
+             },
+             "height": {
+              "value": 1
+             },
+             "id": "DcimDeviceType:DCS-7280CR3A-24D12",
+             "management_interface": {
+              "value": "Management1"
+             },
+             "name": {
+              "value": "DCS-7280CR3A-24D12"
+             },
+             "port_groups": {
+              "value": [
+               {
+                "interfaces": [
+                 "Ethernet1/1",
+                 "Ethernet2/1",
+                 "Ethernet3/1",
+                 "Ethernet4/1",
+                 "Ethernet5/1",
+                 "Ethernet6/1",
+                 "Ethernet7/1",
+                 "Ethernet8/1",
+                 "Ethernet9/1",
+                 "Ethernet10/1",
+                 "Ethernet11/1",
+                 "Ethernet12/1",
+                 "Ethernet13/1",
+                 "Ethernet14/1",
+                 "Ethernet15/1",
+                 "Ethernet16/1",
+                 "Ethernet17/1",
+                 "Ethernet18/1",
+                 "Ethernet19/1",
+                 "Ethernet20/1",
+                 "Ethernet21/1",
+                 "Ethernet22/1",
+                 "Ethernet23/1",
+                 "Ethernet24/1"
+                ],
+                "speed_gbps": 100
+               },
+               {
+                "interfaces": [
+                 "Ethernet25/1",
+                 "Ethernet26/1",
+                 "Ethernet27/1",
+                 "Ethernet28/1",
+                 "Ethernet29/1",
+                 "Ethernet30/1",
+                 "Ethernet31/1",
+                 "Ethernet32/1",
+                 "Ethernet33/1",
+                 "Ethernet34/1",
+                 "Ethernet35/1",
+                 "Ethernet36/1"
+                ],
+                "speed_gbps": 400
+               }
+              ]
+             }
+            }
+           },
+           "dci_pair_count": {
+            "value": 1
+           },
+           "pod_class": {
+            "value": "border"
+           }
+          }
+         }
+        }
+       },
+       {
+        "node": {
+         "name": {
+          "value": "DC1-POD01"
+         },
+         "pod_type": {
+          "node": {
+           "border_model": {
+            "node": null
+           },
+           "dci_pair_count": {
+            "value": null
+           },
+           "pod_class": {
+            "value": "lab"
+           }
+          }
+         }
+        }
+       },
+       {
+        "node": {
+         "name": {
+          "value": "DC1-POD02"
+         },
+         "pod_type": {
+          "node": {
+           "border_model": {
+            "node": null
+           },
+           "dci_pair_count": {
+            "value": null
+           },
+           "pod_class": {
+            "value": "lab"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "node": {
+     "dc_index": {
+      "value": 2
+     },
+     "name": {
+      "value": "DC2"
+     },
+     "pods": {
+      "edges": [
+       {
+        "node": {
+         "name": {
+          "value": "DC2-BORDER"
+         },
+         "pod_type": {
+          "node": {
+           "border_model": {
+            "node": {
+             "front_panel_port_count": {
+              "value": 36
+             },
+             "height": {
+              "value": 1
+             },
+             "id": "DcimDeviceType:DCS-7280CR3A-24D12",
+             "management_interface": {
+              "value": "Management1"
+             },
+             "name": {
+              "value": "DCS-7280CR3A-24D12"
+             },
+             "port_groups": {
+              "value": [
+               {
+                "interfaces": [
+                 "Ethernet1/1",
+                 "Ethernet2/1",
+                 "Ethernet3/1",
+                 "Ethernet4/1",
+                 "Ethernet5/1",
+                 "Ethernet6/1",
+                 "Ethernet7/1",
+                 "Ethernet8/1",
+                 "Ethernet9/1",
+                 "Ethernet10/1",
+                 "Ethernet11/1",
+                 "Ethernet12/1",
+                 "Ethernet13/1",
+                 "Ethernet14/1",
+                 "Ethernet15/1",
+                 "Ethernet16/1",
+                 "Ethernet17/1",
+                 "Ethernet18/1",
+                 "Ethernet19/1",
+                 "Ethernet20/1",
+                 "Ethernet21/1",
+                 "Ethernet22/1",
+                 "Ethernet23/1",
+                 "Ethernet24/1"
+                ],
+                "speed_gbps": 100
+               },
+               {
+                "interfaces": [
+                 "Ethernet25/1",
+                 "Ethernet26/1",
+                 "Ethernet27/1",
+                 "Ethernet28/1",
+                 "Ethernet29/1",
+                 "Ethernet30/1",
+                 "Ethernet31/1",
+                 "Ethernet32/1",
+                 "Ethernet33/1",
+                 "Ethernet34/1",
+                 "Ethernet35/1",
+                 "Ethernet36/1"
+                ],
+                "speed_gbps": 400
+               }
+              ]
+             }
+            }
+           },
+           "dci_pair_count": {
+            "value": 1
+           },
+           "pod_class": {
+            "value": "border"
+           }
+          }
+         }
+        }
+       },
+       {
+        "node": {
+         "name": {
+          "value": "DC2-POD01"
+         },
+         "pod_type": {
+          "node": {
+           "border_model": {
+            "node": null
+           },
+           "dci_pair_count": {
+            "value": null
+           },
+           "pod_class": {
+            "value": "lab"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

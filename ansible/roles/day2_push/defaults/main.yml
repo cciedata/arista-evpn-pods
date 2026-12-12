@@ -1,0 +1,5 @@
+---
+# Only operator switches live here. day2_intended_config, day2_session_prefix and day2_commit_timer come from
+# Infrahub (inventory) and deliberately have no default.
+day2_dry_run: true
+day2_verify_commands: []

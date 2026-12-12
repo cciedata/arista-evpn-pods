@@ -1,0 +1,28 @@
+{
+ "vrfs": {
+  "TRANSIT": {
+   "peers": {
+    "2001:db8:1::": {
+     "asn": "4201000007",
+     "peerState": "Established"
+    },
+    "2001:db8:1::2": {
+     "asn": "4201000007",
+     "peerState": "Established"
+    },
+    "2001:db8:1::4": {
+     "asn": "4201000008",
+     "peerState": "Established"
+    },
+    "2001:db8:1::6": {
+     "asn": "4201000008",
+     "peerState": "Established"
+    }
+   }
+  },
+  "default": {
+   "peers": {},
+   "routerId": "10.64.62.9"
+  }
+ }
+}

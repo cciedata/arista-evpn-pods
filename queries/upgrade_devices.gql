@@ -1,0 +1,38 @@
+# upgrade_devices: one page of devices with what the EOS upgrade / drain inventory needs (lab/upgrade/inventory.py):
+# name, role, site, pod, switch pair, ASN, platform release, management address, every interface address (the
+# prefixes the switch originates: loopbacks incl. the VTEP, routed links, SVIs) and cabled neighbours.
+query upgrade_devices($limit: Int!, $offset: Int!) {
+  DcimDevice(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        name { value }
+        role { value }
+        site { node { name { value } } }
+        pod { node { name { value } } }
+        switch_pair { node { name { value } } }
+        asn { node { asn { value } } }
+        platform { node { name { value } ... on DcimPlatform { os_version { value } } } }
+        primary_address { node { address { value } } }
+        interfaces {
+          edges {
+            node {
+              name { value }
+              ... on InterfaceVirtual { ip_addresses { edges { node { address { value } } } } }
+              ... on InterfacePhysical {
+                ip_addresses { edges { node { address { value } } } }
+                connector {
+                  node {
+                    ... on DcimCable {
+                      connected_endpoints { edges { node { ... on InterfacePhysical { name { value } device { node { name { value } } } } } } }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

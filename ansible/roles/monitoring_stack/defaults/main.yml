@@ -1,0 +1,29 @@
+---
+# Operator inputs. Every design value reaches this role through the files python3 -m monitoring renders
+# (render, targets, env) or, for the image pins, through FabricDesign.gnmic_image / prometheus_image / monitoring_blackbox_image
+# / grafana_image
+# read from Infrahub; those inputs deliberately have an empty default and the role refuses to run without them.
+monitoring_stack_rendered_dir: ""          # controller folder: gnmic.yaml prometheus.yml prometheus.args grafana-*.yml
+monitoring_stack_targets_file: ""          # controller path: output of python3 -m monitoring targets --site <site>
+monitoring_stack_env_file: ""              # controller path: gnmic.env from python3 -m monitoring env (mode 600, outside the repo)
+monitoring_stack_network: ""               # existing docker network that holds the rendered gNMIc and Prometheus addresses
+monitoring_stack_dir: ""                   # absolute folder on the monitoring host for the compose project
+monitoring_stack_gnmic_image: ""           # FabricDesign.gnmic_image
+monitoring_stack_prometheus_image: ""      # FabricDesign.prometheus_image
+monitoring_stack_probe_targets_file: ""    # controller path: --probe-out of python3 -m monitoring targets --site <site> --configs-dir <renders>
+monitoring_stack_blackbox_image: ""        # FabricDesign.monitoring_blackbox_image
+monitoring_stack_grafana_image: ""         # FabricDesign.grafana_image
+monitoring_stack_evpn_exporter_image: ""   # FabricDesign.monitoring_evpn_exporter_image (MON-6)
+monitoring_stack_alertmanager_image: ""    # FabricDesign.monitoring_alertmanager_image
+monitoring_stack_pushgateway_image: ""     # FabricDesign.monitoring_pushgateway_image (drift report counts)
+monitoring_stack_grafana_admin_password: ""  # from the environment or a vault, never the repository
+# The Grafana admin user and listen port come from grafana-server.yml of the render.
+
+# Deploy mechanics, not design values.
+# true: every post-check, including up-state (gNMIc scrape and probe targets up, a gNMI series from every target).
+# false: a deploy with no reachable switches (scale proof on a host without a fabric): post-checks assert target
+# COUNTS, config and provisioning only, never up-state, and the gNMI series wait is skipped.
+monitoring_stack_live_targets: true
+monitoring_stack_project: "fabric-monitoring"
+monitoring_stack_wait_retries: 36
+monitoring_stack_wait_delay: 5

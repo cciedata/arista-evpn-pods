@@ -1,0 +1,9 @@
+{
+ "jsonrpc": "2.0",
+ "id": "ID",
+ "error": {
+  "code": 1002,
+  "message": "CLI command 3 of 3 'show bogus' failed: invalid command",
+  "data": [{}, {}, {"errors": ["Invalid input (at token 1: 'bogus')"]}]
+ }
+}

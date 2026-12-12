@@ -1,0 +1,90 @@
+{
+ "vrfs": {
+  "default": {
+   "routerId": "10.64.126.1",
+   "asn": "4201001000",
+   "peers": {
+    "fe80::1%Et1/1": {
+     "peerState": "Established",
+     "asn": "4201001001",
+     "upDownTime": 1000.0
+    },
+    "fe80::2%Et2/1": {
+     "peerState": "Established",
+     "asn": "4201001002",
+     "upDownTime": 1000.0
+    },
+    "fe80::3%Et3/1": {
+     "peerState": "Established",
+     "asn": "4201001003",
+     "upDownTime": 1000.0
+    },
+    "fe80::4%Et4/1": {
+     "peerState": "Established",
+     "asn": "4201001004",
+     "upDownTime": 1000.0
+    },
+    "fe80::5%Et5/1": {
+     "peerState": "Established",
+     "asn": "4201001005",
+     "upDownTime": 1000.0
+    },
+    "fe80::6%Et6/1": {
+     "peerState": "Established",
+     "asn": "4201001006",
+     "upDownTime": 1000.0
+    },
+    "fe80::7%Et7/1": {
+     "peerState": "Established",
+     "asn": "4201001007",
+     "upDownTime": 1000.0
+    },
+    "fe80::8%Et8/1": {
+     "peerState": "Established",
+     "asn": "4201001008",
+     "upDownTime": 1000.0
+    },
+    "fe80::9%Et49/1": {
+     "peerState": "Established",
+     "asn": "4201000000",
+     "upDownTime": 1000.0
+    },
+    "fe80::a%Et50/1": {
+     "peerState": "Established",
+     "asn": "4201000000",
+     "upDownTime": 1000.0
+    },
+    "fe80::b%Et51/1": {
+     "peerState": "Established",
+     "asn": "4201000000",
+     "upDownTime": 1000.0
+    },
+    "fe80::c%Et52/1": {
+     "peerState": "Established",
+     "asn": "4201000000",
+     "upDownTime": 1000.0
+    },
+    "fe80::d%Et53/1": {
+     "peerState": "Established",
+     "asn": "4201000000",
+     "upDownTime": 1000.0
+    },
+    "fe80::e%Et54/1": {
+     "peerState": "Established",
+     "asn": "4201000000",
+     "upDownTime": 1000.0
+    },
+    "fe80::f%Et55/1": {
+     "peerState": "Established",
+     "asn": "4201000000",
+     "upDownTime": 1000.0
+    },
+    "fe80::10%Et56/1": {
+     "peerState": "Established",
+     "asn": "4201000000",
+     "upDownTime": 1000.0
+    }
+   }
+  }
+ }
+}

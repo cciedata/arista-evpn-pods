@@ -1,0 +1,1708 @@
+{
+    "vrf": "default",
+    "routerId": "10.64.126.5",
+    "asn": 4201001001,
+    "evpnRoutes": {
+        "RD: 10.96.126.5:50022 ip-prefix 10.96.104.0/24": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "ipGenPrefix": "10.96.104.0/24",
+                "domain": "local",
+                "rd": "10.96.126.5:50022",
+                "nlriType": "ip-prefix"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.1",
+                            "peerRouterId": "10.64.126.1"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499678,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.2",
+                            "peerRouterId": "10.64.126.2"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.3",
+                            "peerRouterId": "10.64.126.3"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001001 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.4",
+                            "peerRouterId": "10.64.126.4"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                }
+            ]
+        },
+        "RD: 10.96.126.6:50022 ip-prefix 10.96.104.0/24": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "ipGenPrefix": "10.96.104.0/24",
+                "domain": "local",
+                "rd": "10.96.126.6:50022",
+                "nlriType": "ip-prefix"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001002 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.1",
+                            "peerRouterId": "10.64.126.1"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499678,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001002 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.2",
+                            "peerRouterId": "10.64.126.2"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001002 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.3",
+                            "peerRouterId": "10.64.126.3"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001002 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.4",
+                            "peerRouterId": "10.64.126.4"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                }
+            ]
+        },
+        "RD: 10.96.126.7:50022 ip-prefix 10.96.104.0/24": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "ipGenPrefix": "10.96.104.0/24",
+                "domain": "local",
+                "rd": "10.96.126.7:50022",
+                "nlriType": "ip-prefix"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001003 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.1",
+                            "peerRouterId": "10.64.126.1"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499678,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001003 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.2",
+                            "peerRouterId": "10.64.126.2"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001003 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.3",
+                            "peerRouterId": "10.64.126.3"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001003 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.4",
+                            "peerRouterId": "10.64.126.4"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                }
+            ]
+        },
+        "RD: 10.96.126.8:50022 ip-prefix 10.96.104.0/24": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "ipGenPrefix": "10.96.104.0/24",
+                "domain": "local",
+                "rd": "10.96.126.8:50022",
+                "nlriType": "ip-prefix"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001004 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.1",
+                            "peerRouterId": "10.64.126.1"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499678,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001004 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.2",
+                            "peerRouterId": "10.64.126.2"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001004 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.3",
+                            "peerRouterId": "10.64.126.3"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001004 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.4",
+                            "peerRouterId": "10.64.126.4"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                }
+            ]
+        },
+        "RD: 10.96.126.9:50022 ip-prefix 10.96.104.0/24": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "ipGenPrefix": "10.96.104.0/24",
+                "domain": "local",
+                "rd": "10.96.126.9:50022",
+                "nlriType": "ip-prefix"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001005 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.1",
+                            "peerRouterId": "10.64.126.1"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499678,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001005 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.2",
+                            "peerRouterId": "10.64.126.2"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001005 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.3",
+                            "peerRouterId": "10.64.126.3"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001005 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.4",
+                            "peerRouterId": "10.64.126.4"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                }
+            ]
+        },
+        "RD: 10.96.126.10:50022 ip-prefix 10.96.104.0/24": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "ipGenPrefix": "10.96.104.0/24",
+                "domain": "local",
+                "rd": "10.96.126.10:50022",
+                "nlriType": "ip-prefix"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001006 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.1",
+                            "peerRouterId": "10.64.126.1"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499678,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001006 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.2",
+                            "peerRouterId": "10.64.126.2"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001006 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.3",
+                            "peerRouterId": "10.64.126.3"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001006 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.4",
+                            "peerRouterId": "10.64.126.4"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                }
+            ]
+        },
+        "RD: 10.96.126.11:50022 ip-prefix 10.96.104.0/24": {
+            "totalPaths": 4,
+            "routeKeyDetail": {
+                "ipGenPrefix": "10.96.104.0/24",
+                "domain": "local",
+                "rd": "10.96.126.11:50022",
+                "nlriType": "ip-prefix"
+            },
+            "evpnRoutePaths": [
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001007 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": true,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": false,
+                        "ecmpContributor": true,
+                        "ecmpHead": true,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.1",
+                            "peerRouterId": "10.64.126.1"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499678,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001007 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.2",
+                            "peerRouterId": "10.64.126.2"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001007 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.3",
+                            "peerRouterId": "10.64.126.3"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                },
+                {
+                    "nextHop": "10.64.63.14",
+                    "asPathEntry": {
+                        "asPathType": "External",
+                        "asPath": "4201001000 4201000000 4201000006 4202000006 4202000000 4202001000 4202001007 i"
+                    },
+                    "reasonNotBestpath": "noReason",
+                    "routeType": {
+                        "active": false,
+                        "atomicAggregator": false,
+                        "backup": false,
+                        "ecmp": true,
+                        "ecmpContributor": true,
+                        "ecmpHead": false,
+                        "localAgg": false,
+                        "origin": "Igp",
+                        "queued": false,
+                        "stale": false,
+                        "suppressed": false,
+                        "valid": true,
+                        "waitForConvergence": false,
+                        "unknownMetric": false
+                    },
+                    "routeDetail": {
+                        "communities": [],
+                        "extCommunities": [
+                            "Route-Target-AS:50022:50022",
+                            "TunnelEncap:tunnelTypeVxlan",
+                            "EvpnRouterMac:00:1c:73:b2:74:f3"
+                        ],
+                        "extCommunityListRaw": [
+                            777792807551846,
+                            219550481834311688,
+                            433190111357859059
+                        ],
+                        "largeCommunities": [],
+                        "rxSafi": "EVPN",
+                        "origin": "Igp",
+                        "fromRRClient": false,
+                        "peerEntry": {
+                            "peerAddr": "10.64.126.4",
+                            "peerRouterId": "10.64.126.4"
+                        },
+                        "labelVxlan": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "label": {
+                            "encapType": "VXLAN",
+                            "value": "50022"
+                        },
+                        "tunnelRibEligible": false
+                    },
+                    "timestamp": 1793499679,
+                    "localPreference": 100,
+                    "weight": 0,
+                    "tag": 0
+                }
+            ]
+        }
+    }
+}

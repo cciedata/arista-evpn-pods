@@ -1,0 +1,131 @@
+{
+ "vrfs": {
+  "default": {
+   "asn": "4201000007",
+   "peers": {
+    "10.64.60.1": {
+     "asn": "4201000001",
+     "description": "DC1-BORDER-BL1 Ethernet33/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475401.785198,
+     "version": 4
+    },
+    "10.64.60.11": {
+     "asn": "4201000002",
+     "description": "DC1-BORDER-BL2 Ethernet34/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475401.795398,
+     "version": 4
+    },
+    "10.64.60.16": {
+     "asn": "4201000600",
+     "description": "DC1-BORDER-ISP1 eth1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475401.789078,
+     "version": 4
+    },
+    "10.64.60.18": {
+     "asn": "4201000600",
+     "description": "DC1-BORDER-ISP1 eth2",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475401.775747,
+     "version": 4
+    },
+    "10.64.60.24": {
+     "asn": "4201000601",
+     "description": "DC1-BORDER-ISP2 eth1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475401.782845,
+     "version": 4
+    },
+    "10.64.60.26": {
+     "asn": "4201000601",
+     "description": "DC1-BORDER-ISP2 eth2",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475401.79949,
+     "version": 4
+    },
+    "10.64.60.3": {
+     "asn": "4201000001",
+     "description": "DC1-BORDER-BL1 Ethernet34/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475401.781004,
+     "version": 4
+    },
+    "10.64.60.9": {
+     "asn": "4201000002",
+     "description": "DC1-BORDER-BL2 Ethernet33/1",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Active",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793475401.80162,
+     "version": 4
+    }
+   },
+   "routerId": "10.64.62.15",
+   "vrf": "default"
+  }
+ }
+}

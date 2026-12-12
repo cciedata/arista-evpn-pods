@@ -1,0 +1,493 @@
+{
+ "lab_name": "fullab",
+ "mgmt": {
+  "network": "clab-mgmt",
+  "ipv4_subnet": "10.200.0.0/24"
+ },
+ "kinds": {
+  "arista_ceos": {
+   "image": "ceos:4.36.2F"
+  },
+  "linux": {
+   "image": "quay.io/frrouting/frr:10.2.1"
+  }
+ },
+ "models": {},
+ "nodes": [
+  {
+   "name": "DC1-BORDER-BL1",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.19",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-BORDER-DCI1",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.23",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-BORDER-EDGE1",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.25",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-BORDER-SL1",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.21",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC2-BORDER-DCI1",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.201.0.23",
+   "groups": {
+    "dc": "DC2"
+   }
+  },
+  {
+   "name": "DC1-SS1A",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.11",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-SS1B",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.12",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-SS2A",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.13",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-SS2B",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.14",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-SS3A",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.15",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-SS3B",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.16",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-SS4A",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.17",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-SS4B",
+   "kind": "arista_ceos",
+   "model": "BORDER-MODEL",
+   "mgmt_ipv4": "10.200.0.18",
+   "groups": {
+    "dc": "DC1"
+   }
+  },
+  {
+   "name": "DC1-BORDER-ISP1",
+   "kind": "linux",
+   "groups": {
+    "dc": "DC1",
+    "role": "isp"
+   }
+  },
+  {
+   "name": "DC1-BORDER-ISP2",
+   "kind": "linux",
+   "groups": {
+    "dc": "DC1",
+    "role": "isp"
+   }
+  }
+ ],
+ "links": [
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet25/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet57/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet26/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet57/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet27/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet57/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet28/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet57/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet29/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet57/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet30/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet57/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet31/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet57/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet32/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet57/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet33/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet25/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-BL1",
+    "interface": "Ethernet34/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet26/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet25/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet61/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet26/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet61/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet27/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet61/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet28/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet61/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet29/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet61/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet30/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet61/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet31/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet61/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet32/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet61/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet33/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet33/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet34/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet34/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet35/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet35/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-DCI1",
+    "interface": "Ethernet36/1"
+   },
+   "b": {
+    "node": "DC2-BORDER-DCI1",
+    "interface": "Ethernet36/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet29/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP1",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet30/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP1",
+    "interface": "eth2"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet31/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP2",
+    "interface": "eth1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-EDGE1",
+    "interface": "Ethernet32/1"
+   },
+   "b": {
+    "node": "DC1-BORDER-ISP2",
+    "interface": "eth2"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet25/1"
+   },
+   "b": {
+    "node": "DC1-SS1A",
+    "interface": "Ethernet59/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet26/1"
+   },
+   "b": {
+    "node": "DC1-SS1B",
+    "interface": "Ethernet59/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet27/1"
+   },
+   "b": {
+    "node": "DC1-SS2A",
+    "interface": "Ethernet59/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet28/1"
+   },
+   "b": {
+    "node": "DC1-SS2B",
+    "interface": "Ethernet59/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet29/1"
+   },
+   "b": {
+    "node": "DC1-SS3A",
+    "interface": "Ethernet59/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet30/1"
+   },
+   "b": {
+    "node": "DC1-SS3B",
+    "interface": "Ethernet59/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet31/1"
+   },
+   "b": {
+    "node": "DC1-SS4A",
+    "interface": "Ethernet59/1"
+   }
+  },
+  {
+   "a": {
+    "node": "DC1-BORDER-SL1",
+    "interface": "Ethernet32/1"
+   },
+   "b": {
+    "node": "DC1-SS4B",
+    "interface": "Ethernet59/1"
+   }
+  }
+ ]
+}

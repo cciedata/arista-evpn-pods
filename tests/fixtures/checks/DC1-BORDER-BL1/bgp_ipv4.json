@@ -1,0 +1,61 @@
+{
+ "vrfs": {
+  "TRANSIT": {
+   "peers": {
+    "10.64.60.0": {
+     "asn": "4201000007",
+     "peerState": "Established"
+    },
+    "10.64.60.2": {
+     "asn": "4201000007",
+     "peerState": "Established"
+    },
+    "10.64.60.4": {
+     "asn": "4201000008",
+     "peerState": "Established"
+    },
+    "10.64.60.6": {
+     "asn": "4201000008",
+     "peerState": "Established"
+    }
+   }
+  },
+  "default": {
+   "peers": {
+    "Ethernet25/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet26/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet27/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet28/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet29/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet30/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet31/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet32/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    }
+   },
+   "routerId": "10.64.62.9"
+  }
+ }
+}

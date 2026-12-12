@@ -1,0 +1,9 @@
+# Lab option: the DC1 and DC2 paths. The DC1 path lab in both DCs, plus each DC's first DCI switch; the two DCI
+# switches must be cabled to each other in Infrahub. One test host per DC. Lab settings only.
+extends: dc1-path.yml
+lab_name: dc1-dc2-path
+select:
+  expected_ceos: 14
+path:
+  sites: 2
+  dci: true

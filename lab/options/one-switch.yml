@@ -1,0 +1,20 @@
+# Lab option: one switch on a laptop. The first leaf (name order) with a free server port in the first lab pod,
+# booted with its Infrahub render, and one test host on that port. Its fabric sessions stay down (no peers in this
+# lab); the switch, its config and the host link are what this lab shows. Lab settings only.
+extends: ../fullab/bringup_lab.yml
+lab_name: one-switch
+select:
+  expected_ceos: 1
+path:
+  sites: 1
+  pod_class: lab
+  border_class: border
+  pod_roles: []
+  super_spine: false
+  super_spine_role: super_spine
+  border_roles: []
+  dci: false
+  dci_role: dci
+  standin_roles: []
+test_hosts:
+  per_site: true

@@ -1,0 +1,32 @@
+---
+# Packages installed from the Ubuntu archive; docker.io is held so an upgrade cannot restart Docker under a running lab.
+lab_host_packages:
+  - docker.io
+  - docker-compose-v2
+  - git
+  - curl
+  - python3
+  - python3-yaml
+lab_host_held_packages:
+  - docker.io
+
+# User that runs the lab (added to the docker group). No default: set it in the inventory; root is refused.
+lab_host_user: ""
+
+# containerlab, installed from a pinned .deb. The sha256 has no default: pass it with -e.
+lab_host_clab_version: "0.79.0"
+lab_host_clab_deb_url: "https://github.com/srl-labs/containerlab/releases/download/v{{ lab_host_clab_version }}/containerlab_{{ lab_host_clab_version }}_linux_amd64.deb"
+lab_host_clab_deb_path: "/var/cache/lab-host/containerlab_{{ lab_host_clab_version }}_linux_amd64.deb"
+lab_host_clab_sha256: ""
+
+# Kernel settings written to a sysctl drop-in file. Empty: no setting is changed until a lab boot shows a measured
+# need (for example inotify exhaustion with many nodes); then the value and its evidence are added here.
+lab_host_sysctl_file: /etc/sysctl.d/90-lab-host.conf
+lab_host_sysctl: {}
+
+# Images. The cEOS version is a design value held in Infrahub (platform OS version), so the image file, its tag and
+# the registry images have no default here: the inventory generated from Infrahub, or -e, supplies them.
+lab_host_ceos_file: ""
+lab_host_ceos_sha256: ""
+lab_host_ceos_tag: ""
+lab_host_pull_images: []

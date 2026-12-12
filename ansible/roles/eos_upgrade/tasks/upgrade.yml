@@ -1,0 +1,81 @@
+---
+# Upgrade and reload: boot system, save, check boot-config, reload, wait for the target version.
+# The switch is drained before this file runs; the drain lines are saved with boot system, so the switch boots into
+# maintenance (unit System quiesced) and stays drained until the undrain (Arista EOS manual, Maintenance Mode:
+# quiesce, copy running-config startup-config, reload).
+- name: Set boot system to the design image
+  arista.eos.eos_command:
+    commands:
+      - configure
+      - "boot system flash:{{ eos_upgrade_image_name }}"
+      - end
+
+- name: Save the config (boot system and the drain lines)
+  arista.eos.eos_command:
+    commands: ["copy running-config startup-config"]
+
+- name: Check the boot-config
+  arista.eos.eos_command:
+    commands:
+      - command: show boot-config
+        output: json
+  register: eos_upgrade_boot
+
+- name: Stop when the boot-config does not name the design image
+  ansible.builtin.fail:
+    msg: "{{ eos_upgrade_boot.stdout[0] | eos_boot_problems(eos_upgrade_image_name) }}"
+  when: eos_upgrade_boot.stdout[0] | eos_boot_problems(eos_upgrade_image_name) | length > 0
+
+- name: Reload
+  connection: local
+  ansible.builtin.uri:
+    url: "https://{{ ansible_host }}:{{ ansible_httpapi_port | default(443) }}/command-api"
+    method: POST
+    url_username: "{{ ansible_user }}"
+    url_password: "{{ ansible_password }}"
+    force_basic_auth: true
+    validate_certs: "{{ ansible_httpapi_validate_certs }}"
+    body_format: json
+    timeout: "{{ eos_upgrade_poll_s | int }}"
+    body: {jsonrpc: "2.0", method: runCmds, id: reload, params: {version: 1, format: json, cmds: ["enable", "reload now"]}}
+  register: eos_upgrade_reload
+  # the switch may drop the connection before it answers (status -1, no reply): not a failure. An HTTP answer that is
+  # not 200 (e.g. 401, 500) or an eAPI error is a refused reload: fail at once instead of waiting reload_timeout_s.
+  failed_when: >-
+    (eos_upgrade_reload.status | default(-1)) not in [-1, 200]
+    or (eos_upgrade_reload.json is defined and eos_upgrade_reload.json.error is defined)
+
+# `until` does not retry an unreachable host, so the controller first waits for the eAPI port to close and reopen.
+- name: Wait until the eAPI port closes (reload started)
+  ansible.builtin.wait_for:
+    host: "{{ ansible_host }}"
+    port: "{{ ansible_httpapi_port | default(443) }}"
+    state: stopped
+    timeout: "{{ eos_upgrade_reload_timeout_s | int }}"
+  delegate_to: localhost
+  connection: local  # the play's httpapi connection must not apply to a controller task
+
+- name: Wait until the eAPI port opens again
+  ansible.builtin.wait_for:
+    host: "{{ ansible_host }}"
+    port: "{{ ansible_httpapi_port | default(443) }}"
+    state: started
+    timeout: "{{ eos_upgrade_reload_timeout_s | int }}"
+  delegate_to: localhost
+  connection: local  # the play's httpapi connection must not apply to a controller task
+
+- name: Reset the httpapi connection after the reload
+  ansible.builtin.meta: reset_connection
+
+- name: Wait until eAPI answers with the target version
+  arista.eos.eos_command:
+    commands:
+      - command: show version
+        output: json
+  register: eos_upgrade_after
+  until: >-
+    eos_upgrade_after.stdout is defined and eos_upgrade_after.stdout | length > 0
+    and eos_upgrade_after.stdout[0].version is defined
+    and eos_upgrade_after.stdout[0].version | eos_on_target(eos_upgrade_target_version)
+  retries: "{{ ((eos_upgrade_reload_timeout_s | int) / (eos_upgrade_poll_s | int)) | round(0, 'ceil') | int }}"
+  delay: "{{ eos_upgrade_poll_s | int }}"

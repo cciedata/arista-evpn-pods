@@ -1,0 +1,18 @@
+---
+# Generator target group of config_targets: its one member is the FabricDesign object (07-design.yml).
+# Artifact target groups, one per role template; generator config_targets sets their members.
+# Groups cannot join other groups (member_of_groups is not valid on CoreStandardGroup).
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: CoreStandardGroup
+  data:
+    - {"name": "config-sync-targets", "description": "FabricDesign: generator config_targets sets the config groups' members by role"}
+    - {"name": "leaf-config-targets", "description": "Leaves: artifact leaf_config (startup-config)"}
+    - {"name": "pod-spine-config-targets", "description": "Pod spines: artifact pod_spine_config (startup-config)"}
+    - {"name": "super-spine-config-targets", "description": "Super-spines: artifact super_spine_config (startup-config)"}
+    - {"name": "border-leaf-config-targets", "description": "Border leaves: artifact border_leaf_config (startup-config)"}
+    - {"name": "service-leaf-config-targets", "description": "Service leaves: artifact service_leaf_config (startup-config)"}
+    - {"name": "dci-config-targets", "description": "DCI switches: artifact dci_config (startup-config)"}
+    - {"name": "edge-config-targets", "description": "Edge switches: artifact edge_config (startup-config)"}
+    - {"name": "dmz-config-targets", "description": "DMZ switches: artifact dmz_config (startup-config)"}

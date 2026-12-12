@@ -1,0 +1,4 @@
+---
+# No design value has a default here: image name, SHA-512, target version, timeouts and poll come from Infrahub
+# (FabricDesign upgrade_*, DcimPlatform.os_version) through the inventory. Only the operator switch lives here.
+eos_upgrade_dry_run: true

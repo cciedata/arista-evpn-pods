@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1292" height="1122" viewBox="0 0 1292 1122" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Lab run card · full lab</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">How to bring up, log in to, test and tear down the fullab lab</text>
+<line x1="32" y1="80" x2="1260" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<rect x="32.0" y="104.0" width="600" height="105.0" rx="8" fill="#f2f3f5" stroke="#c9ced6"/>
+<rect x="32.0" y="104.0" width="6" height="105.0" rx="3" fill="#0f7c8c"/>
+<text x="50.0" y="128.0" font-size="13" font-weight="700" fill="#1f2933">This lab</text>
+<text x="50.0" y="150.0" font-size="10.5" fill="#1f2933">Lab name fullab. Containers are named clab-fullab-&lt;device&gt;.</text>
+<text x="50.0" y="171.0" font-size="10.5" fill="#1f2933">72 switches (Arista cEOS), 4 ISP routers (FRR) and 2 test hosts (Linux).</text>
+<text x="50.0" y="192.0" font-size="10.5" fill="#5f6b7a">Switches: every switch of the lab and border pods, 72 in all.</text>
+<rect x="32.0" y="227.0" width="600" height="191.0" rx="8" fill="#f2f3f5" stroke="#c9ced6"/>
+<rect x="32.0" y="227.0" width="6" height="191.0" rx="3" fill="#315796"/>
+<text x="50.0" y="251.0" font-size="13" font-weight="700" fill="#1f2933">Memory and host</text>
+<text x="50.0" y="273.0" font-size="10.5" fill="#1f2933">About 130.6 GiB of memory: 72 x 1.8 GiB + 1 GiB. This is an estimate.</text>
+<text x="50.0" y="294.0" font-size="10.5" fill="#5f6b7a">One cEOS used 1.6 to 1.8 GiB as measured on a lab host running one cEOS.</text>
+<text x="50.0" y="315.0" font-size="10.5" font-weight="700" fill="#1f2933">The host</text>
+<text x="50.0" y="335.0" font-size="10.5" fill="#1f2933">Ubuntu 24.04 with Docker, containerlab 0.79.0 and the lab images; ansible/lab-host.yml prepares it.</text>
+<text x="50.0" y="350.0" font-size="10.5" fill="#1f2933">The cEOS image file comes from Arista and is imported as ceos:4.36.2F; the FRR image is</text>
+<text x="50.0" y="365.0" font-size="10.5" fill="#1f2933">quay.io/frrouting/frr:10.2.1.</text>
+<text x="50.0" y="386.0" font-size="10.5" fill="#1f2933">The user that runs the lab is not root. Infrahub holds the objects and has run the three generators;</text>
+<text x="50.0" y="401.0" font-size="10.5" fill="#1f2933">set INFRAHUB_ADDRESS and INFRAHUB_API_TOKEN.</text>
+<rect x="32.0" y="436.0" width="600" height="255.0" rx="8" fill="#f2f3f5" stroke="#c9ced6"/>
+<rect x="32.0" y="436.0" width="6" height="255.0" rx="3" fill="#b4561a"/>
+<text x="50.0" y="460.0" font-size="13" font-weight="700" fill="#1f2933">Bring up and tear down</text>
+<text x="50.0" y="482.0" font-size="10.5" font-weight="700" fill="#1f2933">Bring up</text>
+<rect x="50.0" y="490.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="60.0" y="507.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">lab/up.sh</text>
+<text x="50.0" y="534.0" font-size="10.5" fill="#1f2933">The script writes a new lab directory (--lab-dir DIR to choose it) and prints its path.</text>
+<text x="50.0" y="555.0" font-size="10.5" font-weight="700" fill="#1f2933">On a small host: stop Infrahub after the renders</text>
+<rect x="50.0" y="563.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="60.0" y="580.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">INFRAHUB_STOP=&quot;docker compose -p infrahub stop&quot; lab/up.sh</text>
+<text x="50.0" y="607.0" font-size="10.5" font-weight="700" fill="#1f2933">Tear down</text>
+<rect x="50.0" y="615.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="60.0" y="632.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">lab/down.sh --lab-dir &lt;lab dir&gt;</text>
+<text x="50.0" y="659.0" font-size="10.5" fill="#1f2933">It destroys the lab, removes the lab network and the eAPI private keys, and prints RESULT down: PASS</text>
+<text x="50.0" y="674.0" font-size="10.5" fill="#1f2933">when no container of the lab is left.</text>
+<rect x="660.0" y="104.0" width="600" height="222.0" rx="8" fill="#f2f3f5" stroke="#c9ced6"/>
+<rect x="660.0" y="104.0" width="6" height="222.0" rx="3" fill="#8a6d1d"/>
+<text x="678.0" y="128.0" font-size="13" font-weight="700" fill="#1f2933">Log in</text>
+<text x="678.0" y="150.0" font-size="10.5" fill="#1f2933">The lab switch user and password are in &lt;lab dir&gt;/eos.env (EOS_USERNAME, EOS_PASSWORD).</text>
+<text x="678.0" y="171.0" font-size="10.5" fill="#1f2933">Open the switch CLI, for example on DC1-POD01-L1:</text>
+<rect x="678.0" y="180.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="688.0" y="197.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">docker exec -it clab-fullab-DC1-POD01-L1 Cli</text>
+<text x="678.0" y="224.0" font-size="10.5" fill="#1f2933">The test host DC1-POD01-H1 is a Linux container:</text>
+<rect x="678.0" y="233.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="688.0" y="250.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">docker exec -it clab-fullab-DC1-POD01-H1 sh</text>
+<text x="678.0" y="277.0" font-size="10.5" fill="#1f2933">The test host DC1-POD02-H1 is a Linux container:</text>
+<rect x="678.0" y="286.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="688.0" y="303.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">docker exec -it clab-fullab-DC1-POD02-H1 sh</text>
+<rect x="660.0" y="344.0" width="600" height="168.0" rx="8" fill="#f2f3f5" stroke="#c9ced6"/>
+<rect x="660.0" y="344.0" width="6" height="168.0" rx="3" fill="#7b4fb8"/>
+<text x="678.0" y="368.0" font-size="13" font-weight="700" fill="#1f2933">After bring-up: what a pass looks like</text>
+<text x="678.0" y="390.0" font-size="10.5" fill="#1f2933">lab/up.sh checks these itself and ends with a line starting lab up:</text>
+<text x="678.0" y="411.0" font-size="10.5" fill="#1f2933">Every switch answers.</text>
+<text x="678.0" y="432.0" font-size="10.5" fill="#1f2933">Each switch&#x27;s booted config equals its Infrahub render.</text>
+<text x="678.0" y="453.0" font-size="10.5" fill="#1f2933">Every fabric BGP session with a lab peer is Established.</text>
+<text x="678.0" y="474.0" font-size="10.5" fill="#1f2933">eAPI is reported for every switch against the lab CA.</text>
+<text x="678.0" y="495.0" font-size="10.5" fill="#1f2933">The FRR ISP containers then bring up their BGP sessions to the edge switches.</text>
+<rect x="660.0" y="530.0" width="600" height="524.0" rx="8" fill="#f2f3f5" stroke="#c9ced6"/>
+<rect x="660.0" y="530.0" width="6" height="524.0" rx="3" fill="#5b3fa0"/>
+<text x="678.0" y="554.0" font-size="13" font-weight="700" fill="#1f2933">What to test after bring-up</text>
+<text x="678.0" y="576.0" font-size="10.5" font-weight="700" fill="#1f2933">Internet walk</text>
+<text x="678.0" y="596.0" font-size="10.5" fill="#1f2933">Step 1: DC1-POD01-H1 pings its gateway on DC1-POD01-L1; replies come back.</text>
+<text x="678.0" y="617.0" font-size="10.5" fill="#1f2933">Step 2: on DC1-POD01-L1, the BGP session to DC1-POD01-S1 is Established.</text>
+<text x="678.0" y="638.0" font-size="10.5" fill="#1f2933">Step 3: on DC1-POD01-S1, the BGP session to DC1-SS1A is Established.</text>
+<text x="678.0" y="659.0" font-size="10.5" fill="#1f2933">Step 4: on DC1-SS1A, the BGP session to DC1-BORDER-SL1 is Established.</text>
+<text x="678.0" y="680.0" font-size="10.5" fill="#1f2933">Step 9: on DC1-SS1A, the BGP session to DC1-BORDER-BL1 is Established.</text>
+<text x="678.0" y="701.0" font-size="10.5" fill="#1f2933">Step 10: on DC1-BORDER-BL1, the BGP session to DC1-BORDER-EDGE1 is Established.</text>
+<text x="678.0" y="722.0" font-size="10.5" fill="#1f2933">Step 11: on DC1-BORDER-EDGE1, the BGP session to DC1-BORDER-ISP1 is Established.</text>
+<text x="678.0" y="743.0" font-size="10.5" font-weight="700" fill="#1f2933">DC1 to DC2 walk</text>
+<text x="678.0" y="763.0" font-size="10.5" fill="#1f2933">Step 4: on DC1-SS1A, the BGP session to DC1-BORDER-DCI1 is Established.</text>
+<text x="678.0" y="784.0" font-size="10.5" fill="#1f2933">Step 5: on DC1-BORDER-DCI1, the BGP session to DC2-BORDER-DCI1 is Established.</text>
+<text x="678.0" y="805.0" font-size="10.5" fill="#1f2933">Step 6: on DC2-BORDER-DCI1, the BGP session to DC2-SS1A is Established.</text>
+<text x="678.0" y="826.0" font-size="10.5" fill="#1f2933">Step 7: on DC2-SS1A, the BGP session to DC2-POD01-S1 is Established.</text>
+<text x="678.0" y="847.0" font-size="10.5" fill="#1f2933">Step 7: on DC2-POD01-S1, the BGP session to DC2-POD01-L3 is Established.</text>
+<text x="678.0" y="868.0" font-size="10.5" fill="#5f6b7a">Step numbers are those on the walk drawing; steps without a switch in this lab are left out.</text>
+<text x="678.0" y="889.0" font-size="10.5" font-weight="700" fill="#1f2933">Commands</text>
+<rect x="678.0" y="897.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="688.0" y="914.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">docker exec clab-fullab-DC1-POD01-H1 ping -c 3 10.64.64.1</text>
+<rect x="678.0" y="929.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="688.0" y="946.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">docker exec -it clab-fullab-DC1-POD01-L1 Cli -c &quot;ping vrf PROD 10.64.64.1&quot;</text>
+<rect x="678.0" y="961.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="688.0" y="978.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">docker exec -it clab-fullab-DC1-POD01-L1 Cli -c &quot;show bgp evpn summary&quot;</text>
+<rect x="678.0" y="993.0" width="564.0" height="24" rx="4" fill="#dfe3e8"/>
+<text x="688.0" y="1010.0" font-size="9.5" font-family="'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace" fill="#1f2933" xml:space="preserve">docker exec -it &lt;switch container&gt; Cli -c &quot;show ip bgp summary&quot;</text>
+<text x="678.0" y="1037.0" font-size="10.5" fill="#5f6b7a">&lt;switch container&gt; is clab-fullab-&lt;switch&gt;, the switch a step names.</text>
+<line x1="32" y1="1086" x2="1260" y2="1086" stroke="#c9ced6"/>
+<text x="32" y="1106" font-size="9.5" fill="#5f6b7a">Generated from the lab option, lab/up.sh, lab/down.sh and docs/LAB.md; memory is an estimate.</text>
+</svg>

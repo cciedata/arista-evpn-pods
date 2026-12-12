@@ -1,0 +1,13 @@
+# config_targets: the groups (the code picks the config groups) and every device with its role.
+# $design is the target (the FabricDesign object); it only selects the run.
+query config_targets($design: String!) {
+  FabricDesign(name__value: $design) {
+    edges { node { id name { value } } }
+  }
+  CoreStandardGroup {
+    edges { node { id name { value } } }
+  }
+  DcimDevice {
+    edges { node { id name { value } role { value } } }
+  }
+}

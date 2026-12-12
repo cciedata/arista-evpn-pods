@@ -1,0 +1,99 @@
+{% macro addr(a) -%}
+{{ 'ipv6_address' if ':' in a else 'ipv4_address' }}: {{ a | to_json }}
+{%- endmacro -%}
+# Written by the Ansible role monitoring_stack. Addresses, ports, paths and flags come from the files rendered by
+# python3 -m monitoring (render, targets, env); the gNMIc, Prometheus, blackbox_exporter, EVPN exporter, Alertmanager,
+# Pushgateway and Grafana images
+# from FabricDesign.
+name: {{ monitoring_stack_project | to_json }}
+services:
+  gnmic:
+    image: {{ monitoring_stack_gnmic_image | to_json }}
+    command: {{ ['--config', monitoring_stack_gnmic_config_path, 'subscribe'] | to_json }}
+    env_file: ["gnmic.env"]
+    volumes:
+      - {{ ('./gnmic/gnmic.yaml:' ~ monitoring_stack_gnmic_config_path ~ ':ro') | to_json }}
+      - {{ ('./gnmic/targets.yaml:' ~ monitoring_stack_loader_path ~ ':ro') | to_json }}
+    networks:
+      monitoring_net:
+        {{ addr(monitoring_stack_gnmic_address) }}
+    restart: unless-stopped
+  prometheus:
+    image: {{ monitoring_stack_prometheus_image | to_json }}
+    command: {{ (['--config.file=' ~ monitoring_stack_prometheus_config_path, '--storage.tsdb.path=' ~ monitoring_stack_prometheus_data_path] + monitoring_stack_prometheus_args) | to_json }}
+    volumes:
+      - {{ ('./prometheus/prometheus.yml:' ~ monitoring_stack_prometheus_config_path ~ ':ro') | to_json }}
+      - {{ ('./prometheus/' ~ monitoring_stack_rules_file ~ ':' ~ monitoring_stack_prometheus_rules_path ~ ':ro') | to_json }}
+      - {{ ('./prometheus/' ~ monitoring_stack_probe_targets_name ~ ':' ~ monitoring_stack_prometheus_probe_targets_path ~ ':ro') | to_json }}
+      - {{ ('prometheus_data:' ~ monitoring_stack_prometheus_data_path) | to_json }}
+    networks:
+      monitoring_net:
+        {{ addr(monitoring_stack_prometheus_address) }}
+    depends_on: ["gnmic", "blackbox", "evpn_exporter", "alertmanager", "pushgateway"]
+    restart: unless-stopped
+  blackbox:
+    image: {{ monitoring_stack_blackbox_image | to_json }}
+    command: {{ ['--config.file=' ~ monitoring_stack_blackbox_config_path, '--web.listen-address=:' ~ monitoring_stack_blackbox_port] | to_json }}
+    volumes:
+      - {{ ('./blackbox/blackbox.yml:' ~ monitoring_stack_blackbox_config_path ~ ':ro') | to_json }}
+    networks:
+      monitoring_net:
+        {{ addr(monitoring_stack_blackbox_address) }}
+    sysctls: {"net.ipv4.ping_group_range": "0 2147483647"}  # unprivileged ICMP sockets for any user of the image
+    healthcheck:
+      test: {{ ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:' ~ monitoring_stack_blackbox_port ~ '/-/healthy'] | to_json }}
+      interval: {{ (monitoring_stack_wait_delay ~ 's') | to_json }}
+      retries: {{ monitoring_stack_wait_retries }}
+    restart: unless-stopped
+  evpn_exporter:
+    image: {{ monitoring_stack_evpn_exporter_image | to_json }}
+    command: {{ ['python3', monitoring_stack_evpn_dir_path ~ '/evpn_exporter.py', monitoring_stack_evpn_dir_path ~ '/evpn-exporter.json'] | to_json }}
+    env_file: ["gnmic.env"]
+    volumes:
+      - {{ ('./evpn:' ~ monitoring_stack_evpn_dir_path ~ ':ro') | to_json }}
+    networks:
+      monitoring_net:
+        {{ addr(monitoring_stack_evpn_address) }}
+    healthcheck:
+      test: {{ ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:' ~ monitoring_stack_evpn_port ~ '/-/healthy'] | to_json }}
+      interval: {{ (monitoring_stack_wait_delay ~ 's') | to_json }}
+      retries: {{ monitoring_stack_wait_retries }}
+    restart: unless-stopped
+  alertmanager:
+    image: {{ monitoring_stack_alertmanager_image | to_json }}
+    command: {{ ['--config.file=' ~ monitoring_stack_alertmanager_config_path, '--storage.path=' ~ monitoring_stack_alertmanager_data_path, '--web.listen-address=:' ~ monitoring_stack_alertmanager_port] | to_json }}
+    volumes:
+      - {{ ('./alertmanager/alertmanager.yml:' ~ monitoring_stack_alertmanager_config_path ~ ':ro') | to_json }}
+      - {{ ('alertmanager_data:' ~ monitoring_stack_alertmanager_data_path) | to_json }}
+    networks:
+      monitoring_net:
+        {{ addr(monitoring_stack_alertmanager_address) }}
+    restart: unless-stopped
+  pushgateway:
+    image: {{ monitoring_stack_pushgateway_image | to_json }}
+    command: {{ ['--web.listen-address=:' ~ monitoring_stack_pushgateway_port] | to_json }}
+    networks:
+      monitoring_net:
+        {{ addr(monitoring_stack_pushgateway_address) }}
+    restart: unless-stopped
+  grafana:
+    image: {{ monitoring_stack_grafana_image | to_json }}
+    env_file: ["grafana.env"]
+    volumes:
+      - {{ ('./grafana/provisioning/datasources:' ~ monitoring_stack_grafana_provisioning_path ~ '/datasources:ro') | to_json }}
+      - {{ ('./grafana/provisioning/dashboards:' ~ monitoring_stack_grafana_provisioning_path ~ '/dashboards:ro') | to_json }}
+      - {{ ('./grafana/dashboards:' ~ monitoring_stack_dashboards_path ~ ':ro') | to_json }}
+      - {{ ('grafana_data:' ~ monitoring_stack_grafana_data_path) | to_json }}
+    networks:
+      monitoring_net:
+        {{ addr(monitoring_stack_grafana_address) }}
+    depends_on: ["prometheus"]
+    restart: unless-stopped
+networks:
+  monitoring_net:
+    name: {{ monitoring_stack_network | to_json }}
+    external: true
+volumes:
+  prometheus_data: {}
+  grafana_data: {}
+  alertmanager_data: {}

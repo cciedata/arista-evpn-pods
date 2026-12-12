@@ -1,0 +1,25 @@
+{
+ "lab_name": "fullabpods",
+ "mgmt": {"network": "fullabpods-mgmt", "ipv4_subnet": "192.0.2.0/24", "ipv4_gateway": "192.0.2.1"},
+ "kinds": {"arista_ceos": {"image": "ceos:4.36.2F"}, "linux": {"image": "quay.io/frrouting/frr:10.2.1"}},
+ "models": {
+  "LEAF-MODEL": {"interfaces": ["Ethernet1", "Ethernet2", "Ethernet49/1", "Ethernet50/1", "Ethernet51/1", "Ethernet52/1"]},
+  "SPINE-MODEL": {"interfaces": ["Ethernet1/1", "Ethernet2/1"]}
+ },
+ "nodes": [
+  {"name": "DC1-POD01-L1", "kind": "arista_ceos", "model": "LEAF-MODEL", "mgmt_ipv4": "192.0.2.11", "groups": {"pod": "DC1-POD01", "role": "leaf"}},
+  {"name": "DC1-POD02-L1", "kind": "arista_ceos", "model": "LEAF-MODEL", "mgmt_ipv4": "192.0.2.21", "groups": {"pod": "DC1-POD02", "role": "leaf"}},
+  {"name": "DC1-POD02-L3", "kind": "arista_ceos", "model": "LEAF-MODEL", "mgmt_ipv4": "192.0.2.23", "groups": {"pod": "DC1-POD02", "role": "leaf"}},
+  {"name": "DC1-POD01-S1", "kind": "arista_ceos", "model": "SPINE-MODEL", "mgmt_ipv4": "192.0.2.31", "groups": {"pod": "DC1-POD01", "role": "pod_spine"}},
+  {"name": "DC1-POD01-S2", "kind": "arista_ceos", "model": "SPINE-MODEL", "mgmt_ipv4": "192.0.2.32", "groups": {"pod": "DC1-POD01", "role": "pod_spine"}},
+  {"name": "DC1-POD01-S3", "kind": "arista_ceos", "model": "SPINE-MODEL", "mgmt_ipv4": "192.0.2.33", "groups": {"pod": "DC1-POD01", "role": "pod_spine"}},
+  {"name": "DC1-POD01-S4", "kind": "arista_ceos", "model": "SPINE-MODEL", "mgmt_ipv4": "192.0.2.34", "groups": {"pod": "DC1-POD01", "role": "pod_spine"}},
+  {"name": "DC1-POD01-H1", "kind": "linux", "mgmt_ipv4": "192.0.2.201", "groups": {"pod": "DC1-POD01", "role": "test-host"}},
+  {"name": "DC1-POD02-H1", "kind": "linux", "mgmt_ipv4": "192.0.2.202", "groups": {"pod": "DC1-POD02", "role": "test-host"}}
+ ],
+ "links": [
+  {"a": {"node": "DC1-POD01-L1", "interface": "Ethernet1"}, "b": {"node": "DC1-POD01-H1", "interface": "eth1"}},
+  {"a": {"node": "DC1-POD02-L1", "interface": "Ethernet1"}, "b": {"node": "DC1-POD02-H1", "interface": "eth1"}},
+  {"a": {"node": "DC1-POD01-L1", "interface": "Ethernet49/1"}, "b": {"node": "DC1-POD01-S1", "interface": "Ethernet1/1"}}
+ ]
+}

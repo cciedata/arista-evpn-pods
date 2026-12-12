@@ -1,0 +1,81 @@
+{
+ "vrfs": {
+  "CITRIX": {
+   "peers": {
+    "10.64.61.19": {
+     "asn": "4201000502",
+     "peerState": "Established"
+    }
+   }
+  },
+  "DEV": {
+   "peers": {
+    "10.64.61.11": {
+     "asn": "4201000501",
+     "peerState": "Established"
+    }
+   }
+  },
+  "PROD": {
+   "peers": {
+    "10.64.61.3": {
+     "asn": "4201000500",
+     "peerState": "Established"
+    }
+   }
+  },
+  "REPLICATION": {
+   "peers": {
+    "10.64.61.27": {
+     "asn": "4201000503",
+     "peerState": "Established"
+    }
+   }
+  },
+  "TRANSIT": {
+   "peers": {
+    "10.64.61.35": {
+     "asn": "4201000504",
+     "peerState": "Established"
+    }
+   }
+  },
+  "default": {
+   "peers": {
+    "Ethernet25/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet26/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet27/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet28/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet29/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet30/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet31/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    },
+    "Ethernet32/1": {
+     "asn": "4201000000",
+     "peerState": "Established"
+    }
+   },
+   "routerId": "10.64.62.11"
+  }
+ }
+}

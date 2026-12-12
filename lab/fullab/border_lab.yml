@@ -1,0 +1,42 @@
+# Lab input for the lab border tests: border post-checks (lab/fullab/border_checks.py) and ISP route limits on
+# the edge devices (lab/fullab/isp_edge.py)
+# Lab knobs only. Devices, interfaces, addresses, ASNs, neighbor lines and policies come from the rendered configs
+# (Infrahub intent) and the lab topology input (Infrahub). The ISP limits below are LAB values, never the production
+# limits: they replace only the numbers of the rendered maximum-routes / maximum-accepted-routes lines for the test.
+container_prefix: "clab-{lab_name}-"   # containerlab container name = prefix + node name
+mgmt_kernel_dev: eth0                  # cEOS Management1 kernel device (EOS fixed name, lab_topology_input contract)
+border_pod_regex: "-BORDER$"           # lab selection: intent.pod_of(device) of the border pods
+isp_role: isp                          # groups.role of the FRR ISP containers in the lab topology input
+lab_flags:
+  # cEOS kernel INPUT policy DROP under docker: set ACCEPT (iptables, ip6tables) after recording the policy found.
+  ceos_input_accept: true
+  # Docker's kernel default routes in the cEOS default netns show in EOS as kernel routes (preference 40) and beat BGP
+  # (the ISP default included): delete the ones on the mgmt kernel device. Lab host workaround only.
+  ceos_delete_docker_default: true
+checks:                                # border post-checks
+  settle_s: 300                        # re-read until every present lab-only check passes or this runs out
+  poll_s: 10
+  max_workers: 8
+  timeout_s: 60                        # eAPI call timeout
+isp:                                   # ISP route limits on the edge devices
+  limits:                              # LAB values (test scale), substituted into the rendered limit lines
+    max_routes: 200
+    warning_percent: 50
+    max_accepted: 1
+  isp_routers: 2                       # first IPv4 ISP neighbor of each of the first two ISP routers in the render
+  backup_prepend: 2                    # the second ISP router prepends its AS so the first holds the best default
+  extra_prefix_pool: 198.19.0.0/16     # extra prefixes the first ISP router sends, carved as /24 (RFC 2544 range)
+  warning_log_regex: "(?i)maximum|threshold|limit"   # a new log line with this and the peer IP = the warning
+  # where the log lines are read: the Bgp agent log in the container, not show logging (rsyslog cannot start in cEOS
+  # under the host AppArmor profile rsyslogd, lab artifact, seen in the ISP limit lab test)
+  agent_log: "/var/log/agents/Bgp-*"
+  agent_log_grep: "%BGP-"
+  clear_cmd: "clear ip bgp {ip}"       # restore: restart the session that the maximum-routes breach tore down
+  frr_conf: /tmp/fullab-isp-frr.conf       # where the run writes the FRR config inside the ISP container (vtysh -f)
+  ping: "ping {ip} repeat 2 timeout 1" # EOS-side gate per IPv4 ISP session before BGP is waited for
+  bgp_ready_timeout_s: 180             # until show ip bgp summary stops answering 'BGP inactive' (eAPI 1000)
+  established_timeout_s: 240           # then until every IPv4 ISP peer of the edge is Established
+  settle_s: 120                        # wait for a phase to converge
+  poll_s: 5
+  hold_s: 45                           # after the maximum-routes breach, how long the session state is watched
+  timeout_s: 60                        # eAPI call timeout

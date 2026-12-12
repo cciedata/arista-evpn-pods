@@ -1,0 +1,87 @@
+---
+# Drain: guard (partner / same-pod spines active and healthy, spine cap), one committed configure session with the
+# drain lines (lab FAIL-2 structure, EOS 4.36.2F syntax; profile name and prepend count from Infrahub), wait for
+# unit System underMaintenance, then wait until every fabric neighbour routes around the switch (lab FAIL-2 rule).
+# A drain that does not finish within its timeouts is undrained and the host fails.
+- name: Check the drain inputs
+  ansible.builtin.include_tasks: inputs.yml
+
+- name: Collect pod, role and pair of every inventory switch
+  ansible.builtin.set_fact:
+    eos_drain_hosts: >-
+      {% set d = {} %}{% for h in groups['all'] if hostvars[h].eos_role is defined %}{% set _ = d.update({h: {
+      'pod': hostvars[h].eos_pod | default(''), 'role': hostvars[h].eos_role,
+      'pair': hostvars[h].eos_pair | default('')}}) %}{% endfor %}{{ d }}
+
+- name: Name the guard peers
+  ansible.builtin.set_fact:
+    eos_drain_state_hosts: "{{ inventory_hostname | eos_guard_peers(eos_drain_hosts) }}"
+
+- name: Read the guard peers
+  ansible.builtin.include_tasks: state.yml
+
+- name: Refuse when draining would break the pair or spine rule
+  ansible.builtin.assert:
+    that: eos_drain_guard_bad | length == 0
+    fail_msg: "refused: {{ eos_drain_guard_bad }}"
+  vars:
+    eos_drain_guard_bad: >-
+      {{ {'host': inventory_hostname, 'hosts': eos_drain_hosts, 'states': eos_drain_states,
+          'max_spines': eos_drain_max_spines | int, 'health': eos_drain_health} | eos_drain_guard }}
+
+- name: Drain and wait
+  block:
+    - name: Drain through a configure session
+      connection: local
+      ansible.builtin.uri:
+        url: "https://{{ ansible_host }}:{{ ansible_httpapi_port | default(443) }}/command-api"
+        method: POST
+        url_username: "{{ ansible_user }}"
+        url_password: "{{ ansible_password }}"
+        force_basic_auth: true
+        validate_certs: "{{ ansible_httpapi_validate_certs }}"
+        body_format: json
+        body:
+          jsonrpc: "2.0"
+          method: runCmds
+          id: drain
+          params:
+            version: 1
+            format: json
+            cmds: "{{ ['enable', 'configure session ' ~ eos_drain_session_prefix ~ '-drain-' ~ now(utc=true).strftime('%Y%m%d%H%M%S')] + ('drain' | eos_drain_lines(eos_drain_asn, eos_drain_profile_name, eos_drain_prepend_count)) + ['commit'] }}"
+      register: eos_drain_push
+      failed_when: >-
+        eos_drain_push.status | default(0) != 200 or eos_drain_push.json is not defined or eos_drain_push.json.error is defined
+
+    - name: Wait until unit System is Under maintenance
+      arista.eos.eos_command:
+        commands:
+          - command: show maintenance
+            output: json
+      register: eos_drain_show
+      until: (eos_drain_show.stdout | default([{}])) | first | eos_maintenance_state == 'drained'
+      retries: "{{ ((eos_drain_timeout_s | int) / (eos_drain_poll_s | int)) | round(0, 'ceil') | int }}"
+      delay: "{{ eos_drain_poll_s | int }}"
+
+    # As the lab FAIL-2 row: drained = every neighbour routes around the switch. Each neighbour is polled until its
+    # BGP-learned routes (except the switch's own prefixes) have no via over its links to the switch.
+    - name: Wait until every fabric neighbour routes around the switch
+      arista.eos.eos_command:
+        commands: "{{ [eos_drain_route_command] }}"
+      delegate_to: "{{ item.key }}"
+      loop: "{{ eos_drain_neighbours | dict2items }}"
+      register: eos_drain_routes
+      until: >-
+        eos_drain_routes.stdout is defined and
+        (eos_drain_routes.stdout[0] | eos_traffic_left(item.value, eos_drain_own_prefixes)) | length == 0
+      retries: "{{ ((eos_drain_traffic_timeout_s | int) / (eos_drain_poll_s | int)) | round(0, 'ceil') | int }}"
+      delay: "{{ eos_drain_poll_s | int }}"
+  rescue:
+    - name: Keep the drain error
+      ansible.builtin.set_fact:
+        eos_drain_err: "{{ ansible_failed_result.msg | default(ansible_failed_result.json.error.message | default('no message')) }}"
+    - name: Remove the drain lines after a failed drain
+      ansible.builtin.include_tasks: undrain.yml
+    - name: Fail the host after the drain was removed
+      ansible.builtin.fail:
+        msg: "drain failed on {{ inventory_hostname }} ({{ eos_drain_err }}); drain lines removed, the run stops"

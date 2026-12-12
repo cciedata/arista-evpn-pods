@@ -1,0 +1,202 @@
+{
+ "vrfs": {
+  "default": {
+   "ipv4Neighbors": {
+    "10.64.126.5": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.6": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.7": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.8": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.9": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.10": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.11": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.126.12": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.62.1": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    },
+    "10.64.62.2": {
+     "peerStats": {
+      "": {
+       "status": "up",
+       "remoteDisc": 1
+      }
+     }
+    }
+   },
+   "ipv6Neighbors": {
+    "fe80::1%Et1/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::2%Et2/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::3%Et3/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::4%Et4/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::5%Et5/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::6%Et6/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::7%Et7/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::8%Et8/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::9%Et49/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::a%Et50/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::b%Et51/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::c%Et52/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::d%Et53/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::e%Et54/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::f%Et55/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    },
+    "fe80::10%Et56/1": {
+     "peerStats": {
+      "": {
+       "status": "up"
+      }
+     }
+    }
+   }
+  }
+ }
+}

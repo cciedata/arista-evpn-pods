@@ -1,0 +1,21 @@
+# Lab option: the DC1 path. One switch of each role on DC1's internet path, chosen by rule from Infrahub
+# (lab/fullab/bringup.py path_devices): a leaf with a free server port, the pod spine cabled to it, a super-spine cabled
+# to that spine and to the border picks, a border leaf, a service leaf and an edge switch; the first ISP router
+# stand-in cabled to them; one test host on the leaf. Lab settings only; everything else from bringup_lab.yml.
+extends: ../fullab/bringup_lab.yml
+lab_name: dc1-path
+select:
+  expected_ceos: 6
+path:
+  sites: 1
+  pod_class: lab
+  border_class: border
+  pod_roles: [pod_spine]
+  super_spine: true
+  super_spine_role: super_spine
+  border_roles: [border_leaf, service_leaf, edge]
+  dci: false
+  dci_role: dci
+  standin_roles: [isp_router]
+test_hosts:
+  per_site: true

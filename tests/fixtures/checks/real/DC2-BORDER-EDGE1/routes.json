@@ -1,0 +1,159 @@
+{
+ "vrfs": {
+  "MGMT": {
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notReachable",
+   "routes": {
+    "172.29.251.0/24": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Management1"
+      }
+     ]
+    }
+   },
+   "routingDisabled": true
+  },
+  "default": {
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notSet",
+   "routes": {
+    "10.96.60.0/31": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Ethernet25/1"
+      }
+     ]
+    },
+    "10.96.60.10/31": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Ethernet28/1"
+      }
+     ]
+    },
+    "10.96.60.16/31": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Ethernet29/1"
+      }
+     ]
+    },
+    "10.96.60.18/31": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Ethernet30/1"
+      }
+     ]
+    },
+    "10.96.60.2/31": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Ethernet26/1"
+      }
+     ]
+    },
+    "10.96.60.24/31": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Ethernet31/1"
+      }
+     ]
+    },
+    "10.96.60.26/31": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Ethernet32/1"
+      }
+     ]
+    },
+    "10.96.60.8/31": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Ethernet27/1"
+      }
+     ]
+    },
+    "10.96.62.15/32": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "forward",
+     "routeLeaked": false,
+     "routeType": "connected",
+     "vias": [
+      {
+       "interface": "Loopback0"
+      }
+     ]
+    },
+    "198.18.4.0/22": {
+     "directlyConnected": true,
+     "hardwareProgrammed": true,
+     "kernelProgrammed": true,
+     "routeAction": "drop",
+     "routeLeaked": false,
+     "routeType": "dropRoute",
+     "vias": []
+    }
+   },
+   "routingDisabled": false
+  }
+ }
+}

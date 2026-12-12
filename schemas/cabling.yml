@@ -1,0 +1,37 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+# Cables: the concrete connector node over the base DcimConnector/DcimEndpoint generics.
+# One cable per planned link, generator-owned; both ends are InterfacePhysical endpoints.
+version: "1.0"
+nodes:
+  - name: Cable
+    namespace: Dcim
+    label: Cable
+    description: A physical cable between two ports (InterfacePhysical); generator-owned.
+    icon: mdi:cable-data
+    include_in_menu: true
+    menu_placement: DcimDevice
+    inherit_from:
+      - DcimConnector
+    human_friendly_id:
+      - name__value
+    display_label: "{{ name__value }}"
+    order_by:
+      - name__value
+    attributes:
+      - name: name
+        description: "<device A> <port A> <-> <device B> <port B>; A = the lower tier (leaf, pod spine, border)."
+        kind: Text
+        unique: true
+        optional: false
+      - name: description
+        kind: Text
+        optional: true
+    relationships:
+      - name: pod
+        description: The pod whose generator run owns the cable.
+        peer: FabricPod
+        identifier: pod__cable
+        kind: Attribute
+        cardinality: one
+        optional: true

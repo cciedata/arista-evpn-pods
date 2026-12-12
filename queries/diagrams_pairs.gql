@@ -1,0 +1,13 @@
+# diagrams_pairs: one page of every switch pair and its members.
+query diagrams_pairs($limit: Int!, $offset: Int!) {
+  FabricEsiPair(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        members { edges { node { __typename name { value } } } }
+      }
+    }
+  }
+}

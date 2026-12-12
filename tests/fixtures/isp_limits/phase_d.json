@@ -1,0 +1,103 @@
+{
+ "_note": "Expected eAPI JSON shape (show ip bgp summary, show ip route 0.0.0.0/0, show logging lines), not yet recorded from cEOS 4.36.2F; replace with the live phases.json once the lab run has passed.",
+ "pass": {
+  "route_down": {
+   "vrfs": {
+    "default": {
+     "routes": {
+      "0.0.0.0/0": {
+       "routeType": "eBGP",
+       "vias": [
+        {
+         "nexthopAddr": "172.29.251.22",
+         "interface": "Ethernet1"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "route_back": {
+   "vrfs": {
+    "default": {
+     "routes": {
+      "0.0.0.0/0": {
+       "routeType": "eBGP",
+       "vias": [
+        {
+         "nexthopAddr": "172.29.251.21",
+         "interface": "Ethernet1"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "negatives": {
+  "d ISP1 shut: default via ISP2": {
+   "route_down": {
+    "vrfs": {
+     "default": {
+      "routes": {}
+     }
+    }
+   },
+   "route_back": {
+    "vrfs": {
+     "default": {
+      "routes": {
+       "0.0.0.0/0": {
+        "routeType": "eBGP",
+        "vias": [
+         {
+          "nexthopAddr": "172.29.251.21",
+          "interface": "Ethernet1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "d ISP1 back: default via ISP1": {
+   "route_down": {
+    "vrfs": {
+     "default": {
+      "routes": {
+       "0.0.0.0/0": {
+        "routeType": "eBGP",
+        "vias": [
+         {
+          "nexthopAddr": "172.29.251.22",
+          "interface": "Ethernet1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "route_back": {
+    "vrfs": {
+     "default": {
+      "routes": {
+       "0.0.0.0/0": {
+        "routeType": "eBGP",
+        "vias": [
+         {
+          "nexthopAddr": "172.29.251.22",
+          "interface": "Ethernet1"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

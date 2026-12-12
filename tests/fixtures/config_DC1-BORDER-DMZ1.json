@@ -1,0 +1,3367 @@
+{
+ "data": {
+  "DcimDevice": {
+   "edges": [
+    {
+     "node": {
+      "asn": {
+       "node": {
+        "asn": {
+         "value": 4201000009
+        }
+       }
+      },
+      "interfaces": {
+       "edges": [
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": "OOB management"
+          },
+          "ip_addresses": {
+           "edges": [
+            {
+             "node": {
+              "address": {
+               "value": "10.200.0.27/24"
+              }
+             }
+            }
+           ]
+          },
+          "name": {
+           "value": "Management1"
+          },
+          "role": {
+           "value": "management"
+          },
+          "status": {
+           "value": "provisioning"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfaceVirtual",
+          "description": {
+           "value": "Router ID, BGP peering"
+          },
+          "ip_addresses": {
+           "edges": [
+            {
+             "node": {
+              "address": {
+               "value": "10.64.62.17/32"
+              }
+             }
+            }
+           ]
+          },
+          "name": {
+           "value": "Loopback0"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "provisioning"
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000504
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": []
+                  },
+                  "name": {
+                   "value": "DC1-BORDER-FW5A"
+                  },
+                  "role": {
+                   "value": "firewall"
+                  },
+                  "vtep": {
+                   "edges": []
+                  }
+                 }
+                },
+                "ip_addresses": {
+                 "edges": []
+                },
+                "name": {
+                 "value": "eth3"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000009
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.17/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-BORDER-DMZ1"
+                  },
+                  "role": {
+                   "value": "dmz"
+                  },
+                  "vtep": {
+                   "edges": []
+                  }
+                 }
+                },
+                "ip_addresses": {
+                 "edges": []
+                },
+                "name": {
+                 "value": "Ethernet1/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-BORDER-FW5A eth3"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet1/1"
+          },
+          "role": {
+           "value": "peering"
+          },
+          "status": {
+           "value": "provisioning"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": {
+            "connected_endpoints": {
+             "edges": [
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000504
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": []
+                  },
+                  "name": {
+                   "value": "DC1-BORDER-FW5B"
+                  },
+                  "role": {
+                   "value": "firewall"
+                  },
+                  "vtep": {
+                   "edges": []
+                  }
+                 }
+                },
+                "ip_addresses": {
+                 "edges": []
+                },
+                "name": {
+                 "value": "eth3"
+                }
+               }
+              },
+              {
+               "node": {
+                "device": {
+                 "node": {
+                  "asn": {
+                   "node": {
+                    "asn": {
+                     "value": 4201000009
+                    }
+                   }
+                  },
+                  "loopback0": {
+                   "edges": [
+                    {
+                     "node": {
+                      "ip_addresses": {
+                       "edges": [
+                        {
+                         "node": {
+                          "address": {
+                           "value": "10.64.62.17/32"
+                          }
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    }
+                   ]
+                  },
+                  "name": {
+                   "value": "DC1-BORDER-DMZ1"
+                  },
+                  "role": {
+                   "value": "dmz"
+                  },
+                  "vtep": {
+                   "edges": []
+                  }
+                 }
+                },
+                "ip_addresses": {
+                 "edges": []
+                },
+                "name": {
+                 "value": "Ethernet2/1"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          "description": {
+           "value": "DC1-BORDER-FW5B eth3"
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet2/1"
+          },
+          "role": {
+           "value": "peering"
+          },
+          "status": {
+           "value": "provisioning"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet3/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet4/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet5/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet6/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet7/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet8/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet9/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet10/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet11/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet12/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet13/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet14/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet15/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet16/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet17/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet18/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet19/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet20/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet21/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet22/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet23/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet24/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet25/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet26/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet27/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet28/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet29/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet30/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet31/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet32/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet33/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet34/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet35/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        },
+        {
+         "node": {
+          "__typename": "InterfacePhysical",
+          "connector": {
+           "node": null
+          },
+          "description": {
+           "value": ""
+          },
+          "ip_addresses": {
+           "edges": []
+          },
+          "name": {
+           "value": "Ethernet36/1"
+          },
+          "role": {
+           "value": null
+          },
+          "status": {
+           "value": "free"
+          },
+          "storm_control_multicast_pps": {
+           "value": null
+          }
+         }
+        }
+       ]
+      },
+      "loopback0": {
+       "edges": [
+        {
+         "node": {
+          "ip_addresses": {
+           "edges": [
+            {
+             "node": {
+              "address": {
+               "value": "10.64.62.17/32"
+              }
+             }
+            }
+           ]
+          },
+          "name": {
+           "value": "Loopback0"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-DMZ1"
+      },
+      "pod": {
+       "node": {
+        "pod_index": {
+         "value": 0
+        }
+       }
+      },
+      "role": {
+       "value": "dmz"
+      },
+      "site": {
+       "node": {
+        "allow_documentation_aggregates": {
+         "value": true
+        },
+        "dc_index": {
+         "value": 1
+        },
+        "internet_aggregates": {
+         "value": [
+          "198.18.0.0/22",
+          "2001:db8:1::/48"
+         ]
+        }
+       }
+      },
+      "vtep": {
+       "edges": []
+      }
+     }
+    }
+   ]
+  },
+  "FabricAttachment": {
+   "edges": [
+    {
+     "node": {
+      "name": {
+       "value": "DC1-BORDER-ESI-SL1-SL2 PROD"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.64.61.3/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": null
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4201000500
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW1A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW1B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.64.61.0/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": null
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3800
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "PROD"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC1-BORDER-ESI-SL1-SL2 DEV"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.64.61.11/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": null
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4201000501
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW2A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW2B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.64.61.8/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": null
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3801
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "DEV"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC1-BORDER-ESI-SL1-SL2 CITRIX"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.64.61.19/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": null
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4201000502
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW3A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW3B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.64.61.16/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": null
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3802
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "CITRIX"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC1-BORDER-ESI-SL1-SL2 REPLICATION"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.64.61.27/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": null
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4201000503
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW4A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW4B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.64.61.24/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": null
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3803
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "REPLICATION"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC1-BORDER-ESI-SL1-SL2 TRANSIT"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.64.61.35/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": {
+        "address": {
+         "value": "2001:db8:1:104::3/64"
+        }
+       }
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4201000504
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.64.61.32/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": {
+        "prefix": {
+         "value": "2001:db8:1:104::/64"
+        }
+       }
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3804
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "TRANSIT"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC2-BORDER-ESI-SL1-SL2 PROD"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.96.61.3/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": null
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4202000500
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW1A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW1B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.96.61.0/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": null
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3800
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "PROD"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC2-BORDER-ESI-SL1-SL2 DEV"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.96.61.11/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": null
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4202000501
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW2A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW2B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.96.61.8/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": null
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3801
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "DEV"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC2-BORDER-ESI-SL1-SL2 CITRIX"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.96.61.19/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": null
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4202000502
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW3A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW3B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.96.61.16/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": null
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3802
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "CITRIX"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC2-BORDER-ESI-SL1-SL2 REPLICATION"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.96.61.27/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": null
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4202000503
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW4A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW4B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.96.61.24/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": null
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3803
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "REPLICATION"
+        }
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "name": {
+       "value": "DC2-BORDER-ESI-SL1-SL2 TRANSIT"
+      },
+      "peer_address": {
+       "node": {
+        "address": {
+         "value": "10.96.61.35/29"
+        }
+       }
+      },
+      "peer_address_v6": {
+       "node": {
+        "address": {
+         "value": "2001:db8:2:104::3/64"
+        }
+       }
+      },
+      "peer_asn": {
+       "node": {
+        "asn": {
+         "value": 4202000504
+        }
+       }
+      },
+      "peer_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "prefix": {
+       "node": {
+        "prefix": {
+         "value": "10.96.61.32/29"
+        }
+       }
+      },
+      "prefix_v6": {
+       "node": {
+        "prefix": {
+         "value": "2001:db8:2:104::/64"
+        }
+       }
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-SL2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-SL1-SL2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3804
+      },
+      "vrf": {
+       "node": {
+        "name": {
+         "value": "TRANSIT"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "FabricDesign": {
+   "edges": [
+    {
+     "node": {
+      "access_lacp_rate": {
+       "value": "fast"
+      },
+      "asn_dc_stride": {
+       "value": 1000000
+      },
+      "asn_pod_stride": {
+       "value": 1000
+      },
+      "asn_range_first": {
+       "value": 4200000000
+      },
+      "bfd_multihop_interval": {
+       "value": 300
+      },
+      "bfd_multihop_min_rx": {
+       "value": 300
+      },
+      "bfd_multihop_multiplier": {
+       "value": 3
+      },
+      "bgp_convergence_slow_peer_time": {
+       "value": 90
+      },
+      "bgp_convergence_time": {
+       "value": 300
+      },
+      "bogon_prefixes": {
+       "value": [
+        "0.0.0.0/8",
+        "10.0.0.0/8",
+        "100.64.0.0/10",
+        "127.0.0.0/8",
+        "169.254.0.0/16",
+        "172.16.0.0/12",
+        "192.0.0.0/24",
+        "192.0.2.0/24",
+        "192.168.0.0/16",
+        "198.18.0.0/15",
+        "198.51.100.0/24",
+        "203.0.113.0/24",
+        "224.0.0.0/4",
+        "240.0.0.0/4",
+        "2001:db8::/32"
+       ]
+      },
+      "bum_replication": {
+       "value": "ingress"
+      },
+      "dci_evpn_rcf": {
+       "value": "DCI_EVPN_TYPE5_ONLY"
+      },
+      "dci_link_mtu": {
+       "value": 9214
+      },
+      "dci_prefix_list_local": {
+       "value": "PL-DCI-LOCAL-LOOPBACKS"
+      },
+      "dci_prefix_list_remote": {
+       "value": "PL-DCI-REMOTE-LOOPBACKS"
+      },
+      "dci_route_map_in": {
+       "value": "RM-DCI-IN"
+      },
+      "dci_route_map_out": {
+       "value": "RM-DCI-OUT"
+      },
+      "dci_route_types": {
+       "value": [
+        "type5"
+       ]
+      },
+      "drain_as_path_prepend_count": {
+       "value": 2
+      },
+      "drain_profile_name": {
+       "value": "FABRIC-DRAIN"
+      },
+      "eapi_certificate": {
+       "value": "eapi.crt"
+      },
+      "eapi_certificate_key": {
+       "value": "eapi.key"
+      },
+      "eapi_protocol": {
+       "value": "https"
+      },
+      "eapi_ssl_profile": {
+       "value": "EAPI-TLS"
+      },
+      "edge_link_vrf": {
+       "value": "TRANSIT"
+      },
+      "edge_to_border_route_map": {
+       "value": "RM-EDGE-TO-BORDER-V4"
+      },
+      "edge_to_border_route_map_v6": {
+       "value": "RM-EDGE-TO-BORDER-V6"
+      },
+      "esi_short_prefix": {
+       "value": 2
+      },
+      "evpn_ebgp_multihop": {
+       "value": 3
+      },
+      "evpn_gateway_max_routes": {
+       "value": 26000
+      },
+      "evpn_gateway_peer_group": {
+       "value": "EVPN-OVERLAY-CORE"
+      },
+      "evpn_hostflap_threshold": {
+       "value": 5
+      },
+      "evpn_hostflap_window": {
+       "value": 180
+      },
+      "external_link_mtu": {
+       "value": 1500
+      },
+      "external_multipath_relax": {
+       "value": true
+      },
+      "fabric_link_mtu": {
+       "value": 9214
+      },
+      "firewall_switch_ports": {
+       "value": [
+        "Ethernet1/1",
+        "Ethernet2/1",
+        "Ethernet3/1",
+        "Ethernet4/1",
+        "Ethernet5/1",
+        "Ethernet6/1",
+        "Ethernet7/1",
+        "Ethernet8/1",
+        "Ethernet9/1",
+        "Ethernet10/1"
+       ]
+      },
+      "gnmi_transport_name": {
+       "value": "default"
+      },
+      "ipv6_vrfs": {
+       "value": [
+        "TRANSIT"
+       ]
+      },
+      "isp_as_path_list": {
+       "value": "AL-FROM-ISP"
+      },
+      "isp_asn_offset": {
+       "value": 600
+      },
+      "isp_local_preference": {
+       "value": [
+        200,
+        150
+       ]
+      },
+      "isp_max_accepted_routes": {
+       "value": 10
+      },
+      "isp_max_accepted_routes_v6": {
+       "value": 10
+      },
+      "isp_max_routes": {
+       "value": 1500000
+      },
+      "isp_max_routes_v6": {
+       "value": 400000
+      },
+      "isp_max_routes_warning_percent": {
+       "value": 80
+      },
+      "isp_route_map_in": {
+       "value": "RM-ISP-IN-V4"
+      },
+      "isp_route_map_in_v6": {
+       "value": "RM-ISP-IN-V6"
+      },
+      "isp_route_map_out": {
+       "value": "RM-ISP-OUT-V4"
+      },
+      "isp_route_map_out_v6": {
+       "value": "RM-ISP-OUT-V6"
+      },
+      "l2_vni_dc_stride": {
+       "value": 1000000
+      },
+      "l2_vni_pod_stride": {
+       "value": 10000
+      },
+      "leaf_spanning_tree_mode": {
+       "value": "mstp"
+      },
+      "leaf_spanning_tree_priority": {
+       "value": 8192
+      },
+      "mgmt_vrf": {
+       "value": "MGMT"
+      },
+      "name_servers": {
+       "value": []
+      },
+      "ntp_servers": {
+       "value": []
+      },
+      "onboot_maintenance_duration_s": {
+       "value": 2400
+      },
+      "onboot_maintenance_profile_name": {
+       "value": "FABRIC-BOOT"
+      },
+      "oob_gateway_host_offset": {
+       "value": 1
+      },
+      "overlay_max_routes": {
+       "value": 0
+      },
+      "overlay_peer_group": {
+       "value": "EVPN-OVERLAY-PEERS"
+      },
+      "p2p_link_prefix_length": {
+       "value": 31
+      },
+      "p2p_link_v6_prefix_length": {
+       "value": 127
+      },
+      "pod_stretched_rt_list": {
+       "value": "ECL-POD-STRETCHED-RT"
+      },
+      "prefix_list_aggregates": {
+       "value": "PL-DC-AGGREGATES"
+      },
+      "prefix_list_aggregates_v6": {
+       "value": "PL-DC-AGGREGATES-V6"
+      },
+      "prefix_list_default": {
+       "value": "PL-DEFAULT-ONLY"
+      },
+      "prefix_list_default_v6": {
+       "value": "PL-DEFAULT-ONLY-V6"
+      },
+      "server_lacp_mode": {
+       "value": "active"
+      },
+      "spine_spanning_tree_mode": {
+       "value": "none"
+      },
+      "stretch_vlan_first": {
+       "value": 3000
+      },
+      "stretch_vlan_last": {
+       "value": 3199
+      },
+      "stretch_vni_offset": {
+       "value": 900000
+      },
+      "svi_mtu": {
+       "value": 9164
+      },
+      "syslog_servers": {
+       "value": []
+      },
+      "tacacs_server_group": {
+       "value": "TACACS"
+      },
+      "tacacs_servers": {
+       "value": []
+      },
+      "underlay_addressing": {
+       "value": "ipv6_link_local"
+      },
+      "underlay_max_routes": {
+       "value": 12000
+      },
+      "underlay_peer_group": {
+       "value": "IPv4-UNDERLAY-PEERS"
+      },
+      "vxlan_encap_overhead": {
+       "value": 50
+      },
+      "vxlan_udp_port": {
+       "value": 4789
+      }
+     }
+    }
+   ]
+  },
+  "FabricL2Vlan": {
+   "edges": [
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-ESI-DMZ1-DMZ2 3900"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3900
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-ESI-DMZ1-DMZ2 3901"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3901
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-ESI-DMZ1-DMZ2 3902"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3902
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-ESI-DMZ1-DMZ2 3903"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3903
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-ESI-DMZ1-DMZ2 3904"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3904
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-ESI-DMZ1-DMZ2 3905"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3905
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-ESI-DMZ1-DMZ2 3906"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3906
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC1-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC1-BORDER-ESI-DMZ1-DMZ2 3907"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC1-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC1-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3907
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC2-BORDER-ESI-DMZ1-DMZ2 3900"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3900
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC2-BORDER-ESI-DMZ1-DMZ2 3901"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3901
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC2-BORDER-ESI-DMZ1-DMZ2 3902"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3902
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC2-BORDER-ESI-DMZ1-DMZ2 3903"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3903
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC2-BORDER-ESI-DMZ1-DMZ2 3904"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3904
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC2-BORDER-ESI-DMZ1-DMZ2 3905"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3905
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC2-BORDER-ESI-DMZ1-DMZ2 3906"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3906
+      }
+     }
+    },
+    {
+     "node": {
+      "gateway_devices": {
+       "edges": [
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5A"
+          }
+         }
+        },
+        {
+         "node": {
+          "name": {
+           "value": "DC2-BORDER-FW5B"
+          }
+         }
+        }
+       ]
+      },
+      "name": {
+       "value": "DC2-BORDER-ESI-DMZ1-DMZ2 3907"
+      },
+      "switch_pair": {
+       "node": {
+        "members": {
+         "edges": [
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ1"
+            }
+           }
+          },
+          {
+           "node": {
+            "name": {
+             "value": "DC2-BORDER-DMZ2"
+            }
+           }
+          }
+         ]
+        },
+        "name": {
+         "value": "DC2-BORDER-ESI-DMZ1-DMZ2"
+        }
+       }
+      },
+      "vlan_id": {
+       "value": 3907
+      }
+     }
+    }
+   ]
+  },
+  "FabricSegment": {
+   "edges": [
+    {
+     "node": {
+      "l2_vni": {
+       "value": 1903000
+      },
+      "name": {
+       "value": "DC1-PROD-3000"
+      },
+      "site": {
+       "node": {
+        "dc_index": {
+         "value": 1
+        }
+       }
+      },
+      "stretched": {
+       "value": true
+      },
+      "vlan_id": {
+       "value": 3000
+      }
+     }
+    }
+   ]
+  },
+  "FabricVRF": {
+   "edges": [
+    {
+     "node": {
+      "l3_vni": {
+       "value": 50001
+      },
+      "name": {
+       "value": "PROD"
+      }
+     }
+    },
+    {
+     "node": {
+      "l3_vni": {
+       "value": 50002
+      },
+      "name": {
+       "value": "DEV"
+      }
+     }
+    },
+    {
+     "node": {
+      "l3_vni": {
+       "value": 50022
+      },
+      "name": {
+       "value": "CITRIX"
+      }
+     }
+    },
+    {
+     "node": {
+      "l3_vni": {
+       "value": 50041
+      },
+      "name": {
+       "value": "REPLICATION"
+      }
+     }
+    },
+    {
+     "node": {
+      "l3_vni": {
+       "value": 50100
+      },
+      "name": {
+       "value": "TRANSIT"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "transform": "dmz_config"
+}

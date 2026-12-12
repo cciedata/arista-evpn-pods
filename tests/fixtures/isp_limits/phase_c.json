@@ -1,0 +1,145 @@
+{
+ "_note": "Expected eAPI JSON shape (show ip bgp summary, show ip route 0.0.0.0/0, show logging lines), not yet recorded from cEOS 4.36.2F; replace with the live phases.json once the lab run has passed.",
+ "pass": {
+  "first": {
+   "vrfs": {
+    "default": {
+     "routerId": "10.64.62.15",
+     "asn": "4201000007",
+     "peers": {
+      "172.29.251.21": {
+       "peerState": "Idle",
+       "prefixReceived": 0,
+       "prefixAccepted": 0,
+       "asn": "4201000600"
+      },
+      "172.29.251.22": {
+       "peerState": "Established",
+       "prefixReceived": 1,
+       "prefixAccepted": 1,
+       "asn": "4201000601"
+      }
+     }
+    }
+   }
+  },
+  "held": {
+   "vrfs": {
+    "default": {
+     "routerId": "10.64.62.15",
+     "asn": "4201000007",
+     "peers": {
+      "172.29.251.21": {
+       "peerState": "Idle",
+       "prefixReceived": 0,
+       "prefixAccepted": 0,
+       "asn": "4201000600"
+      },
+      "172.29.251.22": {
+       "peerState": "Established",
+       "prefixReceived": 1,
+       "prefixAccepted": 1,
+       "asn": "4201000601"
+      }
+     }
+    }
+   }
+  }
+ },
+ "negatives": {
+  "c above maximum-routes: session torn down and held down": {
+   "first": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 251,
+        "prefixAccepted": 1,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "held": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 251,
+        "prefixAccepted": 1,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "negatives_extra": {
+  "c re-established within the hold": {
+   "first": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Idle",
+        "prefixReceived": 0,
+        "prefixAccepted": 0,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   },
+   "held": {
+    "vrfs": {
+     "default": {
+      "routerId": "10.64.62.15",
+      "asn": "4201000007",
+      "peers": {
+       "172.29.251.21": {
+        "peerState": "Established",
+        "prefixReceived": 251,
+        "prefixAccepted": 1,
+        "asn": "4201000600"
+       },
+       "172.29.251.22": {
+        "peerState": "Established",
+        "prefixReceived": 1,
+        "prefixAccepted": 1,
+        "asn": "4201000601"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

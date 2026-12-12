@@ -1,0 +1,51 @@
+---
+# The per-pod segment set: the 43 VLANs
+# subnet_index = /24 inside the pod /18
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: FabricSegmentTemplate
+  data:
+    - {"name": "PROD-1010", "vlan_id": 1010, "vrf": "PROD", "subnet_index": 0}
+    - {"name": "PROD-1011", "vlan_id": 1011, "vrf": "PROD", "subnet_index": 1}
+    - {"name": "PROD-1012", "vlan_id": 1012, "vrf": "PROD", "subnet_index": 2}
+    - {"name": "PROD-1013", "vlan_id": 1013, "vrf": "PROD", "subnet_index": 3}
+    - {"name": "PROD-1014", "vlan_id": 1014, "vrf": "PROD", "subnet_index": 4}
+    - {"name": "PROD-1015", "vlan_id": 1015, "vrf": "PROD", "subnet_index": 5}
+    - {"name": "PROD-1016", "vlan_id": 1016, "vrf": "PROD", "subnet_index": 6}
+    - {"name": "PROD-1017", "vlan_id": 1017, "vrf": "PROD", "subnet_index": 7}
+    - {"name": "PROD-1040", "vlan_id": 1040, "vrf": "PROD", "subnet_index": 8}
+    - {"name": "PROD-1041", "vlan_id": 1041, "vrf": "PROD", "subnet_index": 9}
+    - {"name": "PROD-1042", "vlan_id": 1042, "vrf": "PROD", "subnet_index": 10}
+    - {"name": "PROD-1043", "vlan_id": 1043, "vrf": "PROD", "subnet_index": 11}
+    - {"name": "PROD-1044", "vlan_id": 1044, "vrf": "PROD", "subnet_index": 12}
+    - {"name": "PROD-1045", "vlan_id": 1045, "vrf": "PROD", "subnet_index": 13}
+    - {"name": "PROD-1046", "vlan_id": 1046, "vrf": "PROD", "subnet_index": 14}
+    - {"name": "PROD-1047", "vlan_id": 1047, "vrf": "PROD", "subnet_index": 15}
+    - {"name": "PROD-1048", "vlan_id": 1048, "vrf": "PROD", "subnet_index": 16}
+    - {"name": "PROD-1049", "vlan_id": 1049, "vrf": "PROD", "subnet_index": 17}
+    - {"name": "PROD-1050", "vlan_id": 1050, "vrf": "PROD", "subnet_index": 18}
+    - {"name": "PROD-1051", "vlan_id": 1051, "vrf": "PROD", "subnet_index": 19}
+    - {"name": "DEV-1110", "vlan_id": 1110, "vrf": "DEV", "subnet_index": 20}
+    - {"name": "DEV-1111", "vlan_id": 1111, "vrf": "DEV", "subnet_index": 21}
+    - {"name": "DEV-1112", "vlan_id": 1112, "vrf": "DEV", "subnet_index": 22}
+    - {"name": "DEV-1113", "vlan_id": 1113, "vrf": "DEV", "subnet_index": 23}
+    - {"name": "DEV-1114", "vlan_id": 1114, "vrf": "DEV", "subnet_index": 24}
+    - {"name": "DEV-1115", "vlan_id": 1115, "vrf": "DEV", "subnet_index": 25}
+    - {"name": "DEV-1116", "vlan_id": 1116, "vrf": "DEV", "subnet_index": 26}
+    - {"name": "DEV-1117", "vlan_id": 1117, "vrf": "DEV", "subnet_index": 27}
+    - {"name": "DEV-1118", "vlan_id": 1118, "vrf": "DEV", "subnet_index": 28}
+    - {"name": "DEV-1140", "vlan_id": 1140, "vrf": "DEV", "subnet_index": 29}
+    - {"name": "DEV-1141", "vlan_id": 1141, "vrf": "DEV", "subnet_index": 30}
+    - {"name": "DEV-1142", "vlan_id": 1142, "vrf": "DEV", "subnet_index": 31}
+    - {"name": "DEV-1143", "vlan_id": 1143, "vrf": "DEV", "subnet_index": 32}
+    - {"name": "DEV-1144", "vlan_id": 1144, "vrf": "DEV", "subnet_index": 33}
+    - {"name": "DEV-1145", "vlan_id": 1145, "vrf": "DEV", "subnet_index": 34}
+    - {"name": "DEV-1146", "vlan_id": 1146, "vrf": "DEV", "subnet_index": 35}
+    - {"name": "DEV-1147", "vlan_id": 1147, "vrf": "DEV", "subnet_index": 36}
+    - {"name": "DEV-1148", "vlan_id": 1148, "vrf": "DEV", "subnet_index": 37}
+    - {"name": "DEV-1149", "vlan_id": 1149, "vrf": "DEV", "subnet_index": 38}
+    - {"name": "DEV-1150", "vlan_id": 1150, "vrf": "DEV", "subnet_index": 39}
+    - {"name": "CITRIX-1500", "vlan_id": 1500, "vrf": "CITRIX", "subnet_index": 40}
+    - {"name": "CITRIX-1501", "vlan_id": 1501, "vrf": "CITRIX", "subnet_index": 41}
+    - {"name": "REPLICATION-1598", "vlan_id": 1598, "vrf": "REPLICATION", "subnet_index": 42}

@@ -1,0 +1,17 @@
+---
+# Inputs of drain.yml and undrain.yml (also when another role includes them with tasks_from).
+- name: Refuse when a required input is missing
+  ansible.builtin.assert:
+    that:
+      - eos_drain_asn is defined
+      - eos_drain_session_prefix is defined and eos_drain_session_prefix is match('^[A-Za-z0-9_-]+$')
+      - eos_drain_timeout_s is defined and (eos_drain_timeout_s | int) > 0
+      - eos_drain_poll_s is defined and (eos_drain_poll_s | int) > 0
+      - eos_drain_max_spines is defined
+      - eos_drain_traffic_timeout_s is defined and (eos_drain_traffic_timeout_s | int) > 0
+      - eos_drain_neighbours is defined and eos_drain_neighbours is mapping and eos_drain_neighbours | length > 0
+      - eos_drain_own_prefixes is defined
+      - eos_drain_profile_name is defined and eos_drain_profile_name is match('^[A-Za-z][A-Za-z0-9_-]*$')
+      - eos_drain_prepend_count is defined and (eos_drain_prepend_count | int) >= 1
+    fail_msg: "refused: asn / session prefix / timeout / poll / max spines / traffic timeout / neighbours / own prefixes / drain profile name / prepend count missing or invalid"
+

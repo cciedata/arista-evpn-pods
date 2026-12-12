@@ -1,0 +1,57 @@
+{
+ "vrfs": {
+  "CITRIX": {
+   "asn": "4202000003",
+   "peers": {},
+   "routerId": "10.96.62.11",
+   "vrf": "CITRIX"
+  },
+  "DEV": {
+   "asn": "4202000003",
+   "peers": {},
+   "routerId": "10.96.62.11",
+   "vrf": "DEV"
+  },
+  "PROD": {
+   "asn": "4202000003",
+   "peers": {},
+   "routerId": "10.96.62.11",
+   "vrf": "PROD"
+  },
+  "REPLICATION": {
+   "asn": "4202000003",
+   "peers": {},
+   "routerId": "10.96.62.11",
+   "vrf": "REPLICATION"
+  },
+  "TRANSIT": {
+   "asn": "4202000003",
+   "peers": {
+    "2001:db8:2:104::3": {
+     "asn": "4202000504",
+     "description": "DC2-BORDER-ESI-SL1-SL2 TRANSIT",
+     "inMsgQueue": 0,
+     "msgReceived": 0,
+     "msgSent": 0,
+     "outMsgQueue": 0,
+     "peerState": "Idle",
+     "peerStateIdleReason": "NoInterface",
+     "prefixAccepted": 0,
+     "prefixAdvertised": 0,
+     "prefixReceived": 0,
+     "underMaintenance": false,
+     "upDownTime": 1793476389.704829,
+     "version": 4
+    }
+   },
+   "routerId": "10.96.62.11",
+   "vrf": "TRANSIT"
+  },
+  "default": {
+   "asn": "4202000003",
+   "peers": {},
+   "routerId": "10.96.62.11",
+   "vrf": "default"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "vrfs": {
+  "default": {
+   "routes": {
+    "10.64.60.0/31": {
+     "routeType": "connected"
+    },
+    "10.64.60.10/31": {
+     "routeType": "connected"
+    },
+    "10.64.60.16/31": {
+     "routeType": "connected"
+    },
+    "10.64.60.18/31": {
+     "routeType": "connected"
+    },
+    "10.64.60.2/31": {
+     "routeType": "connected"
+    },
+    "10.64.60.24/31": {
+     "routeType": "connected"
+    },
+    "10.64.60.26/31": {
+     "routeType": "connected"
+    },
+    "10.64.60.8/31": {
+     "routeType": "connected"
+    }
+   }
+  }
+ }
+}

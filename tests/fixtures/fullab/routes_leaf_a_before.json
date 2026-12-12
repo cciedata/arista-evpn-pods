@@ -1,0 +1,69 @@
+{
+ "vrfs": {
+  "CITRIX": {
+   "routingDisabled": false,
+   "allRoutesProgrammedHardware": true,
+   "allRoutesProgrammedKernel": true,
+   "defaultRouteState": "notSet",
+   "routes": {
+    "10.64.104.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "connected",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "preference": 0,
+     "metric": 0,
+     "vias": [
+      {
+       "interface": "Vlan1500"
+      }
+     ],
+     "routeAction": "forward",
+     "directlyConnected": true
+    },
+    "10.64.104.20/32": {
+     "hardwareProgrammed": true,
+     "routeType": "eBGP",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "preference": 200,
+     "metric": 0,
+     "vias": [
+      {
+       "nexthopAddr": "10.64.127.6",
+       "interface": "Vxlan1",
+       "vtepAddr": "10.64.127.6",
+       "vni": 50022
+      }
+     ],
+     "routeAction": "forward",
+     "directlyConnected": false
+    },
+    "10.64.168.0/24": {
+     "hardwareProgrammed": true,
+     "routeType": "eBGP",
+     "routeLeaked": false,
+     "kernelProgrammed": true,
+     "preference": 200,
+     "metric": 0,
+     "vias": [
+      {
+       "nexthopAddr": "10.64.191.5",
+       "interface": "Vxlan1",
+       "vtepAddr": "10.64.191.5",
+       "vni": 50022
+      },
+      {
+       "nexthopAddr": "10.64.191.7",
+       "interface": "Vxlan1",
+       "vtepAddr": "10.64.191.7",
+       "vni": 50022
+      }
+     ],
+     "routeAction": "forward",
+     "directlyConnected": false
+    }
+   }
+  }
+ }
+}

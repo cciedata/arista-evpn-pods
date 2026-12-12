@@ -1,0 +1,26 @@
+---
+# Bind-mounted files and env files are read when a container is created; Ansible replaces a file (new inode), so the
+# service is recreated, not restarted. Named volumes keep the data.
+- name: Restart gNMIc
+  ansible.builtin.command: "{{ monitoring_stack_compose }} up --detach --force-recreate --no-deps gnmic"
+  changed_when: true
+
+- name: Restart Prometheus
+  ansible.builtin.command: "{{ monitoring_stack_compose }} up --detach --force-recreate --no-deps prometheus"
+  changed_when: true
+
+- name: Restart blackbox_exporter
+  ansible.builtin.command: "{{ monitoring_stack_compose }} up --detach --force-recreate --no-deps blackbox"
+  changed_when: true
+
+- name: Restart Grafana
+  ansible.builtin.command: "{{ monitoring_stack_compose }} up --detach --force-recreate --no-deps grafana"
+  changed_when: true
+
+- name: Restart the EVPN exporter
+  ansible.builtin.command: "{{ monitoring_stack_compose }} up --detach --force-recreate --no-deps evpn_exporter"
+  changed_when: true
+
+- name: Restart Alertmanager
+  ansible.builtin.command: "{{ monitoring_stack_compose }} up --detach --force-recreate --no-deps alertmanager"
+  changed_when: true

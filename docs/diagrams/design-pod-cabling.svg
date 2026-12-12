@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="714" viewBox="0 0 720 714" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">Pod cabling</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">Servers to leaves, leaves to pod spines, spines to the super-spine plane</text>
+<line x1="32" y1="80" x2="688" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<g class="block" data-name="Super-spine plane of each spine"><rect x="40.0" y="104.0" width="640.0" height="46.0" rx="4" fill="#1f3a68" filter="url(#lift)"/>
+<text x="360.0" y="131.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Super-spine plane of each spine</text>
+</g>
+<g class="block" data-name="Network rack / pod spines S1 to S4"><rect x="40.0" y="230.0" width="640.0" height="60.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="360.0" y="257.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Network rack</text>
+<text x="360.0" y="272.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">pod spines S1 to S4</text>
+</g>
+<line x1="360.0" y1="230.0" x2="360.0" y2="150.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<text x="369.0" y="194.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">8 x 400G per spine</text>
+<g class="block" data-name="Rack 1 / L1, L2"><rect x="40.0" y="390.0" width="190.0" height="58.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="135.0" y="416.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Rack 1</text>
+<text x="135.0" y="431.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">L1, L2</text>
+</g>
+<g class="block" data-name="Racks 2 to 15 / L3 to L30"><rect x="265.0" y="390.0" width="190.0" height="58.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="360.0" y="416.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Racks 2 to 15</text>
+<text x="360.0" y="431.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">L3 to L30</text>
+</g>
+<g class="block" data-name="Rack 16 / L31, L32"><rect x="490.0" y="390.0" width="190.0" height="58.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="585.0" y="416.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Rack 16</text>
+<text x="585.0" y="431.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">L31, L32</text>
+</g>
+<line x1="135.0" y1="390.0" x2="135.0" y2="290.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<text x="144.0" y="337.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">each leaf: 1 x 100G</text>
+<text x="144.0" y="351.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">to each pod spine</text>
+<line x1="360.0" y1="390.0" x2="360.0" y2="290.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="585.0" y1="390.0" x2="585.0" y2="290.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<g class="block" data-name="Servers: 32 per rack / 2 x 25G LACP to the pair"><rect x="40.0" y="538.0" width="640.0" height="58.0" rx="4" fill="#2e7d32" filter="url(#lift)"/>
+<text x="360.0" y="564.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Servers: 32 per rack</text>
+<text x="360.0" y="579.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">2 x 25G LACP to the pair</text>
+</g>
+<line x1="135.0" y1="538.0" x2="135.0" y2="448.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="360.0" y1="538.0" x2="360.0" y2="448.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="585.0" y1="538.0" x2="585.0" y2="448.0" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="40.0" y1="622.0" x2="680.0" y2="622.0" stroke="#c9ced6"/>
+<rect x="40.0" y="638.0" width="26" height="14" rx="2" fill="#1f3a68"/>
+<text x="80.0" y="649.0" font-size="9.5" fill="#1f2933">super-spine</text>
+<rect x="174.6" y="638.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="214.6" y="649.0" font-size="9.5" fill="#1f2933">pod spine</text>
+<rect x="298.2" y="638.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="338.2" y="649.0" font-size="9.5" fill="#1f2933">leaf</text>
+<rect x="394.2" y="638.0" width="26" height="14" rx="2" fill="#2e7d32"/>
+<text x="434.2" y="649.0" font-size="9.5" fill="#1f2933">server</text>
+<line x1="32" y1="678" x2="688" y2="678" stroke="#c9ced6"/>
+<text x="32" y="698" font-size="9.5" fill="#5f6b7a">Lines are cables.</text>
+</svg>

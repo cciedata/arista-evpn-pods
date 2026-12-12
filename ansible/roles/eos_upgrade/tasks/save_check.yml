@@ -1,0 +1,25 @@
+---
+# After the undrain: save, then startup-config must equal running-config (header comments ignored).
+- name: Save the undrained config
+  arista.eos.eos_command:
+    commands: ["copy running-config startup-config"]
+  when: eos_upgrade_save | default(true) | bool  # false: compare only (a switch the run skips is never written)
+
+- name: Read running and startup config
+  arista.eos.eos_command:
+    commands:
+      - {command: show running-config, output: text}
+      - {command: show startup-config, output: text}
+      - {command: show running-config diffs, output: text}
+  register: eos_upgrade_cfgs
+
+- name: Fail when startup differs from running
+  ansible.builtin.fail:
+    msg: "startup != running on {{ inventory_hostname }}: {{ eos_upgrade_cfgs.stdout[0] | eos_config_diff(eos_upgrade_cfgs.stdout[1]) }}"
+  when: (eos_upgrade_cfgs.stdout[0] | eos_config_diff(eos_upgrade_cfgs.stdout[1])) | length > 0
+
+#
+- name: Fail when show running-config diffs is not empty (startup != running)
+  ansible.builtin.fail:
+    msg: "show running-config diffs on {{ inventory_hostname }}: {{ eos_upgrade_cfgs.stdout[2] | truncate(500) }}"
+  when: eos_upgrade_cfgs.stdout[2] | trim | length > 0

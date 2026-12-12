@@ -1,0 +1,11 @@
+---
+# DC fabric blocks and OOB blocks
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: IpamPrefix
+  data:
+    - {"prefix": "10.64.0.0/11", "description": "DC1 fabric block", "status": "active", "member_type": "prefix"}
+    - {"prefix": "10.96.0.0/11", "description": "DC2 fabric block", "status": "active", "member_type": "prefix"}
+    - {"prefix": "10.200.0.0/16", "description": "DC1 OOB block", "status": "active", "member_type": "prefix", "role": "management"}
+    - {"prefix": "10.201.0.0/16", "description": "DC2 OOB block", "status": "active", "member_type": "prefix", "role": "management"}

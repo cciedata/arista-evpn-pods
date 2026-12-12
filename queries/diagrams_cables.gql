@@ -1,0 +1,26 @@
+# diagrams_cables: one page of cables with both ends (device, interface, interface role) and the owning pod.
+query diagrams_cables($limit: Int!, $offset: Int!) {
+  DcimCable(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        description { value }
+        pod { node { __typename name { value } } }
+        connected_endpoints {
+          edges {
+            node {
+              __typename
+              ... on InterfacePhysical {
+                name { value }
+                role { value }
+                device { node { __typename name { value } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

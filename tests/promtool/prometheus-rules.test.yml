@@ -1,0 +1,210 @@
+rule_files:
+- prometheus-rules.yml
+evaluation_interval: 10s
+tests:
+- interval: 10s
+  input_series:
+  - series: fabric_network_instances_network_instance_protocols_protocol_bgp_neighbors_neighbor_state_session_state{source="probe-bad",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role",network_instance_name="probe",protocol_identifier="probe",protocol_name="probe",neighbor="probe"}
+    values: 1x33
+  - series: fabric_network_instances_network_instance_protocols_protocol_bgp_neighbors_neighbor_state_session_state{source="probe-ok",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role",network_instance_name="probe",protocol_identifier="probe",protocol_name="probe",neighbor="probe"}
+    values: 6x33
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: bgp_session_down
+    exp_alerts: []
+  - eval_time: 320s
+    alertname: bgp_session_down
+    exp_alerts:
+    - exp_labels:
+        source: probe-bad
+        dc: probe-dc
+        hall: probe-hall
+        pod: probe-pod
+        role: probe-role
+        network_instance_name: probe
+        protocol_identifier: probe
+        protocol_name: probe
+        neighbor: probe
+        severity: critical
+      exp_annotations:
+        summary: 'BGP session not established: source=probe-bad network_instance_name=probe protocol_identifier=probe protocol_name=probe neighbor=probe'
+- interval: 10s
+  input_series:
+  - series: fabric_interfaces_interface_state_oper_status{source="probe-bad",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="border_leaf",interface_name="Ethernet25/1"}
+    values: 2x15
+  - series: fabric_interfaces_interface_state_oper_status{source="probe-ok",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="border_leaf",interface_name="Ethernet25/1"}
+    values: 1x15
+  - series: fabric_interfaces_interface_state_oper_status{source="probe-bad",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="border_leaf",interface_name="Ethernet25/10"}
+    values: 2x15
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: fabric_link_down
+    exp_alerts: []
+  - eval_time: 140s
+    alertname: fabric_link_down
+    exp_alerts:
+    - exp_labels:
+        source: probe-bad
+        dc: probe-dc
+        hall: probe-hall
+        pod: probe-pod
+        role: border_leaf
+        interface_name: Ethernet25/1
+        severity: critical
+      exp_annotations:
+        summary: 'Fabric link not up: source=probe-bad interface_name=Ethernet25/1'
+- interval: 10s
+  input_series:
+  - series: fabric_interfaces_interface_state_counters_in_errors{source="probe-bad",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role",interface_name="probe-if"}
+    values: 0+20x93
+  - series: fabric_interfaces_interface_state_counters_out_errors{source="probe-bad",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role",interface_name="probe-if"}
+    values: '0x93'
+  - series: fabric_interfaces_interface_state_counters_in_errors{source="probe-ok",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role",interface_name="probe-if"}
+    values: 0+0x93
+  - series: fabric_interfaces_interface_state_counters_out_errors{source="probe-ok",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role",interface_name="probe-if"}
+    values: '0x93'
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: interface_errors
+    exp_alerts: []
+  - eval_time: 920s
+    alertname: interface_errors
+    exp_alerts:
+    - exp_labels:
+        source: probe-bad
+        dc: probe-dc
+        hall: probe-hall
+        pod: probe-pod
+        role: probe-role
+        interface_name: probe-if
+        severity: warning
+      exp_annotations:
+        summary: 'Interface errors above 1/s: source=probe-bad interface_name=probe-if'
+- interval: 10s
+  input_series:
+  - series: up{job="gnmic",instance="probe-bad"}
+    values: '0x15'
+  - series: up{job="gnmic",instance="probe-ok"}
+    values: 1x15
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: scrape_down
+    exp_alerts: []
+  - eval_time: 140s
+    alertname: scrape_down
+    exp_alerts:
+    - exp_labels:
+        job: gnmic
+        instance: probe-bad
+        severity: critical
+      exp_annotations:
+        summary: 'Prometheus cannot scrape gNMIc: instance=probe-bad'
+- interval: 10s
+  input_series:
+  - series: fabric_interfaces_interface_state_counters_in_octets{source="probe-bad",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role",interface_name="probe-if"}
+    values: 1x63
+  - series: fabric_interfaces_interface_state_counters_in_octets{source="probe-ok",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role",interface_name="probe-if"}
+    values: 1+1x63
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: telemetry_stale
+    exp_alerts: []
+  - eval_time: 620s
+    alertname: telemetry_stale
+    exp_alerts:
+    - exp_labels:
+        source: probe-bad
+        dc: probe-dc
+        hall: probe-hall
+        pod: probe-pod
+        role: probe-role
+        severity: warning
+      exp_annotations:
+        summary: 'No new gNMI counter samples for 5m: source=probe-bad'
+- interval: 10s
+  input_series:
+  - series: probe_success{job="probe_icmp",module="icmp",instance="probe-bad",source="probe-bad",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role"}
+    values: '0x15'
+  - series: probe_success{job="probe_icmp",module="icmp",instance="probe-ok",source="probe-ok",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role"}
+    values: 1x15
+  - series: probe_success{job="probe_icmp_probe-bad",module="icmp",instance="probe-bad",source="probe-bad",dc="probe-dc",hall="probe-hall",pod="probe-pod",role="probe-role"}
+    values: '0x15'
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: probe_failed
+    exp_alerts: []
+  - eval_time: 140s
+    alertname: probe_failed
+    exp_alerts:
+    - exp_labels:
+        job: probe_icmp
+        module: icmp
+        instance: probe-bad
+        source: probe-bad
+        dc: probe-dc
+        hall: probe-hall
+        pod: probe-pod
+        role: probe-role
+        severity: critical
+      exp_annotations:
+        summary: 'Management probe failed: source=probe-bad module=icmp instance=probe-bad'
+- interval: 10s
+  input_series:
+  - series: drift_devices{job="drift",instance="probe-bad",drift_status="drift"}
+    values: 1x33
+  - series: drift_devices{job="drift",instance="probe-bad",drift_status="unknown"}
+    values: '0x33'
+  - series: drift_devices{job="drift",instance="probe-ok",drift_status="drift"}
+    values: '0x33'
+  - series: drift_devices{job="drift",instance="probe-ok",drift_status="unknown"}
+    values: '0x33'
+  - series: drift_devices{job="drift",instance="probe-ok",drift_status="no_change"}
+    values: 9x33
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: config_drift
+    exp_alerts: []
+  - eval_time: 320s
+    alertname: config_drift
+    exp_alerts:
+    - exp_labels:
+        job: drift
+        instance: probe-bad
+        severity: warning
+      exp_annotations:
+        summary: 'More than 0 device(s) in drift or unknown in the nightly drift report: job=drift instance=probe-bad'
+- interval: 10s
+  input_series:
+  - series: push_time_seconds{job="drift",instance="probe-bad"}
+    values: '0x9723'
+  - series: push_time_seconds{job="drift",instance="probe-ok"}
+    values: 0+10x9723
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: drift_report_stale
+    exp_alerts: []
+  - eval_time: 97220s
+    alertname: drift_report_stale
+    exp_alerts:
+    - exp_labels:
+        job: drift
+        instance: probe-bad
+        severity: warning
+      exp_annotations:
+        summary: 'No nightly drift report pushed for 26h: job=drift instance=probe-bad'
+- interval: 10s
+  input_series:
+  - series: push_time_seconds{job="drift_probe-ok",instance="probe-ok"}
+    values: 0+10x363
+  alert_rule_test:
+  - eval_time: 0s
+    alertname: drift_report_stale
+    exp_alerts: []
+  - eval_time: 3620s
+    alertname: drift_report_stale
+    exp_alerts:
+    - exp_labels:
+        job: drift
+        severity: warning
+      exp_annotations:
+        summary: 'No nightly drift report pushed for 26h: job=drift instance='

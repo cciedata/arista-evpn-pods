@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1096" viewBox="0 0 720 1096" font-family="Inter, Lato, 'Liberation Sans', Arial, sans-serif">
+<defs><filter id="lift" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.22"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f2933">What lab/up.sh does</text>
+<text x="32" y="66" font-size="12" fill="#5f6b7a">From Infrahub to a running lab, in order</text>
+<line x1="32" y1="80" x2="688" y2="80" stroke="#c9ced6" stroke-width="1"/>
+<g class="block" data-name="step 0"><rect x="100.0" y="104.0" width="520.0" height="54.0" rx="4" fill="#315796" filter="url(#lift)"/>
+<text x="360.0" y="128.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">fetch + targets</text>
+<text x="360.0" y="143.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">the lab switches from Infrahub</text>
+</g>
+<g class="block" data-name="step 1"><rect x="100.0" y="186.0" width="520.0" height="54.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="360.0" y="210.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">infrahubctl render</text>
+<text x="360.0" y="225.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">one config per switch</text>
+</g>
+<line x1="360.0" y1="158.0" x2="360.0" y2="178.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,186.0 356.7,177.6 363.3,177.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 2"><rect x="100.0" y="268.0" width="520.0" height="54.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="360.0" y="292.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">build, isp_edge plan, prep</text>
+<text x="360.0" y="307.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">topology input, FRR files, lab startup-configs</text>
+</g>
+<line x1="360.0" y1="240.0" x2="360.0" y2="260.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,268.0 356.7,259.6 363.3,259.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 3"><rect x="100.0" y="350.0" width="520.0" height="54.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="360.0" y="374.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">tls</text>
+<text x="360.0" y="389.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">lab CA and an eAPI certificate per switch</text>
+</g>
+<line x1="360.0" y1="322.0" x2="360.0" y2="342.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,350.0 356.7,341.6 363.3,341.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 4"><rect x="100.0" y="432.0" width="520.0" height="54.0" rx="4" fill="#0f7c8c" filter="url(#lift)"/>
+<text x="360.0" y="456.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">lab/clab_topology.py</text>
+<text x="360.0" y="471.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">the containerlab topology</text>
+</g>
+<line x1="360.0" y1="404.0" x2="360.0" y2="424.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,432.0 356.7,423.6 363.3,423.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 5"><rect x="100.0" y="514.0" width="520.0" height="54.0" rx="4" fill="#b4561a" filter="url(#lift)"/>
+<text x="360.0" y="538.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">deploy wave 1</text>
+<text x="360.0" y="553.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">border pods, first test pod, super-spines</text>
+</g>
+<line x1="360.0" y1="486.0" x2="360.0" y2="506.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,514.0 356.7,505.6 363.3,505.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 6"><rect x="100.0" y="596.0" width="520.0" height="54.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="360.0" y="620.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">gate</text>
+<text x="360.0" y="635.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">ready, flags, version, tls-state, fabric-wait</text>
+</g>
+<line x1="360.0" y1="568.0" x2="360.0" y2="588.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,596.0 356.7,587.6 363.3,587.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 7"><rect x="100.0" y="678.0" width="520.0" height="54.0" rx="4" fill="#b4561a" filter="url(#lift)"/>
+<text x="360.0" y="702.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">deploy wave 2</text>
+<text x="360.0" y="717.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">the full topology</text>
+</g>
+<line x1="360.0" y1="650.0" x2="360.0" y2="670.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,678.0 356.7,669.6 363.3,669.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 8"><rect x="100.0" y="760.0" width="520.0" height="54.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="360.0" y="784.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">gate</text>
+<text x="360.0" y="799.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">ready, flags, version, tls-state, fabric-wait</text>
+</g>
+<line x1="360.0" y1="732.0" x2="360.0" y2="752.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,760.0 356.7,751.6 363.3,751.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 9"><rect x="100.0" y="842.0" width="520.0" height="54.0" rx="4" fill="#5b3fa0" filter="url(#lift)"/>
+<text x="360.0" y="858.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">eapi-tls</text>
+<text x="360.0" y="873.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">eAPI on every switch against the lab CA (a report, or a gate with</text>
+<text x="360.0" y="888.5" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">--require-eapi)</text>
+</g>
+<line x1="360.0" y1="814.0" x2="360.0" y2="834.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,842.0 356.7,833.6 363.3,833.6" fill="#5e5e5e"/>
+<g class="block" data-name="step 10"><rect x="100.0" y="924.0" width="520.0" height="54.0" rx="4" fill="#546170" filter="url(#lift)"/>
+<text x="360.0" y="948.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">isp_edge setup</text>
+<text x="360.0" y="963.0" font-size="11.5" font-weight="400" fill="#ffffff" text-anchor="middle">FRR ISP sessions up</text>
+</g>
+<line x1="360.0" y1="896.0" x2="360.0" y2="916.8" stroke="#5e5e5e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="360.0,924.0 356.7,915.6 363.3,915.6" fill="#5e5e5e"/>
+<line x1="40.0" y1="1004.0" x2="680.0" y2="1004.0" stroke="#c9ced6"/>
+<rect x="40.0" y="1020.0" width="26" height="14" rx="2" fill="#315796"/>
+<text x="80.0" y="1031.0" font-size="9.5" fill="#1f2933">read</text>
+<rect x="136.0" y="1020.0" width="26" height="14" rx="2" fill="#0f7c8c"/>
+<text x="176.0" y="1031.0" font-size="9.5" fill="#1f2933">write files</text>
+<rect x="270.6" y="1020.0" width="26" height="14" rx="2" fill="#b4561a"/>
+<text x="310.6" y="1031.0" font-size="9.5" fill="#1f2933">deploy</text>
+<rect x="377.7" y="1020.0" width="26" height="14" rx="2" fill="#5b3fa0"/>
+<text x="417.7" y="1031.0" font-size="9.5" fill="#1f2933">check</text>
+<rect x="479.3" y="1020.0" width="26" height="14" rx="2" fill="#546170"/>
+<text x="519.3" y="1031.0" font-size="9.5" fill="#1f2933">ISP</text>
+<line x1="32" y1="1060" x2="688" y2="1060" stroke="#c9ced6"/>
+<text x="32" y="1080" font-size="9.5" fill="#5f6b7a">The two gates run the same five checks; the second runs after the full topology is deployed.</text>
+</svg>

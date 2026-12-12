@@ -1,0 +1,33 @@
+---
+# Pre-upgrade snapshot, before the drain: BGP summaries (IPv4, IPv6, EVPN), firing alerts. Sets eos_upgrade_pre_*.
+- name: Read the BGP summaries before the upgrade
+  arista.eos.eos_command:
+    commands: "{{ eos_upgrade_bgp_commands }}"
+  register: eos_upgrade_pre_bgp
+
+- name: Read the firing alerts before the upgrade
+  ansible.builtin.uri:
+    url: "{{ eos_upgrade_prometheus_url }}/api/v1/alerts"
+    return_content: true
+  delegate_to: localhost
+  connection: local  # the play's httpapi connection must not apply to a controller task
+  register: eos_upgrade_pre_alerts
+
+- name: Name the pair partners of the switch
+  ansible.builtin.set_fact:
+    eos_upgrade_partners: >-
+      {% set out = [] %}{% for h in groups['all'] if h != inventory_hostname and (eos_pair | default(''))
+      and (hostvars[h].eos_pair | default('')) == eos_pair %}{% set _ = out.append(h) %}{% endfor %}{{ out }}
+
+- name: Refuse when the pre-upgrade state is not healthy
+  ansible.builtin.assert:
+    that:
+      - (eos_upgrade_pre_bgp.stdout | eos_bgp_problems(eos_upgrade_pre_bgp.stdout)) | length == 0
+      - (eos_upgrade_pre_bgp.stdout[eos_upgrade_evpn_index] | eos_evpn_received) > 0
+      - eos_upgrade_pre_alerts.json is defined and eos_upgrade_pre_alerts.json.status == 'success'
+      - (eos_upgrade_pre_alerts.json | eos_firing_for([inventory_hostname] + eos_upgrade_partners, eos_upgrade_alert_device_label)) | length == 0
+    fail_msg: >-
+      refused before the drain on {{ inventory_hostname }}: sessions not all Established, no EVPN routes, alerts
+      unreadable or alerts firing for it or its pair partner:
+      {{ eos_upgrade_pre_bgp.stdout | eos_bgp_problems(eos_upgrade_pre_bgp.stdout) }}
+      {{ eos_upgrade_pre_alerts.json | default({}) | eos_firing_for([inventory_hostname] + eos_upgrade_partners, eos_upgrade_alert_device_label) }}

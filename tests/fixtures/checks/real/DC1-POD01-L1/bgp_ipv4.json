@@ -1,0 +1,49 @@
+{
+ "vrfs": {
+  "default": {
+   "vrf": "default",
+   "routerId": "10.64.126.5",
+   "asn": "4201001001",
+   "peers": {
+    "fe80::2c8c:23ff:feb4:7a2c%Et49/1": {
+     "version": 4,
+     "msgReceived": 7,
+     "msgSent": 8,
+     "inMsgQueue": 0,
+     "outMsgQueue": 0,
+     "asn": "4201001000",
+     "prefixAccepted": 1,
+     "prefixReceived": 1,
+     "upDownTime": 1793178488.543874,
+     "underMaintenance": false,
+     "peerState": "Established",
+     "prefixAdvertised": 2
+    }
+   }
+  },
+  "CITRIX": {
+   "vrf": "CITRIX",
+   "routerId": "10.64.126.5",
+   "asn": "4201001001",
+   "peers": {}
+  },
+  "DEV": {
+   "vrf": "DEV",
+   "routerId": "10.64.126.5",
+   "asn": "4201001001",
+   "peers": {}
+  },
+  "PROD": {
+   "vrf": "PROD",
+   "routerId": "10.64.126.5",
+   "asn": "4201001001",
+   "peers": {}
+  },
+  "REPLICATION": {
+   "vrf": "REPLICATION",
+   "routerId": "10.64.126.5",
+   "asn": "4201001001",
+   "peers": {}
+  }
+ }
+}

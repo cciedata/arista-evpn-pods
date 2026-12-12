@@ -1,0 +1,20 @@
+# diagrams_l2vlans: one page of every L2-only VLAN (pair, VLAN, prefixes, gateway units and address).
+query diagrams_l2vlans($limit: Int!, $offset: Int!) {
+  FabricL2Vlan(limit: $limit, offset: $offset) {
+    count
+    edges {
+      node {
+        id
+        name { value }
+        vlan_id { value }
+        switch_pair { node { __typename name { value } } }
+        prefix { node { __typename prefix { value } } }
+        prefix_v6 { node { __typename prefix { value } } }
+        gateway_devices { edges { node { __typename name { value } } } }
+        gateway_address { node { __typename address { value } } }
+        gateway_address_v6 { node { __typename address { value } } }
+        pod { node { __typename name { value } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+digraph "DC1-POD01" {
+  label="DC1-POD01: EVPN overlay\n20 devices (8 VTEPs), 40 EVPN sessions between Loopback0 addresses\nsessions, multihop and route servers follow the template rules on this cabling; blue line: EVPN session; dashed orange: EVPN gateway to the other DC"; labelloc=t; fontname=Helvetica; fontsize=14;
+  rankdir=BT; newrank=true; nodesep=0.25; ranksep=2.0; splines=true; remincross=false;
+  node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=9];
+  edge [fontname=Helvetica, fontsize=7, labelfontsize=7, arrowhead=none, color="#666666"];
+  subgraph cluster_0 {
+    label="DC1-POD01 / leaf"; fontsize=10; style="solid"; color="#999999";
+    "DC1-POD01-L1" [label="DC1-POD01-L1\nleaf\nAS 4201001001\nLo0 10.64.126.5/32\nVTEP Lo1 10.64.127.5/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L2" [label="DC1-POD01-L2\nleaf\nAS 4201001002\nLo0 10.64.126.6/32\nVTEP Lo1 10.64.127.6/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L3" [label="DC1-POD01-L3\nleaf\nAS 4201001003\nLo0 10.64.126.7/32\nVTEP Lo1 10.64.127.7/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L4" [label="DC1-POD01-L4\nleaf\nAS 4201001004\nLo0 10.64.126.8/32\nVTEP Lo1 10.64.127.8/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L5" [label="DC1-POD01-L5\nleaf\nAS 4201001005\nLo0 10.64.126.9/32\nVTEP Lo1 10.64.127.9/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L6" [label="DC1-POD01-L6\nleaf\nAS 4201001006\nLo0 10.64.126.10/32\nVTEP Lo1 10.64.127.10/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L7" [label="DC1-POD01-L7\nleaf\nAS 4201001007\nLo0 10.64.126.11/32\nVTEP Lo1 10.64.127.11/32", fillcolor="#d0e0e3"];
+    "DC1-POD01-L8" [label="DC1-POD01-L8\nleaf\nAS 4201001008\nLo0 10.64.126.12/32\nVTEP Lo1 10.64.127.12/32", fillcolor="#d0e0e3"];
+    { rank=same; "DC1-POD01-L1" -> "DC1-POD01-L2" -> "DC1-POD01-L3" -> "DC1-POD01-L4" -> "DC1-POD01-L5" -> "DC1-POD01-L6" -> "DC1-POD01-L7" -> "DC1-POD01-L8" [style=invis]; }
+  }
+  subgraph cluster_1 {
+    label="DC1-POD01 / pod_spine"; fontsize=10; style="solid"; color="#999999";
+    "DC1-POD01-S1" [label="DC1-POD01-S1\npod_spine\nAS 4201001000\nLo0 10.64.126.1/32\nno VTEP: route server (template rule)", fillcolor="#ead1dc"];
+    "DC1-POD01-S2" [label="DC1-POD01-S2\npod_spine\nAS 4201001000\nLo0 10.64.126.2/32\nno VTEP: route server (template rule)", fillcolor="#ead1dc"];
+    "DC1-POD01-S3" [label="DC1-POD01-S3\npod_spine\nAS 4201001000\nLo0 10.64.126.3/32\nno VTEP: route server (template rule)", fillcolor="#ead1dc"];
+    "DC1-POD01-S4" [label="DC1-POD01-S4\npod_spine\nAS 4201001000\nLo0 10.64.126.4/32\nno VTEP: route server (template rule)", fillcolor="#ead1dc"];
+    { rank=same; "DC1-POD01-S1" -> "DC1-POD01-S2" -> "DC1-POD01-S3" -> "DC1-POD01-S4" [style=invis]; }
+  }
+  subgraph cluster_2 {
+    label="DC1-BORDER / super_spine"; fontsize=10; style="dashed"; color="#999999";
+    "DC1-SS1A" [label="DC1-SS1A\nsuper_spine\nAS 4201000000\nLo0 10.64.62.1/32\nno VTEP: route server (template rule)", fillcolor="#c9daf8"];
+    "DC1-SS1B" [label="DC1-SS1B\nsuper_spine\nAS 4201000000\nLo0 10.64.62.2/32\nno VTEP: route server (template rule)", fillcolor="#c9daf8"];
+    "DC1-SS2A" [label="DC1-SS2A\nsuper_spine\nAS 4201000000\nLo0 10.64.62.3/32\nno VTEP: route server (template rule)", fillcolor="#c9daf8"];
+    "DC1-SS2B" [label="DC1-SS2B\nsuper_spine\nAS 4201000000\nLo0 10.64.62.4/32\nno VTEP: route server (template rule)", fillcolor="#c9daf8"];
+    "DC1-SS3A" [label="DC1-SS3A\nsuper_spine\nAS 4201000000\nLo0 10.64.62.5/32\nno VTEP: route server (template rule)", fillcolor="#c9daf8"];
+    "DC1-SS3B" [label="DC1-SS3B\nsuper_spine\nAS 4201000000\nLo0 10.64.62.6/32\nno VTEP: route server (template rule)", fillcolor="#c9daf8"];
+    "DC1-SS4A" [label="DC1-SS4A\nsuper_spine\nAS 4201000000\nLo0 10.64.62.7/32\nno VTEP: route server (template rule)", fillcolor="#c9daf8"];
+    "DC1-SS4B" [label="DC1-SS4B\nsuper_spine\nAS 4201000000\nLo0 10.64.62.8/32\nno VTEP: route server (template rule)", fillcolor="#c9daf8"];
+    { rank=same; "DC1-SS1A" -> "DC1-SS1B" -> "DC1-SS2A" -> "DC1-SS2B" -> "DC1-SS3A" -> "DC1-SS3B" -> "DC1-SS4A" -> "DC1-SS4B" [style=invis]; }
+  }
+  "DC1-POD01-L1" -> "DC1-POD01-S1" [label="", color="#3d85c6"];
+  "DC1-POD01-L1" -> "DC1-POD01-S2" [label="", color="#3d85c6"];
+  "DC1-POD01-L1" -> "DC1-POD01-S3" [label="", color="#3d85c6"];
+  "DC1-POD01-L1" -> "DC1-POD01-S4" [label="", color="#3d85c6"];
+  "DC1-POD01-L2" -> "DC1-POD01-S1" [label="", color="#3d85c6"];
+  "DC1-POD01-L2" -> "DC1-POD01-S2" [label="", color="#3d85c6"];
+  "DC1-POD01-L2" -> "DC1-POD01-S3" [label="", color="#3d85c6"];
+  "DC1-POD01-L2" -> "DC1-POD01-S4" [label="", color="#3d85c6"];
+  "DC1-POD01-L3" -> "DC1-POD01-S1" [label="", color="#3d85c6"];
+  "DC1-POD01-L3" -> "DC1-POD01-S2" [label="", color="#3d85c6"];
+  "DC1-POD01-L3" -> "DC1-POD01-S3" [label="", color="#3d85c6"];
+  "DC1-POD01-L3" -> "DC1-POD01-S4" [label="", color="#3d85c6"];
+  "DC1-POD01-L4" -> "DC1-POD01-S1" [label="", color="#3d85c6"];
+  "DC1-POD01-L4" -> "DC1-POD01-S2" [label="", color="#3d85c6"];
+  "DC1-POD01-L4" -> "DC1-POD01-S3" [label="", color="#3d85c6"];
+  "DC1-POD01-L4" -> "DC1-POD01-S4" [label="", color="#3d85c6"];
+  "DC1-POD01-L5" -> "DC1-POD01-S1" [label="", color="#3d85c6"];
+  "DC1-POD01-L5" -> "DC1-POD01-S2" [label="", color="#3d85c6"];
+  "DC1-POD01-L5" -> "DC1-POD01-S3" [label="", color="#3d85c6"];
+  "DC1-POD01-L5" -> "DC1-POD01-S4" [label="", color="#3d85c6"];
+  "DC1-POD01-L6" -> "DC1-POD01-S1" [label="", color="#3d85c6"];
+  "DC1-POD01-L6" -> "DC1-POD01-S2" [label="", color="#3d85c6"];
+  "DC1-POD01-L6" -> "DC1-POD01-S3" [label="", color="#3d85c6"];
+  "DC1-POD01-L6" -> "DC1-POD01-S4" [label="", color="#3d85c6"];
+  "DC1-POD01-L7" -> "DC1-POD01-S1" [label="", color="#3d85c6"];
+  "DC1-POD01-L7" -> "DC1-POD01-S2" [label="", color="#3d85c6"];
+  "DC1-POD01-L7" -> "DC1-POD01-S3" [label="", color="#3d85c6"];
+  "DC1-POD01-L7" -> "DC1-POD01-S4" [label="", color="#3d85c6"];
+  "DC1-POD01-L8" -> "DC1-POD01-S1" [label="", color="#3d85c6"];
+  "DC1-POD01-L8" -> "DC1-POD01-S2" [label="", color="#3d85c6"];
+  "DC1-POD01-L8" -> "DC1-POD01-S3" [label="", color="#3d85c6"];
+  "DC1-POD01-L8" -> "DC1-POD01-S4" [label="", color="#3d85c6"];
+  "DC1-POD01-S1" -> "DC1-SS1A" [label="", color="#3d85c6"];
+  "DC1-POD01-S1" -> "DC1-SS1B" [label="", color="#3d85c6"];
+  "DC1-POD01-S2" -> "DC1-SS2A" [label="", color="#3d85c6"];
+  "DC1-POD01-S2" -> "DC1-SS2B" [label="", color="#3d85c6"];
+  "DC1-POD01-S3" -> "DC1-SS3A" [label="", color="#3d85c6"];
+  "DC1-POD01-S3" -> "DC1-SS3B" [label="", color="#3d85c6"];
+  "DC1-POD01-S4" -> "DC1-SS4A" [label="", color="#3d85c6"];
+  "DC1-POD01-S4" -> "DC1-SS4B" [label="", color="#3d85c6"];
+}
